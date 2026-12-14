@@ -111,6 +111,10 @@ main{max-width:600px;margin:auto;padding:0 0 calc(80px + env(safe-area-inset-bot
 .act.new{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%;height:100%}.car::-webkit-scrollbar{display:none}
 .car>div{flex:none;width:100%;height:100%;scroll-snap-align:center}
+.vbox{position:absolute;inset:0;display:grid;place-items:center}.vbox img{width:100%;height:100%;object-fit:cover}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.vsnd{position:absolute;bottom:10px;left:10px;z-index:2;border:0;background:#000a;color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;display:grid;place-items:center}
+.grid button svg[viewBox='0 0 24 24'][style]{top:6px}
 .cnum{position:absolute;top:12px;left:12px;background:#000a;color:#fff;font-size:12px;padding:3px 8px;border-radius:12px;z-index:1}
 .acts{position:relative}.cdots{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:4px}
 .cdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.cdots i.on{background:var(--accent)}
@@ -196,25 +200,44 @@ h2{font-size:20px;margin:0 0 12px;line-height:1.2}
 .fbtns{display:flex;gap:6px;justify-content:center;margin:8px 0}.fbtns button{border:0;background:var(--soft);border-radius:8px;padding:6px 10px}.fbtns button.on{background:var(--accent);color:#fff}
 .fxl{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.fxl button{flex:none;border:2px solid transparent;background:var(--soft);border-radius:12px;padding:6px 8px;font-size:11px;display:grid;justify-items:center;gap:2px;min-width:68px;color:var(--ink)}.fxl button b{font-size:24px}.fxl button.on{border-color:var(--accent)}.fxl button:disabled{opacity:.4}
 .strip div.sel{outline:3px solid var(--accent);outline-offset:1px}
-#cam{position:fixed;inset:0;z-index:50;background:#000;color:#fff}
+#cam{position:fixed;inset:0;z-index:50;background:#000;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Rubik,Arial,sans-serif}
 #camV{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 #camC{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#camFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#camFlash.go{animation:flash .35s}@keyframes flash{0%{opacity:.9}100%{opacity:0}}
-.ctop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between}
-.ctop button{border:0;background:#0005;color:#fff;width:44px;height:44px;border-radius:50%;font-size:24px;display:grid;place-items:center}
-#camMsg{position:absolute;top:40%;left:20px;right:20px;text-align:center;background:#0008;padding:12px;border-radius:12px;font-weight:700}
-.cbot{position:absolute;bottom:0;left:0;right:0;padding:10px 0 calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0009);display:grid;justify-items:center;gap:12px}
-#camFx{display:flex;gap:10px;overflow-x:auto;max-width:100%;padding:0 40vw;scrollbar-width:none;scroll-snap-type:x mandatory}#camFx::-webkit-scrollbar{display:none}
-#camFx button{flex:none;scroll-snap-align:center;border:0;background:none;color:#fff;display:grid;justify-items:center;gap:3px;font-size:11px;width:62px}
-#camFx b{width:52px;height:52px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-size:26px;border:2px solid transparent}
-#camFx .on b{border-color:#fff;background:#fff5;transform:scale(1.1)}
-#camShot{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#fff4;box-shadow:0 0 0 2px #0003}#camShot:active{transform:scale(.92);background:#fff9}
+#camFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}#camFlash.go{animation:flash .35s}#camFlash.hold{opacity:1;animation:none}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+#camCount{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;font-weight:900;text-shadow:0 4px 30px #0009;pointer-events:none;z-index:5}
+.ctop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:4}
+.ctop button{border:0;background:#0004;color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px;display:grid;place-items:center;flex:none}
+.ctop .mid{flex:1;display:flex;justify-content:center;gap:8px}
+.ctop .chip{width:auto;padding:0 12px;border-radius:21px;font-size:14px;font-weight:700}
+.ctop .chip.on{background:#fff;color:#000}
+#camAud{position:absolute;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);border:0;background:#0005;color:#fff;border-radius:20px;padding:8px 14px;font-weight:700;font-size:14px;z-index:4;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cside{position:absolute;right:10px;top:calc(120px + env(safe-area-inset-top));display:grid;gap:6px;z-index:4}
+.cside button{border:0;background:none;color:#fff;display:flex;align-items:center;gap:10px;padding:2px;font-weight:700;font-size:15px;text-shadow:0 1px 4px #0009}
+.cside i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#0004;flex:none;position:relative}
+.cside .on i{background:#fff;color:#000}
+.cside i small{position:absolute;bottom:-3px;left:-3px;background:#ff3040;color:#fff;border-radius:9px;font-size:10px;padding:1px 5px}
+.cside span{display:none}.cside.open span{display:inline}
+#camMsg{position:absolute;top:40%;left:20px;right:20px;text-align:center;background:#0009;padding:12px;border-radius:12px;font-weight:700;z-index:4}
+#camHint{position:absolute;top:46%;left:0;right:0;text-align:center;font-size:24px;font-weight:800;text-shadow:0 2px 10px #000a;pointer-events:none;z-index:3}
+.cbot{position:absolute;bottom:0;left:0;right:0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000a);display:grid;justify-items:center;gap:10px;z-index:4}
+#camFx{display:flex;gap:10px;overflow-x:auto;max-width:100%;padding:0 42vw;scrollbar-width:none;scroll-snap-type:x mandatory}#camFx::-webkit-scrollbar{display:none}
+#camFx button{flex:none;scroll-snap-align:center;border:0;background:none;color:#fff;display:grid;justify-items:center;gap:3px;font-size:11px;width:62px;text-shadow:0 1px 3px #000}
+#camFx b{width:50px;height:50px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-size:25px;border:2px solid transparent}
+#camFx .on b{border-color:#fff;background:#fff5;transform:scale(1.12)}
+.srow{display:flex;align-items:center;justify-content:center;gap:34px;width:100%}
+.srow .side{width:46px;height:46px;border:2px solid #fff;border-radius:12px;background:#fff2;color:#fff;font-size:20px;display:grid;place-items:center}
+#camShot{width:80px;height:80px;border-radius:50%;border:0;padding:0;background:conic-gradient(#ff3040 calc(var(--p,0)*1%),#fff 0);display:grid;place-items:center;touch-action:none}
+#camShot i{width:66px;height:66px;border-radius:50%;background:#fff3;border:3px solid #000;display:block;transition:transform .15s,background .15s}
+#camShot.rec i{background:#ff3040;transform:scale(.72);border-radius:30%}
+#camShot.boom i{background:radial-gradient(#fff 30%,#c13584 32%,#fd1d1d)}
+#camRecT{min-width:46px;font-weight:800;font-size:14px;text-align:center}
+.cmode{font-size:12px;font-weight:700;letter-spacing:1px;opacity:.9;text-shadow:0 1px 3px #000}
 .egrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;overflow:auto;max-height:40vh}.egrid button{border:0;background:none;font-size:28px;padding:4px}
 </style>
  <section id="create" class="page"><div class="panel">
    <h2>יצירה חדשה</h2>
    <div class="seg"><button class="on" data-kind="post">פוסט</button><button data-kind="story">סטורי</button></div>
-   <label class="drop" id="drop"><input type="file" accept="image/*" id="file" multiple hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="4"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg><span id="dropT">צילום או בחירת תמונות (עד 10)</span><img id="prev" alt="" hidden></label>
+   <label class="drop" id="drop"><input type="file" accept="image/*" id="file" multiple hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="4"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg><span id="dropT">בחירה מהגלריה: תמונות (עד 10) או סרטון</span><img id="prev" alt="" hidden><video id="vprev" muted loop playsinline hidden></video></label>
    <button type="button" class="btn" id="camBtn" style="width:100%;margin-top:8px">📸 מצלמה עם אפקטים חיים</button>
    <div class="strip" id="strip" hidden></div>
    <button type="button" class="btn" id="fxBtn" style="width:100%;margin-top:8px" hidden>✨ אפקטים לפנים (עיניים בוהקות, פרצוף מעוות…)</button>
@@ -223,7 +246,7 @@ h2{font-size:20px;margin:0 0 12px;line-height:1.2}
     <div class="stools"><button type="button" data-tool="text"><b>Aa</b>טקסט</button><button type="button" data-tool="sticker"><b>😊</b>מדבקה</button><button type="button" data-tool="poll"><b>📊</b>סקר</button><button type="button" data-tool="time"><b>🕒</b>שעה</button><button type="button" data-tool="fx" id="fxTool"><b>🤪</b>פנים</button><button type="button" data-tool="swap"><b>🔄</b>החלפה</button><button type="button" data-tool="cam"><b>📸</b>מצלמה</button></div>
     <p class="hint" style="text-align:center">גוררים מדבקות למקום. לחיצה על מדבקה כדי לשנות או למחוק.</p>
    </div>
-   <p class="hint" id="vidHint" hidden>בסטורי אפשר גם סרטון: עד 30 שניות ועד 15MB.</p>
+   <p class="hint" id="vidHint">אפשר גם סרטון: עד 60 שניות ועד 15MB.</p>
    <div class="filters" id="filters"></div>
    <span class="lbl">או בלי תמונה: אימוג'י על רקע צבעוני</span>
    <div class="emojis" id="cEmo"></div>
@@ -288,6 +311,7 @@ nav .av{width:28px;height:28px;font-size:15px}nav button.on .av{box-shadow:0 0 0
 <style>
 .ov{position:fixed;inset:0;z-index:20;display:none}.ov.on{display:block}
 #sv{background:#000;color:#fff}
+#sv::before{content:"";position:absolute;top:0;left:0;right:0;height:140px;background:linear-gradient(#0008,transparent);z-index:2;pointer-events:none}
 #sv .bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:3}
 #sv .bar{flex:1;height:2.5px;background:#fff5;border-radius:3px;overflow:hidden}#sv .bar i{display:block;height:100%;width:0;background:#fff}
 #sv .swho{position:absolute;top:calc(22px + env(safe-area-inset-top));right:12px;left:110px;display:flex;align-items:center;gap:8px;font-weight:700;z-index:3;text-shadow:0 1px 4px #0008;font-size:14px}
@@ -327,10 +351,22 @@ nav .av{width:28px;height:28px;font-size:15px}nav button.on .av{box-shadow:0 0 0
 <input type="file" accept="image/*" capture="user" id="camIn" hidden>
 <input type="file" accept="image/*" id="galIn" hidden>
 <div id="toast"></div>
-<div id="cam" hidden><video id="camV" playsinline muted></video><canvas id="camC"></canvas><div id="camFlash"></div>
-<div class="ctop"><button id="camX" aria-label="סגירה">×</button><button id="camFlip" aria-label="החלפת מצלמה">🔄</button></div>
-<div id="camMsg"></div>
-<div class="cbot"><div id="camFx"></div><button id="camShot" aria-label="צילום"></button></div></div>
+<div id="cam" hidden><video id="camV" playsinline muted></video><canvas id="camC"></canvas><div id="camFlash"></div><div id="camCount"></div>
+<div class="ctop"><button id="camX" aria-label="סגירה">×</button><div class="mid"><button class="chip" id="camFl" aria-label="פלאש">⚡ כבוי</button></div><button id="camFlip" aria-label="החלפת מצלמה">🔄</button></div>
+<button id="camAud">🎵 הוספת שמע</button>
+<div class="cside" id="camSide">
+ <button data-ct="create"><i>Aa</i><span>יצירה</span></button>
+ <button data-ct="boom"><i>∞</i><span>בומרנג</span></button>
+ <button data-ct="layout"><i>▦</i><span>פריסה</span></button>
+ <button data-ct="hands"><i>⏺</i><span>ללא ידיים</span></button>
+ <button data-ct="timer"><i>⏱</i><span>טיימר</span></button>
+ <button data-ct="len"><i>⏳</i><span>אורך סרטון</span></button>
+ <button data-ct="touch"><i>🪄</i><span>שיפור פנים</span></button>
+ <button data-ct="more"><i>˅</i><span>סגירה</span></button>
+</div>
+<div id="camMsg"></div><div id="camHint" hidden>מחפשת פנים 👀</div>
+<div class="cbot"><div id="camFx"></div><div class="srow"><button class="side" id="camGal" aria-label="גלריה">🖼️</button><button id="camShot" aria-label="צילום"><i></i></button><span id="camRecT"></span></div><div class="cmode" id="camMode"></div></div>
+<input type="file" id="camAudIn" accept="audio/*" hidden></div>
 <div id="quiet" hidden><div><div class="moon">🌙</div><h2>Kidsta נחה עכשיו</h2><p id="qText"></p><button class="btn" id="qRetry" style="background:#fff3;color:#fff">לבדוק שוב</button></div></div>
 
 <style>
@@ -418,7 +454,7 @@ setSkin(skin());
 
 /* media */
 function imgTag(file,filter){return `<img data-f="${esc(file)}" ${IMG[file]?`src="${IMG[file]}"`:''} alt="" style="filter:${FILTERS[filter]?FILTERS[filter][1]:'none'}">`}
-function pic(o){if(o.file&&o.media==='video')return `<span style="font-size:60px">🎬</span>`;if(o.file)return imgTag(o.file,o.filter);return esc(o.emoji||'🌈')}
+function pic(o){if(o.file&&o.media==='video')return o.poster?imgTag(o.poster,o.filter)+I.play:`<span style="font-size:60px">🎬</span>`;if(o.file)return imgTag(o.file,o.filter);return esc(o.emoji||'')}
 const picBg=o=>o.file?'':`background:${BGS[o.bg]||BGS[0]}`;
 const who=id=>id===(ME&&ME.id)?ME:(M[id]||{name:'חברה',emoji:'🙂',color:'#ffe0f0'});
 function av(m,ring){const inner=`<span class="av" style="background:${esc(m.color||'#eee')}">${m.photo?imgTag(m.photo,0):esc(m.emoji||'🙂')}</span>`;
@@ -442,7 +478,7 @@ $('#refresh').onclick=refresh;
 setInterval(()=>{if(document.visibilityState==='visible'&&$('#home').classList.contains('on')&&!$('.ov.on'))refresh()},60000);
 let imgBusy=false;
 async function loadImgs(){if(imgBusy)return;imgBusy=true;try{
- while(true){const need=[...D.stories,...D.posts].filter(p=>p.file&&p.media!=='video').flatMap(p=>p.files&&p.files.length?p.files:[p.file]).concat(D.members.map(m=>m.photo),[ME.photo]).filter(f=>f&&!(f in IMG));
+ while(true){const need=[...D.stories,...D.posts].flatMap(p=>p.media==='video'?[p.poster]:p.files&&p.files.length?p.files:[p.file]).concat(D.members.map(m=>m.photo),[ME.photo]).filter(f=>f&&!(f in IMG));
   const batch=[...new Set(need)].slice(0,6);if(!batch.length)break;
   const r=await api('getImages',CODE,batch);batch.forEach(f=>{IMG[f]=r[f]||''});
   batch.forEach(f=>{if(IMG[f])$$(`img[data-f="${f}"]`).forEach(i=>i.src=IMG[f])})}
@@ -450,7 +486,7 @@ async function loadImgs(){if(imgBusy)return;imgBusy=true;try{
 
 /* ---------- nav ---------- */
 function renderNav(){$('#navMe').innerHTML=av(ME)}
-function go(id){$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+function go(id){if(id!=='home')$$('#feed .vbox video').forEach(v=>v.pause());$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
  if(id==='profile'){view=view||ME.id;$('#profEdit').hidden=true;renderProfile()}else view=null;if(id==='search')renderSearch();scrollTo(0,0)}
 $$('nav button').forEach(b=>b.onclick=()=>{view=null;go(b.dataset.go)});
 function showPost(id){view=null;go('home');setTimeout(()=>{const el=$(`.post[data-id="${id}"]`);if(el){el.classList.add('in');el.scrollIntoView({block:'center'})}},60)}
@@ -467,13 +503,21 @@ ${n?`<div class="cap"><b>${esc(p.comments[n-1].name)}</b> ${esc(p.comments[n-1].
 <button class="cmlink" data-act="cm">הוספת תגובה…</button>
 <div class="time">${ago(p.created,1)}</div></article>`}
 const multi=p=>p.files&&p.files.length>1;
-function postMedia(p){return multi(p)?`<div class="car">${p.files.map(f=>`<div>${imgTag(f,p.filter)}</div>`).join('')}</div><span class="cnum">1/${p.files.length}</span>`:pic(p)}
+function postMedia(p){if(p.media==='video')return `<div class="vbox" data-vf="${esc(p.file)}" data-flt="${p.filter}">${p.poster?imgTag(p.poster,p.filter):'<span style="font-size:60px">🎬</span>'}<button class="vsnd" type="button" aria-label="קול">${sound?'🔊':'🔇'}</button></div>`;return multi(p)?`<div class="car">${p.files.map(f=>`<div>${imgTag(f,p.filter)}</div>`).join('')}</div><span class="cnum">1/${p.files.length}</span>`:pic(p)}
 function renderFeed(){renderStories();$('#feed').innerHTML=D.posts.length?D.posts.map(postHTML).join(''):`<div class="empty">עוד אין פוסטים בקבוצה.<p></p><button class="primary" style="width:auto" id="firstP">לפרסם את הראשון</button></div>`;
- const f=$('#firstP');if(f)f.onclick=()=>go('create');observePosts()}
+ const f=$('#firstP');if(f)f.onclick=()=>go('create');observePosts();observeVideos()}
+let vio=null;
+function observeVideos(){if(vio)vio.disconnect();if(!('IntersectionObserver' in window)){$$('.vbox').forEach(playBox);return}
+ vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>=.6)playBox(e.target);else if(v)v.pause()}),{threshold:[0,.6]});$$('#feed .vbox').forEach(b=>vio.observe(b))}
+async function playBox(b){const f=b.dataset.vf;let v=b.querySelector('video');
+ if(!v){if(b.dataset.loading)return;b.dataset.loading='1';try{if(!VID[f]){const d=await api('getVideo',CODE,f);VID[f]=URL.createObjectURL(await (await fetch(d)).blob())}}catch(e){delete b.dataset.loading;return}
+  if(!b.isConnected)return;v=document.createElement('video');v.src=VID[f];v.muted=!sound;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');const fl=FILTERS[+b.dataset.flt];v.style.filter=fl?fl[1]:'none';b.prepend(v)}
+ v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
 function observePosts(){if(io)io.disconnect();const fx=skin()==='cinema'||skin()==='crazy';if(!fx||!('IntersectionObserver' in window)){$$('.post').forEach(p=>p.classList.add('in'));return}
  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.post:not(.in)').forEach(p=>io.observe(p))}
 const post=id=>D.posts.find(x=>x.id===id);
-$('#feed').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='prof'){view=b.dataset.m;go('profile');return}
+$('#feed').addEventListener('click',e=>{const sb=e.target.closest('.vsnd');if(sb){e.stopPropagation();sound=!sound;store.set('kidsta_sound',sound?'1':'0');$$('.vsnd').forEach(x=>x.textContent=sound?'🔊':'🔇');$$('#feed .vbox video').forEach(v=>{v.muted=!sound});return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='prof'){view=b.dataset.m;go('profile');return}
  const id=b.closest('.post').dataset.id;if(a==='like')toggleLike(id,b);else if(a==='cm')openComments(id);else if(a==='menu')openMenu(id)});
 $('#feed').addEventListener('scroll',e=>{const c=e.target;if(!c.classList||!c.classList.contains('car'))return;const i=Math.round(Math.abs(c.scrollLeft)/c.clientWidth);const p=c.closest('.post');p.querySelector('.cnum').textContent=(i+1)+'/'+c.children.length;p.querySelectorAll('.cdots i').forEach((d,j)=>d.classList.toggle('on',j===i))},true);
 let lastTap=0;$('#feed').addEventListener('pointerup',e=>{const p=e.target.closest('.pic');if(!p)return;const now=Date.now();if(now-lastTap<320){const id=p.closest('.post').dataset.id;if(!post(id).liked)toggleLike(id,null,e);const pop=p.querySelector('.pop');pop.classList.remove('go');void pop.offsetWidth;pop.classList.add('go');lastTap=0}else lastTap=now});
@@ -598,8 +642,10 @@ async function faceModel(){if(window.KIDSTA_FAKE_FL)return window.KIDSTA_FAKE_FL
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 function faceGeom(l,W,H){const P=i=>({x:l[i].x*W,y:l[i].y*H}),mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2}),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const eA=l[468]?P(468):mid(P(33),P(133)),eB=l[473]?P(473):mid(P(362),P(263));const top=P(10),chin=P(152);const fh=dist(top,chin)||1;
+ const up={x:(top.x-chin.x)/fh,y:(top.y-chin.y)/fh};
+ /* head roll from the chin-to-forehead line, so stickers stay upright also in the mirrored selfie camera */
  return{eA,eB,eyeW:(dist(P(33),P(133))+dist(P(362),P(263)))/2,nose:P(1),mouth:mid(P(13),P(14)),mouthW:dist(P(61),P(291)),top,chin,faceW:dist(P(234),P(454)),
-  ang:Math.atan2(eB.y-eA.y,eB.x-eA.x),up:{x:(top.x-chin.x)/fh,y:(top.y-chin.y)/fh},chL:P(50),chR:P(280)}}
+  ang:Math.atan2(up.x,-up.y),up,chL:P(50),chR:P(280)}}
 function warp(ctx,W,H,cx,cy,R,fn){const x0=Math.max(0,Math.floor(cx-R)),y0=Math.max(0,Math.floor(cy-R)),x1=Math.min(W,Math.ceil(cx+R)),y1=Math.min(H,Math.ceil(cy+R)),w=x1-x0,h=y1-y0;if(w<2||h<2)return;
  const out=ctx.getImageData(x0,y0,w,h),o=out.data,s=new Uint8ClampedArray(o);const lx=cx-x0,ly=cy-y0;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=x-lx,dy=y-ly,d=Math.hypot(dx,dy);if(d>=R)continue;const v=fn(dx,dy,d/R);
@@ -653,70 +699,153 @@ async function openFx(i){const src=(C.orig&&C.orig[i])||C.imgs[i];if(!src)return
  $$('#shBody [data-fx]').forEach(b=>{b.disabled=false;b.onclick=()=>{cur=b.dataset.fx;$$('#shBody [data-fx]').forEach(x=>x.classList.toggle('on',x===b));ctx.drawImage(im,0,0);drawFx(ctx,W,H,faces,cur);$('#fxOk').disabled=false}});
  $('#fxOk').onclick=()=>{C.orig=C.orig||[];if(!C.orig[i])C.orig[i]=C.imgs[i];C.imgs[i]=cur==='none'?C.orig[i]:cv.toDataURL('image/jpeg',.86);closeSheet();paintCreate();if(cur!=='none')toast('האפקט נוסף 🎉')}}
 
-/* ---------- live camera with face effects ---------- */
-let CAM={stream:null,raf:0,fx:'none',facing:'user',model:null,faces:[],busy:false};
+/* ---------- camera: photo, video, boomerang, layout, live face effects ---------- */
+let CAM={stream:null,raf:0,fx:'none',facing:'user',model:null,faces:[],mode:'normal',timer:0,len:30,touch:false,flash:false,layout:0,shots:[],audio:null,rec:null,busy:false,frames:null,w:document.createElement('canvas')};
 async function camModel(){if(CAM.model)return CAM.model;const V=await import(MP+'/vision_bundle.mjs');const fs=await V.FilesetResolver.forVisionTasks(MP+'/wasm');
  CAM.model=await V.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'VIDEO',numFaces:3});return CAM.model}
 function camFxBar(){$('#camFx').innerHTML=FX.map(f=>`<button type="button" data-cf="${f[0]}" class="${CAM.fx===f[0]?'on':''}"><b>${f[2]}</b><span>${f[1]}</span></button>`).join('');
  $$('#camFx [data-cf]').forEach(b=>b.onclick=()=>{CAM.fx=b.dataset.cf;$$('#camFx [data-cf]').forEach(x=>x.classList.toggle('on',x===b));b.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'})})}
+function camPaintUI(){const s=$('#camSide');const set=(k,on,badge)=>{const b=s.querySelector(`[data-ct=${k}]`);b.classList.toggle('on',!!on);const i=b.querySelector('i');const old=i.querySelector('small');if(old)old.remove();if(badge)i.insertAdjacentHTML('beforeend',`<small>${badge}</small>`)};
+ set('boom',CAM.mode==='boom');set('layout',CAM.mode==='layout',CAM.layout||'');set('hands',CAM.mode==='hands');set('timer',CAM.timer,CAM.timer?CAM.timer+'ש':'');set('len',0,CAM.len+'ש');set('touch',CAM.touch);
+ s.querySelector('[data-ct=more] i').textContent=s.classList.contains('open')?'˄':'˅';s.querySelector('[data-ct=more] span').textContent='סגירה';
+ $('#camFl').textContent=CAM.flash?'⚡ פלאש':'⚡ כבוי';$('#camFl').classList.toggle('on',CAM.flash);
+ $('#camAud').textContent=CAM.audio?'🎵 '+CAM.audio.name+'  ✕':'🎵 הוספת שמע';
+ const sh=$('#camShot');sh.classList.toggle('boom',CAM.mode==='boom');
+ $('#camMode').textContent=CAM.rec?'':CAM.mode==='boom'?'בומרנג · הקשה':CAM.mode==='layout'?`פריסה · תמונה ${CAM.shots.length+1} מתוך ${CAM.layout}`:CAM.mode==='hands'?'וידאו · הקשה להתחלה ולעצירה':'הקשה לתמונה · לחיצה ארוכה לווידאו'}
 async function openCam(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('המצלמה לא זמינה כאן. פתחי את Kidsta ב-Safari או ב-Chrome');return}
- $('#cam').hidden=false;$('#camMsg').textContent='פותחת מצלמה…';$('#camMsg').hidden=false;camFxBar();
- try{await startStream()}catch(e){$('#camMsg').textContent='אין גישה למצלמה. צריך לאשר לדפדפן להשתמש במצלמה (ואם נפתח מתוך וואטסאפ, לפתוח ב-Safari או ב-Chrome).';return}
- $('#camMsg').textContent='טוענת אפקטים… ✨';camModel().then(()=>{$('#camMsg').hidden=true}).catch(()=>{$('#camMsg').textContent='האפקטים לא נטענו, אבל אפשר לצלם רגיל'});
+ $('#cam').hidden=false;$('#camMsg').textContent='פותחת מצלמה…';$('#camMsg').hidden=false;$('#camCount').textContent='';CAM.shots=[];camFxBar();camPaintUI();
+ try{await startStream()}catch(e){$('#camMsg').textContent='אין גישה למצלמה. צריך לאשר לדפדפן להשתמש במצלמה. אם נפתח מתוך וואטסאפ, פתחי ב-Safari או ב-Chrome.';return}
+ $('#camMsg').textContent='טוענת אפקטים… ✨';camModel().then(()=>{$('#camMsg').hidden=true}).catch(()=>{$('#camMsg').textContent='האפקטים לא נטענו, אבל אפשר לצלם';setTimeout(()=>$('#camMsg').hidden=true,2500)});
  loop()}
-async function startStream(){if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());
- CAM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAM.facing,width:{ideal:1280},height:{ideal:1280}},audio:false});const v=$('#camV');v.srcObject=CAM.stream;v.muted=true;v.playsInline=true;await v.play()}
-function loop(){cancelAnimationFrame(CAM.raf);const v=$('#camV'),cv=$('#camC');
+async function startStream(){if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());const video={facingMode:CAM.facing,width:{ideal:1280},height:{ideal:1280}};
+ try{CAM.stream=await navigator.mediaDevices.getUserMedia({video,audio:true})}catch(e){CAM.stream=await navigator.mediaDevices.getUserMedia({video,audio:false})}
+ const v=$('#camV');v.srcObject=CAM.stream;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');await v.play()}
+function cover(ctx,src,sw,sh,x,y,w,h){const k=Math.max(w/sw,h/sh),cw=w/k,ch=h/k;ctx.drawImage(src,(sw-cw)/2,(sh-ch)/2,cw,ch,x,y,w,h)}
+function cells(n,W,H){const g=n===2?[1,2]:n===3?[1,3]:n===4?[2,2]:[2,3];const cw=W/g[0],ch=H/g[1],out=[];for(let r=0;r<g[1];r++)for(let c=0;c<g[0];c++)out.push([W-(c+1)*cw,r*ch,cw,ch]);return out}
+function loop(){cancelAnimationFrame(CAM.raf);const v=$('#camV'),cv=$('#camC'),wk=CAM.w;
  const step=()=>{if($('#cam').hidden)return;CAM.raf=requestAnimationFrame(step);if(!v.videoWidth)return;
-  const k=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight)),W=Math.round(v.videoWidth*k),H=Math.round(v.videoHeight*k);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  const ctx=cv.getContext('2d',{willReadFrequently:true});const mirror=CAM.facing==='user';ctx.save();if(mirror){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(v,0,0,W,H);ctx.restore();
-  if(CAM.model&&CAM.fx!=='none'){try{const r=CAM.model.detectForVideo(v,performance.now());CAM.faces=(r.faceLandmarks||[]).map(l=>faceGeom(mirror?l.map(p=>({x:1-p.x,y:p.y})):l,W,H))}catch(e){}drawFx(ctx,W,H,CAM.faces,CAM.fx)}};
+  const k=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight)),W=Math.round(v.videoWidth*k),H=Math.round(v.videoHeight*k);if(wk.width!==W||wk.height!==H){wk.width=W;wk.height=H}
+  const ctx=wk.getContext('2d',{willReadFrequently:true});const mirror=CAM.facing==='user';ctx.save();if(mirror){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(v,0,0,W,H);ctx.restore();
+  if(CAM.touch)touchUp(ctx,W,H);
+  let found=true;if(CAM.model&&CAM.fx!=='none'){try{const r=CAM.model.detectForVideo(v,performance.now());CAM.faces=(r.faceLandmarks||[]).map(l=>faceGeom(mirror?l.map(p=>({x:1-p.x,y:p.y})):l,W,H))}catch(e){}found=CAM.faces.length>0;if(found)drawFx(ctx,W,H,CAM.faces,CAM.fx)}
+  $('#camHint').hidden=found||CAM.rec;
+  if(CAM.mode==='layout'&&CAM.layout){const LW=720,LH=C.kind==='story'?1280:900;if(cv.width!==LW||cv.height!==LH){cv.width=LW;cv.height=LH}const c2=cv.getContext('2d');c2.fillStyle='#111';c2.fillRect(0,0,LW,LH);
+   cells(CAM.layout,LW,LH).forEach((r,i)=>{if(CAM.shots[i])c2.drawImage(CAM.shots[i],r[0],r[1],r[2],r[3]);else if(i===CAM.shots.length)cover(c2,wk,W,H,r[0],r[1],r[2],r[3]);else{c2.fillStyle='#fff3';c2.font='bold 40px Rubik,sans-serif';c2.textAlign='center';c2.fillText(String(i+1),r[0]+r[2]/2,r[1]+r[3]/2+14)}
+    c2.strokeStyle='#000';c2.lineWidth=4;c2.strokeRect(r[0],r[1],r[2],r[3])})}
+  else{if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.getContext('2d').drawImage(wk,0,0)}
+  if(CAM.frames&&performance.now()-(CAM.lastF||0)>=66){CAM.frames.push(snapSmall(cv));CAM.lastF=performance.now()}};
  CAM.raf=requestAnimationFrame(step)}
-function closeCam(){cancelAnimationFrame(CAM.raf);if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());CAM.stream=null;$('#camV').srcObject=null;$('#cam').hidden=true}
-$('#camX').onclick=closeCam;
-$('#camFlip').onclick=async()=>{CAM.facing=CAM.facing==='user'?'environment':'user';try{await startStream()}catch(e){toast('לא הצלחתי להחליף מצלמה')}};
-$('#camShot').onclick=()=>{const cv=$('#camC');if(!cv.width)return;const url=cv.toDataURL('image/jpeg',.88);const fl=$('#camFlash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
- setTimeout(()=>{closeCam();if(C.kind==='story'){C.imgs=[url];C.orig=[];C.video=C.vurl=C.thumb=null}else{if(C.imgs.length>=10){toast('אפשר עד 10 תמונות בפוסט');return}C.imgs.push(url);C.sel=C.imgs.length-1}C.emoji=null;paintCreate()},180)};
+function touchUp(ctx,W,H){ctx.save();if('filter' in ctx){ctx.filter='blur('+Math.max(2,W/220)+'px)';ctx.globalAlpha=.38;ctx.drawImage(ctx.canvas,0,0);ctx.filter='none'}
+ ctx.globalAlpha=.1;ctx.globalCompositeOperation='soft-light';ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.06;ctx.fillStyle='#ffb3c8';ctx.fillRect(0,0,W,H);ctx.restore()}
+function snapSmall(src){const c=document.createElement('canvas');const k=Math.min(1,640/Math.max(src.width,src.height));c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
+function camStop(){cancelAnimationFrame(CAM.raf);if(CAM.rec){try{CAM.rec.cancel=true;CAM.rec.mr.stop()}catch(e){}}if(CAM.audio)CAM.audio.el.pause();torch(false);if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());CAM.stream=null;$('#camV').srcObject=null;$('#cam').hidden=true;$('#camCount').textContent=''}
+$('#camX').onclick=camStop;
+$('#camFlip').onclick=async()=>{if(CAM.rec)return;CAM.facing=CAM.facing==='user'?'environment':'user';try{await startStream()}catch(e){toast('לא הצלחתי להחליף מצלמה')}};
+$('#camFl').onclick=()=>{CAM.flash=!CAM.flash;camPaintUI()};
+$('#camGal').onclick=()=>{camStop();$('#file').click()};
+$('#camAud').onclick=()=>{if(CAM.audio){CAM.audio.el.pause();URL.revokeObjectURL(CAM.audio.url);CAM.audio=null;camPaintUI();return}$('#camAudIn').click()};
+$('#camAudIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);const el=new Audio(url);el.loop=true;CAM.audio={el,url,name:f.name.replace(/\.[^.]+$/,'').slice(0,26)};camPaintUI();toast('השמע יתנגן ויוקלט כשמצלמים וידאו 🎵')};
+$$('#camSide [data-ct]').forEach(b=>b.onclick=()=>{const t=b.dataset.ct;if(CAM.rec)return;
+ if(t==='more'){$('#camSide').classList.toggle('open')}
+ else if(t==='create'){camStop();setKind('story');C.imgs=[];C.orig=[];C.video=C.vurl=C.thumb=C.poster=null;C.emoji=null;C.textOnly=true;C.bg=rb();paintCreate();textSheet(null);return}
+ else if(t==='boom')CAM.mode=CAM.mode==='boom'?'normal':'boom';
+ else if(t==='hands')CAM.mode=CAM.mode==='hands'?'normal':'hands';
+ else if(t==='layout'){const seq=[0,2,3,4,6];CAM.layout=seq[(seq.indexOf(CAM.layout)+1)%seq.length];CAM.mode=CAM.layout?'layout':'normal';CAM.shots=[];toast(CAM.layout?'פריסה של '+CAM.layout+' תמונות':'הפריסה כבויה')}
+ else if(t==='timer'){CAM.timer=CAM.timer===0?3:CAM.timer===3?10:0;toast(CAM.timer?'טיימר '+CAM.timer+' שניות':'בלי טיימר')}
+ else if(t==='len'){CAM.len=CAM.len===15?30:CAM.len===30?60:15;toast('סרטון עד '+CAM.len+' שניות')}
+ else if(t==='touch'){CAM.touch=!CAM.touch;toast(CAM.touch?'שיפור פנים פועל 🪄':'שיפור פנים כבוי')}
+ camPaintUI()});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function countdown(){for(let s=CAM.timer;s>0;s--){if($('#cam').hidden)return false;$('#camCount').textContent=s;await wait(1000)}$('#camCount').textContent='';return !$('#cam').hidden}
+function torch(on){try{const t=CAM.stream&&CAM.stream.getVideoTracks()[0];if(t&&t.getCapabilities&&t.getCapabilities().torch)t.applyConstraints({advanced:[{torch:on}]})}catch(e){}}
+async function flashOn(){if(!CAM.flash)return;if(CAM.facing==='user'){$('#camFlash').classList.add('hold');await wait(350)}else{torch(true);await wait(400)}}
+function flashOff(){$('#camFlash').classList.remove('hold');if(!CAM.rec)torch(false)}
+function blink(){const fl=$('#camFlash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}
+function jpeg(c,max,q){const k=Math.min(1,max/Math.max(c.width,c.height));if(k===1)return c.toDataURL('image/jpeg',q);const t=document.createElement('canvas');t.width=Math.round(c.width*k);t.height=Math.round(c.height*k);t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',q)}
+async function takePhoto(){if(CAM.busy)return;CAM.busy=true;try{if(!(await countdown()))return;await flashOn();const cv=CAM.mode==='layout'?CAM.w:$('#camC');
+  if(CAM.mode==='layout'){const LW=720,LH=C.kind==='story'?1280:900;const r=cells(CAM.layout,LW,LH)[CAM.shots.length];const c=document.createElement('canvas');c.width=Math.round(r[2]);c.height=Math.round(r[3]);cover(c.getContext('2d'),cv,cv.width,cv.height,0,0,c.width,c.height);CAM.shots.push(c);flashOff();blink();camPaintUI();
+   if(CAM.shots.length<CAM.layout)return;const out=document.createElement('canvas');out.width=1080;out.height=C.kind==='story'?1920:1350;const o=out.getContext('2d');cells(CAM.layout,out.width,out.height).forEach((r,i)=>o.drawImage(CAM.shots[i],r[0],r[1],r[2],r[3]));
+   o.strokeStyle='#fff';o.lineWidth=6;cells(CAM.layout,out.width,out.height).forEach(r=>o.strokeRect(r[0],r[1],r[2],r[3]));gotPhoto(out.toDataURL('image/jpeg',.88));CAM.shots=[];return}
+  const url=jpeg($('#camC'),1080,.88);flashOff();blink();await wait(150);gotPhoto(url)}finally{CAM.busy=false}}
+function gotPhoto(url){camStop();C.textOnly=false;if(C.kind==='story'){C.imgs=[url];C.orig=[];C.video=C.vurl=C.thumb=C.poster=null}else{if(C.video){C.video=C.vurl=C.thumb=C.poster=null}if(C.imgs.length>=10){toast('אפשר עד 10 תמונות בפוסט');return}C.imgs.push(url);C.sel=C.imgs.length-1}C.emoji=null;paintCreate()}
+function pickMime(){if(!window.MediaRecorder)return null;for(const t of['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp8,opus','video/webm'])try{if(MediaRecorder.isTypeSupported(t))return t}catch(e){}return ''}
+function canRecord(){return !!(window.MediaRecorder&&$('#camC').captureStream)&&pickMime()!==null}
+async function startRec(){if(CAM.rec||CAM.busy)return;if(!canRecord()){toast('בטלפון הזה אי אפשר לצלם וידאו עם אפקטים. אפשר לצלם במצלמה הרגילה ולבחור מהגלריה 🖼️');return}
+ CAM.busy=true;try{if(!(await countdown()))return;await flashOn();$('#camFlash').classList.remove('hold')}finally{CAM.busy=false}
+ const vs=$('#camC').captureStream(30);let tracks=vs.getVideoTracks();let ac=null;
+ try{const AC=window.AudioContext||window.webkitAudioContext;ac=CAM.ac||(CAM.ac=new AC());await ac.resume();const dest=ac.createMediaStreamDestination();
+  const mic=CAM.stream.getAudioTracks();if(mic.length)ac.createMediaStreamSource(new MediaStream(mic)).connect(dest);
+  if(CAM.audio){if(!CAM.audio.node)CAM.audio.node=ac.createMediaElementSource(CAM.audio.el);CAM.audio.node.disconnect();CAM.audio.node.connect(dest);CAM.audio.node.connect(ac.destination);CAM.audio.el.currentTime=0;CAM.audio.el.play().catch(()=>{})}
+  tracks=tracks.concat(dest.stream.getAudioTracks())}catch(e){const mic=CAM.stream.getAudioTracks();tracks=tracks.concat(mic)}
+ const mime=pickMime();let mr;try{mr=new MediaRecorder(new MediaStream(tracks),mime?{mimeType:mime,videoBitsPerSecond:1500000,audioBitsPerSecond:96000}:{videoBitsPerSecond:1500000})}catch(e){mr=new MediaRecorder(new MediaStream(tracks))}
+ const rec={mr,chunks:[],t0:performance.now(),poster:jpeg($('#camC'),540,.8),mime};CAM.rec=rec;
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)rec.chunks.push(e.data)};
+ mr.onstop=()=>{clearInterval(rec.iv);if(CAM.audio)CAM.audio.el.pause();flashOff();$('#camShot').classList.remove('rec');$('#camShot').style.setProperty('--p',0);$('#camRecT').textContent='';CAM.rec=null;camPaintUI();
+  if(rec.cancel)return;const secs=(performance.now()-rec.t0)/1000;if(secs<1){toast('לחיצה ארוכה יותר כדי לצלם וידאו');return}
+  gotVideo(new Blob(rec.chunks,{type:(mr.mimeType||mime||'video/mp4').split(';')[0]}),rec.poster)};
+ mr.start(250);$('#camShot').classList.add('rec');camPaintUI();
+ rec.iv=setInterval(()=>{const s=(performance.now()-rec.t0)/1000;$('#camShot').style.setProperty('--p',Math.min(100,s/CAM.len*100));$('#camRecT').textContent='0:'+String(Math.floor(s)).padStart(2,'0');if(s>=CAM.len)stopRec()},100)}
+function stopRec(){if(CAM.rec&&CAM.rec.mr.state!=='inactive')CAM.rec.mr.stop()}
+async function boomerang(){if(CAM.busy||CAM.rec)return;if(!canRecord()){toast('בטלפון הזה אי אפשר לצלם בומרנג');return}CAM.busy=true;
+ try{if(!(await countdown()))return;$('#camMode').textContent='מצלמת בומרנג…';CAM.lastF=0;CAM.frames=[];await wait(1100);const fr=CAM.frames;CAM.frames=null;if(fr.length<4){toast('לא הצלחתי לצלם בומרנג');return}
+  const seq=fr.slice(0,40);const out=document.createElement('canvas');out.width=seq[0].width;out.height=seq[0].height;const o=out.getContext('2d');o.drawImage(seq[0],0,0);
+  $('#camMsg').textContent='מכינה בומרנג… ∞';$('#camMsg').hidden=false;const mime=pickMime();const st=out.captureStream(30);const mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:1500000}:undefined);const ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  const done=new Promise(r=>mr.onstop=r);mr.start(250);const order=[];for(let l=0;l<3;l++){order.push(...seq.map((_,i)=>i));order.push(...seq.map((_,i)=>seq.length-1-i))}
+  for(const i of order){o.drawImage(seq[i],0,0);await wait(1000/30)}mr.stop();await done;$('#camMsg').hidden=true;
+  gotVideo(new Blob(ch,{type:(mr.mimeType||mime||'video/mp4').split(';')[0]}),jpeg(seq[0],540,.8))}finally{CAM.busy=false;CAM.frames=null;camPaintUI()}}
+async function gotVideo(blob,poster){if(blob.size>15*1048576){toast('הסרטון יצא גדול מדי (מעל 15MB). נסי לצלם קצר יותר');return}
+ const url=URL.createObjectURL(blob);const data=await readURL(blob);camStop();C.textOnly=false;C.imgs=[];C.orig=[];C.emoji=null;C.video=data;C.vurl=url;C.poster=poster;C.thumb=poster;paintCreate()}
+/* shutter: tap = photo, hold = video (or by mode) */
+let shotT=0,holding=false;
+$('#camShot').addEventListener('contextmenu',e=>e.preventDefault());
+$('#camShot').addEventListener('pointerdown',e=>{e.preventDefault();if(CAM.busy)return;holding=false;
+ if(CAM.mode==='normal'&&!CAM.rec&&!CAM.timer)shotT=setTimeout(()=>{holding=true;startRec()},350)});
+$('#camShot').addEventListener('pointerup',e=>{e.preventDefault();clearTimeout(shotT);
+ if(CAM.mode==='hands'){CAM.rec?stopRec():startRec();return}
+ if(CAM.mode==='boom'){boomerang();return}
+ if(holding){holding=false;stopRec();return}
+ if(!CAM.rec)takePhoto()});
+$('#camShot').addEventListener('pointercancel',()=>{clearTimeout(shotT);if(holding){holding=false;stopRec()}});
 /* ---------- create ---------- */
 const rb=()=>Math.floor(Math.random()*BGS.length);
 let C={kind:'post',imgs:[],video:null,vurl:null,thumb:null,filter:0,emoji:null,bg:rb(),ov:[]};
 function setKind(k){C.kind=k;$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.kind===k));$('#share').textContent=k==='story'?'הוספה לסטורי':'שיתוף';
- $('#file').accept=k==='story'?'image/*,video/*':'image/*';$('#file').multiple=k==='post';$('#dropT').textContent=k==='story'?'צילום או בחירה: תמונה או סרטון':'צילום או בחירת תמונות (עד 10)';
- $('#vidHint').hidden=k!=='story';$('#capBox').hidden=k==='story';
- if(k==='post'&&C.video){C.video=C.vurl=C.thumb=null}if(k==='story'&&C.imgs.length>1)C.imgs=C.imgs.slice(0,1);paintCreate()}
+ $('#file').accept='image/*,video/*';$('#file').multiple=k==='post';$('#dropT').textContent=k==='story'?'בחירה מהגלריה: תמונה או סרטון':'בחירה מהגלריה: תמונות (עד 10) או סרטון';
+ $('#capBox').hidden=k==='story';if(k==='post')C.textOnly=false;
+ if(k==='story'&&C.imgs.length>1)C.imgs=C.imgs.slice(0,1);paintCreate()}
 $$('.seg button').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
-function paintCreate(){const story=C.kind==='story';const has=!!(C.imgs.length||C.video||C.emoji);
+function paintCreate(){const story=C.kind==='story';const has=!!(C.imgs.length||C.video||C.emoji||(story&&C.textOnly));
  $('#sedit').hidden=!(story&&has);$('#drop').hidden=story&&has;
+ const vp=$('#vprev');const pv=!story&&!!C.video;vp.hidden=!pv;if(pv){if(vp.dataset.u!==C.vurl){vp.src=C.vurl;vp.dataset.u=C.vurl}vp.style.filter=FILTERS[C.filter][1];vp.play().catch(()=>{})}else{vp.pause()}
  const p=$('#prev');p.hidden=story||!C.imgs.length;if(C.imgs.length){p.src=C.imgs[story?0:(C.sel||0)]||C.imgs[0];p.style.filter=FILTERS[C.filter][1]}
  const s=$('#strip');s.hidden=story||!C.imgs.length;
  if(!s.hidden){C.sel=Math.min(C.sel||0,Math.max(0,C.imgs.length-1));s.innerHTML=C.imgs.map((x,i)=>`<div data-sel="${i}" class="${i===C.sel?'sel':''}" style="background-image:url(${x});filter:${FILTERS[C.filter][1]}"><button type="button" data-rm="${i}" aria-label="הסרה">×</button></div>`).join('')+(C.imgs.length<10?'<div id="addMore" style="display:grid;place-items:center;background:var(--soft);font-size:26px;cursor:pointer">+</div>':'');
   $$('#strip [data-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=+b.dataset.rm;C.imgs.splice(k,1);if(C.orig)C.orig.splice(k,1);paintCreate()});$$('#strip [data-sel]').forEach(d=>d.onclick=()=>{C.sel=+d.dataset.sel;paintCreate()});const am=$('#addMore');if(am)am.onclick=()=>$('#file').click()}
  $$('#cEmo button').forEach(x=>x.classList.toggle('on',x.dataset.e===C.emoji));
- $('#fxBtn').hidden=story||!C.imgs.length;$('#camBtn').hidden=story&&has;$('#fxTool').hidden=!C.imgs.length;
+ $('#fxBtn').hidden=story||!C.imgs.length;$('#camBtn').hidden=story&&has;$('#fxTool').hidden=!C.imgs.length;$('#vidHint').hidden=has;$('#filters').hidden=!(C.imgs.length||C.video);
  if(story&&has)paintFrame();renderFilters();check()}
-function paintFrame(){const m=$('#smedia');m.style.background=(C.imgs.length||C.video)?'#000':BGS[C.bg];
+function paintFrame(){const m=$('#smedia');m.style.background=(C.imgs.length||C.video)?'#000':BGS[C.bg];if(!C.imgs.length&&!C.video&&!C.emoji){m.innerHTML='';paintOv();return}
  if(C.video){let v=m.querySelector('video');if(!v||v.dataset.u!==C.vurl){m.innerHTML='';v=document.createElement('video');v.src=C.vurl;v.dataset.u=C.vurl;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');m.appendChild(v);v.play().catch(()=>{})}v.style.filter=FILTERS[C.filter][1]}
  else if(C.imgs.length)m.innerHTML=`<img src="${C.imgs[0]}" alt="" style="filter:${FILTERS[C.filter][1]}">`;else m.innerHTML=esc(C.emoji);
  paintOv()}
-function paintOv(){$('#sovl').innerHTML=C.ov.map((o,i)=>ovHTML(o,i,'edit')).join('')}
+function paintOv(){$('#sovl').innerHTML=C.ov.map((o,i)=>ovHTML(o,i,'edit')).join('');check()}
 function renderFilters(){const src=C.imgs[0]||C.thumb;$('#filters').hidden=!src;$('#filters').innerHTML=FILTERS.map(([n,f],i)=>`<button type="button" data-f="${i}" class="${C.filter===i?'on':''}"><div class="th" style="${src?`background-image:url(${src});`:''}filter:${f}"></div>${n}</button>`).join('');
  $$('#filters button').forEach(b=>b.onclick=()=>{C.filter=+b.dataset.f;paintCreate()})}
 function setupCreate(){$('#cEmo').innerHTML=EMO.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('');
- $$('#cEmo button').forEach(b=>b.onclick=()=>{C.imgs=[];C.orig=[];C.video=C.vurl=C.thumb=null;C.emoji=b.dataset.e;paintCreate()});paintCreate()}
-function check(){$('#share').disabled=!(C.imgs.length||C.video||C.emoji)}
+ $$('#cEmo button').forEach(b=>b.onclick=()=>{C.imgs=[];C.orig=[];C.video=C.vurl=C.thumb=C.poster=null;C.textOnly=false;C.emoji=b.dataset.e;paintCreate()});setKind(C.kind)}
+function check(){$('#share').disabled=!(C.imgs.length||C.video||C.emoji||(C.kind==='story'&&C.textOnly&&C.ov.length))}
 function readURL(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
+async function readVideo(f){if(f.size>15*1048576)throw new Error('הסרטון גדול מדי. עד 15MB, נסי סרטון קצר יותר');
+ const url=URL.createObjectURL(f);const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;
+ await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('לא הצלחתי לפתוח את הסרטון'));setTimeout(ok,4000)});
+ if(v.duration>61)throw new Error('הסרטון ארוך מדי. עד 60 שניות');
+ let poster=null;try{const c=document.createElement('canvas');const k=Math.min(1,540/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k)||320;c.height=Math.round(v.videoHeight*k)||320;c.getContext('2d').drawImage(v,0,0,c.width,c.height);poster=c.toDataURL('image/jpeg',.8)}catch(x){}
+ const type=(f.type||'video/mp4').split(';')[0];const data=await readURL(type===f.type?f:new Blob([f],{type}));return{url,data,poster}}
 $('#file').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
- try{if(C.kind==='story'){const f=fs[0];C.emoji=null;
-   if(f.type.startsWith('video/')){
-    if(f.size>15*1048576){toast('הסרטון גדול מדי. עד 15MB, נסי סרטון קצר יותר');return}
-    const url=URL.createObjectURL(f);const v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=url;
-    await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('לא הצלחתי לפתוח את הסרטון'))});
-    if(v.duration>31){toast('הסרטון ארוך מדי. עד 30 שניות');return}
-    try{const c=document.createElement('canvas');c.width=160;c.height=Math.round(160*v.videoHeight/v.videoWidth)||160;c.getContext('2d').drawImage(v,0,0,c.width,c.height);C.thumb=c.toDataURL('image/jpeg',.6)}catch(x){C.thumb=null}
-    C.imgs=[];C.orig=[];C.vurl=url;C.video=await readURL(f)}
-   else{C.video=C.vurl=C.thumb=null;C.imgs=[await shrink(f,1080)];C.orig=[]}}
-  else{if(fs.some(f=>f.type.startsWith('video/')))toast('סרטונים אפשר רק בסטורי');const room=10-C.imgs.length;const ims=fs.filter(f=>!f.type.startsWith('video/'));
-   if(ims.length>room)toast('אפשר עד 10 תמונות בפוסט');for(const f of ims.slice(0,room))C.imgs.push(await shrink(f,1080));if(ims.length)C.emoji=null}
+ try{const vid=fs.find(f=>f.type.startsWith('video/')||/\.(mov|mp4|m4v|webm)$/i.test(f.name));
+  if(vid){if(fs.length>1)toast('סרטון עולה לבד, בלי תמונות נוספות');const r=await readVideo(vid);C.imgs=[];C.orig=[];C.emoji=null;C.textOnly=false;C.vurl=r.url;C.video=r.data;C.poster=r.poster;C.thumb=r.poster}
+  else if(C.kind==='story'){C.video=C.vurl=C.thumb=C.poster=null;C.emoji=null;C.textOnly=false;C.imgs=[await shrink(fs[0],1080)];C.orig=[]}
+  else{if(C.video){C.video=C.vurl=C.thumb=C.poster=null}const room=10-C.imgs.length;if(fs.length>room)toast('אפשר עד 10 תמונות בפוסט');for(const f of fs.slice(0,room))C.imgs.push(await shrink(f,1080));C.emoji=null}
   paintCreate()}catch(x){toast(x.message||'לא הצלחתי לפתוח את הקובץ')}};
 function shrink(file,max,square){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{let sw=im.width,sh=im.height,sx=0,sy=0;if(square){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=(sh-s)/2;sw=sh=s}
  const k=Math.min(1,max/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>no(new Error('לא הצלחתי לפתוח את התמונה'));im.src=u})}
@@ -740,7 +869,7 @@ function editItem(i){const o=C.ov[i];if(!o)return;if(o.t==='text')return textShe
  $$('#shBody [data-sz]').forEach(b=>b.onclick=()=>{o.s=Math.max(.4,Math.min(4,o.s*(+b.dataset.sz>0?1.25:.8)));paintOv()});
  $$('#shBody [data-rot]').forEach(b=>b.onclick=()=>{o.r=Math.max(-45,Math.min(45,(o.r||0)+15*b.dataset.rot));paintOv()});
  $('#oDel').onclick=()=>{C.ov.splice(i,1);closeSheet();paintOv()};$('#oOk').onclick=closeSheet}
-function textSheet(i){const o=i==null?{t:'text',v:'',x:.5,y:.4,s:1,c:0,f:0,b:false,r:0}:C.ov[i];
+function textSheet(i){const o=i==null?{t:'text',v:'',x:.5,y:.4,s:1,c:(C.imgs.length||C.video)?0:1,f:0,b:false,r:0}:C.ov[i];
  openSheet(`<h3>${i==null?'טקסט חדש':'עריכת טקסט'}</h3><textarea id="tv" rows="2" maxlength="80" placeholder="מה לכתוב?">${esc(o.v)}</textarea>
  <div class="sw">${TCOL.map((c,k)=>`<button type="button" data-c="${k}" style="background:${c}" class="${o.c===k?'on':''}" aria-label="צבע"></button>`).join('')}</div>
  <div class="fbtns">${['רגיל','כיפי','אלגנטי','ניאון'].map((n,k)=>`<button type="button" data-fo="${k}" class="${(o.f||0)===k?'on':''}">${n}</button>`).join('')}<button type="button" data-bx class="${o.b?'on':''}">רקע</button></div>
@@ -764,9 +893,9 @@ function pollSheet(i){const o=i==null?{t:'poll',q:'',o:['כן','לא'],x:.5,y:.6
  $('#pOk').onclick=()=>{o.q=$('#pq').value.trim()||'מה דעתכן?';o.o=[$('#po0').value.trim()||'כן',$('#po1').value.trim()||'לא'];if(i==null)C.ov.push(o);closeSheet();paintOv()}}
 $('#share').onclick=async()=>{const b=$('#share');b.disabled=true;const label=b.textContent;const story=C.kind==='story';
  b.textContent=C.video?'מעלה סרטון… זה יכול לקחת רגע':C.imgs.length>1?'מעלה '+C.imgs.length+' תמונות…':'מעלה…';
- try{let video=C.video;if(video)video=video.replace(/^data:[^;]*;/,m=>/video\/(mp4|quicktime|webm|x-m4v)/.test(m)?m:'data:video/mp4;');
-  const d=await api('createPost',CODE,story?{kind:'story',image:C.imgs[0]||null,video:video,emoji:C.emoji,filter:C.filter,bg:C.bg,overlay:C.ov}:{kind:'post',images:C.imgs,emoji:C.emoji,filter:C.filter,bg:C.bg,caption:$('#cap').value});
-  toast(story?'נוסף לסטורי שלך ✨':'הפוסט פורסם 💗');$('#cap').value='';C={kind:C.kind,imgs:[],video:null,vurl:null,thumb:null,filter:0,emoji:null,bg:rb(),ov:[]};paintCreate();setData(d);go('home')}
+ try{let video=C.video;if(video){const m=video.match(/^data:([^;,]*)[^,]*,/);const t=m&&/^video\/(mp4|quicktime|webm|x-m4v)$/.test(m[1])?m[1]:'video/mp4';video='data:'+t+';base64,'+video.slice(video.indexOf(',')+1)}
+  const d=await api('createPost',CODE,story?{kind:'story',image:C.imgs[0]||null,video:video,poster:C.poster,emoji:C.emoji,filter:C.filter,bg:C.bg,overlay:C.ov}:{kind:'post',images:C.imgs,video:video,poster:C.poster,emoji:C.emoji,filter:C.filter,bg:C.bg,caption:$('#cap').value});
+  toast(story?'נוסף לסטורי שלך ✨':'הפוסט פורסם 💗');$('#cap').value='';C={kind:C.kind,imgs:[],video:null,vurl:null,thumb:null,poster:null,filter:0,emoji:null,bg:rb(),ov:[],textOnly:false};paintCreate();setData(d);go('home')}
  catch(e){err(e)}finally{b.textContent=label;check()}};
 
 /* ---------- profile ---------- */
