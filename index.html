@@ -99,8 +99,8 @@ textarea,.inp{width:100%;border:1px solid var(--line);background:var(--bg);borde
 .colors button{width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
 .colors button.on{box-shadow:0 0 0 3px var(--pink)}
 .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.row>*{flex:1}
-.mrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.mrow:last-child{border:0}
-.mrow b{flex:1}.mcode{font-family:monospace;font-size:17px;letter-spacing:2px;background:var(--soft);border-radius:8px;padding:4px 8px;border:0}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.mrow:last-child{border:0}
+.mrow b{flex:1 1 100%}.mcode{font-family:monospace;font-size:17px;letter-spacing:2px;background:var(--soft);border-radius:8px;padding:4px 8px;border:0}
 .off{opacity:.45}
 .rep{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.rep:last-child{border:0}
 
@@ -363,12 +363,15 @@ function renderAdmin(a){
  $('#adminP').innerHTML=`<h2>ניהול הקבוצה</h2>
  <form id="addM" style="display:flex;gap:8px"><input class="inp" id="addN" maxlength="24" placeholder="שם של חברה חדשה"><button class="ghost" style="flex:none">הוספה</button></form>
  <p style="font-size:13px;color:var(--muted)">כל חברה מקבלת קוד משלה. לחיצה על קוד מאפשרת להעתיק אותו או להחליף אותו בקוד פשוט יותר.</p>
- ${a.members.map(m=>`<div class="mrow ${m.active?'':'off'}"><b>${esc(m.name)}${m.admin?' (מנהל)':''}</b><button class="mcode" data-copy="${esc(m.code)}">${esc(m.code)}</button>${m.admin?'':`<button class="ghost" data-tog="${esc(m.id)}" data-on="${m.active?0:1}">${m.active?'חסימה':'החזרה'}</button>`}</div>`).join('')}
+ ${a.members.map(m=>`<div class="mrow ${m.active?'':'off'}"><b>${esc(m.name)}${m.admin?' (מנהל)':''}</b><button class="mcode" data-copy="${esc(m.code)}">${esc(m.code)}</button>${m.id===ME.id?'':`<button class="ghost" data-adm="${esc(m.id)}" data-on="${m.admin?0:1}">${m.admin?'הסרת ניהול':'הפיכה למנהל/ת'}</button>`}${m.admin?'':`<button class="ghost" data-tog="${esc(m.id)}" data-on="${m.active?0:1}">${m.active?'חסימה':'החזרה'}</button>`}</div>`).join('')}
  <h2 style="margin-top:20px">דיווחים</h2>
  ${a.reported.length?a.reported.map(r=>`<div class="rep"><b>${esc(r.name)}</b>: ${esc(r.caption||'(בלי כיתוב)')}<br><span style="color:var(--muted)">${esc(r.report)}</span><div class="row" style="margin-top:8px"><button class="ghost" data-clear="${esc(r.id)}">הכול בסדר</button><button class="ghost" style="color:#e5484d" data-hide="${esc(r.id)}">הסתרה</button></div></div>`).join(''):'<p style="color:var(--muted)">אין דיווחים פתוחים.</p>'}`;
  $('#addM').onsubmit=async e=>{e.preventDefault();const n=$('#addN').value.trim();if(!n)return;try{renderAdmin(await api('adminAddMember',CODE,n));toast('נוספה '+n)}catch(e){err(e)}};
  $$('[data-copy]').forEach(b=>b.onclick=()=>codeSheet(a.members.find(m=>m.code===b.dataset.copy)));
  $$('[data-tog]').forEach(b=>b.onclick=async()=>{try{renderAdmin(await api('adminSetActive',CODE,b.dataset.tog,b.dataset.on==='1'))}catch(e){err(e)}});
+ $$('[data-adm]').forEach(b=>b.onclick=()=>{const m=a.members.find(x=>x.id===b.dataset.adm);const on=b.dataset.on==='1';
+  openSheet(`<div class="menu"><h3>${on?'להפוך את '+esc(m.name)+' למנהל/ת?':'להסיר את הניהול מ'+esc(m.name)+'?'}</h3><p style="text-align:center;color:var(--muted);margin:0 0 8px;font-size:14px">${on?'מנהלים יכולים להוסיף ולחסום משתמשות, לשנות קודים, להסתיר פוסטים ולראות דיווחים.':'היא תמשיך להשתמש באפליקציה כרגיל, בלי מסך הניהול.'}</p><button class="${on?'':'del'}" id="aYes">${on?'כן, להפוך למנהל/ת':'כן, להסיר'}</button><button id="aNo">ביטול</button></div>`);
+  $('#aNo').onclick=closeSheet;$('#aYes').onclick=async()=>{closeSheet();try{renderAdmin(await api('adminSetAdmin',CODE,m.id,on));toast(on?m.name+' מנהל/ת עכשיו':'הניהול הוסר')}catch(e){err(e)}}});
  $$('[data-clear]').forEach(b=>b.onclick=async()=>{try{renderAdmin(await api('adminClearReport',CODE,b.dataset.clear))}catch(e){err(e)}});
  $$('[data-hide]').forEach(b=>b.onclick=async()=>{try{setData(await api('deletePost',CODE,b.dataset.hide));loadAdmin()}catch(e){err(e)}})}
 
