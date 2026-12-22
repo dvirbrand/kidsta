@@ -31,7 +31,8 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="hg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffb13b"/><stop offset=".45" stop-color="#ff3a5e"/><stop offset="1" stop-color="#c13ad6"/></linearGradient></svg>
 <style>
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:60}
 .logo{font-family:var(--logo);font-size:var(--logosize);font-weight:400;color:var(--logoink);margin:0;line-height:1;letter-spacing:0}
@@ -135,11 +136,9 @@ main{max-width:600px;margin:auto;padding:0 0 calc(80px + env(safe-area-inset-bot
 <header>
  <h1 class="logo" id="hlogo">Kidsta</h1>
  <button class="ib bell" id="bellBtn" aria-label="התראות"><svg class="i" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.5A5 5 0 0 1 12 6.7a5 5 0 0 1 9.4 4.3c-1.9 4.9-9.4 9.5-9.4 9.5z"/></svg><span class="dot" id="bellDot" hidden></span></button>
- <button class="ib" id="skinBtn" aria-label="עיצוב"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.6-9-7.6z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></button>
- <button class="ib" id="refresh" aria-label="רענון"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
 </header>
 <main>
- <section id="home" class="page on"><div class="stories" id="stories"></div><div id="feed"></div></section>
+ <section id="home" class="page on"><div id="ptr"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M18.4 5.6l-2.9 2.9M8.5 15.5l-2.9 2.9"/></svg></div><div class="stories" id="stories"></div><div id="feed"></div></section>
 
 <style>
 .wrap{padding:14px}
@@ -152,7 +151,7 @@ main{max-width:600px;margin:auto;padding:0 0 calc(80px + env(safe-area-inset-bot
 .grid img{width:100%;height:100%;object-fit:cover}
 .h3{font-size:16px;font-weight:700;margin:18px 0 8px}
 </style>
- <section id="search" class="page"><div class="wrap"><input class="search" id="q" placeholder="חיפוש" autocomplete="off"><div id="people"></div><div class="h3">כל הפוסטים</div></div><div class="grid" id="explore"></div></section>
+ <section id="search" class="page"><div class="wrap"><input class="search" id="q" placeholder="חיפוש" autocomplete="off"><div id="people"></div><p></p></div><div class="grid" id="explore"></div></section>
 
 <style>
 .panel{background:var(--card);padding:16px}
@@ -234,20 +233,23 @@ h2{font-size:20px;margin:0 0 12px;line-height:1.2}
 .cmode{font-size:12px;font-weight:700;letter-spacing:1px;opacity:.9;text-shadow:0 1px 3px #000}
 .egrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;overflow:auto;max-height:40vh}.egrid button{border:0;background:none;font-size:28px;padding:4px}
 </style>
- <section id="create" class="page"><div class="panel">
-   <h2>יצירה חדשה</h2>
+ <section id="reels" class="page"></section>
+ <section id="create" class="page"><div class="tb"><button class="ib" id="crX" aria-label="סגירה" style="font-size:30px;line-height:1">×</button><b id="crT">פוסט חדש</b></div><div class="panel">
    <div class="seg"><button class="on" data-kind="post">פוסט</button><button data-kind="story">סטורי</button></div>
    <label class="drop" id="drop"><input type="file" accept="image/*" id="file" multiple hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="4"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg><span id="dropT">בחירה מהגלריה: תמונות (עד 10) או סרטון</span><img id="prev" alt="" hidden><video id="vprev" muted loop playsinline hidden></video></label>
    <button type="button" class="btn" id="camBtn" style="width:100%;margin-top:8px">📸 מצלמה עם אפקטים חיים</button>
+   <div class="row" id="quickS" style="margin-top:8px" hidden><button type="button" class="btn" id="qsM">🎵 סטורי עם מוזיקה</button><button type="button" class="btn" id="qsT">Aa סטורי של טקסט</button></div>
    <div class="strip" id="strip" hidden></div>
    <button type="button" class="btn" id="fxBtn" style="width:100%;margin-top:8px" hidden>✨ אפקטים לפנים (עיניים בוהקות, פרצוף מעוות…)</button>
    <div id="sedit" hidden>
+    <button type="button" id="seX" aria-label="סגירה">×</button>
+    <div class="stools"><button type="button" data-tool="text"><b>Aa</b>טקסט</button><button type="button" data-tool="sticker"><b>😊</b>מדבקה</button><button type="button" data-tool="music"><b><svg class="i" viewBox="0 0 24 24"><path d="M9 18V6l11-2.5V15"/><circle cx="6.3" cy="18" r="2.7"/><circle cx="17.3" cy="15.3" r="2.7"/></svg></b>מוזיקה</button><button type="button" data-tool="poll"><b>📊</b>סקר</button><button type="button" data-tool="time"><b>🕒</b>שעה</button><button type="button" data-tool="filter" id="filTool"><b>✨</b>פילטר</button><button type="button" data-tool="fx" id="fxTool"><b>🤪</b>פנים</button><button type="button" data-tool="bg" id="bgTool"><b>🎨</b>רקע</button><button type="button" data-tool="cam"><b>📷</b>מצלמה</button><button type="button" data-tool="swap"><b>🖼️</b>גלריה</button></div>
     <div class="sframe" id="sframe"><div class="media" id="smedia"></div><div class="ovl" id="sovl"></div></div>
-    <div class="stools"><button type="button" data-tool="text"><b>Aa</b>טקסט</button><button type="button" data-tool="sticker"><b>😊</b>מדבקה</button><button type="button" data-tool="poll"><b>📊</b>סקר</button><button type="button" data-tool="time"><b>🕒</b>שעה</button><button type="button" data-tool="fx" id="fxTool"><b>🤪</b>פנים</button><button type="button" data-tool="swap"><b>🔄</b>החלפה</button><button type="button" data-tool="cam"><b>📸</b>מצלמה</button></div>
-    <p class="hint" style="text-align:center">גוררים מדבקות למקום. לחיצה על מדבקה כדי לשנות או למחוק.</p>
+    <div id="sfil" hidden></div>
+    <div class="sbot"><button type="button" id="seShare"></button></div>
    </div>
    <p class="hint" id="vidHint">אפשר גם סרטון: עד 60 שניות ועד 15MB.</p>
-   <div class="filters" id="filters"></div>
+   <div id="filHome"><div class="filters" id="filters"></div></div>
    <span class="lbl">או בלי תמונה: אימוג'י על רקע צבעוני</span>
    <div class="emojis" id="cEmo"></div>
    <div id="capBox"><span class="lbl">כיתוב</span>
@@ -291,8 +293,8 @@ h2{font-size:20px;margin:0 0 12px;line-height:1.2}
    <div class="row"><button class="btn" id="logout" style="color:var(--like)">יציאה מהחשבון</button></div>
   </div>
   <div id="pGrid"></div>
-  <div class="panel" id="adminP" hidden></div>
  </section>
+ <section id="admin" class="page"><div class="tb"><button class="ib" id="adX" aria-label="חזרה"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><b>ניהול הקבוצה</b></div><div class="panel" id="adminP"></div></section>
 </main>
 <style>
 nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
@@ -301,9 +303,10 @@ nav button.on{opacity:1}nav button.on svg{stroke-width:2.6}
 nav .av{width:28px;height:28px;font-size:15px}nav button.on .av{box-shadow:0 0 0 2px var(--ink)}
 </style>
 <nav>
- <button class="on" data-go="home" aria-label="בית"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></button>
- <button data-go="search" aria-label="חיפוש"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+ <button class="on" data-go="home" aria-label="בית"><svg class="i o" viewBox="0 0 24 24"><path d="M3.5 10.2L12 3l8.5 7.2V20a1 1 0 0 1-1 1H15v-6a3 3 0 0 0-6 0v6H4.5a1 1 0 0 1-1-1z"/></svg><svg class="i f" viewBox="0 0 24 24" style=fill:currentColor><path d="M3.5 10.2L12 3l8.5 7.2V20a1 1 0 0 1-1 1H15v-6a3 3 0 0 0-6 0v6H4.5a1 1 0 0 1-1-1z"/></svg></button>
+ <button data-go="search" aria-label="חיפוש"><svg class="i o" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg><svg class="i f" viewBox="0 0 24 24" style="stroke-width:3"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg></button>
  <button data-go="create" aria-label="יצירה"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
+ <button data-go="reels" aria-label="סרטונים"><svg class="i o" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><svg class="i f" viewBox="0 0 24 24" style="fill:currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" style="fill:var(--card);stroke:var(--card)"/></svg></button>
  <button data-go="profile" aria-label="פרופיל" id="navMe"></button>
 </nav>
 </div>
@@ -346,14 +349,14 @@ nav .av{width:28px;height:28px;font-size:15px}nav button.on .av{box-shadow:0 0 0
 .burst{position:fixed;pointer-events:none;z-index:80;font-size:26px;animation:fly 1s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6);opacity:0}}
 </style>
-<div class="ov" id="sv"><div class="bars" id="svBars"></div><div class="swho" id="svWho"></div><div class="tools"><button id="svX" aria-label="סגירה">×</button><button id="svSnd" aria-label="קול" hidden>🔇</button><button id="svMore" aria-label="אפשרויות" hidden>⋯</button></div><div class="load" id="svLoad" hidden>טוען סרטון…</div><div class="stage" id="svStage"></div><button class="tap" style="right:0" id="svPrev" aria-label="הקודם"></button><button class="tap" style="left:0" id="svNext" aria-label="הבא"></button><div class="scap" id="svCap"></div></div>
+<div class="ov" id="sv"><div class="bars" id="svBars"></div><div class="swho" id="svWho"></div><div class="tools"><button id="svX" aria-label="סגירה">×</button><button id="svSnd" aria-label="קול" hidden></button><button id="svMore" aria-label="אפשרויות">⋯</button></div><div class="load" id="svLoad" hidden>טוען…</div><div class="stage" id="svStage"></div><button class="tap" style="right:0" id="svPrev" aria-label="הקודם"></button><button class="tap" style="left:0" id="svNext" aria-label="הבא"></button><div class="scap" id="svCap" hidden></div><div id="svQ" hidden><div></div><p id="svPriv"></p></div><div id="svBot"></div></div>
 <div class="ov" id="sheet"><div class="sh" id="shBody"></div></div>
 <input type="file" accept="image/*" capture="user" id="camIn" hidden>
 <input type="file" accept="image/*" id="galIn" hidden>
 <div id="toast"></div>
 <div id="cam" hidden><video id="camV" playsinline muted></video><canvas id="camC"></canvas><div id="camFlash"></div><div id="camCount"></div>
 <div class="ctop"><button id="camX" aria-label="סגירה">×</button><div class="mid"><button class="chip" id="camFl" aria-label="פלאש">⚡ כבוי</button></div><button id="camFlip" aria-label="החלפת מצלמה">🔄</button></div>
-<button id="camAud">🎵 הוספת שמע</button>
+<button id="camAud">🎵 הוספת מוזיקה</button>
 <div class="cside" id="camSide">
  <button data-ct="create"><i>Aa</i><span>יצירה</span></button>
  <button data-ct="boom"><i>∞</i><span>בומרנג</span></button>
@@ -369,6 +372,125 @@ nav .av{width:28px;height:28px;font-size:15px}nav button.on .av{box-shadow:0 0 0
 <input type="file" id="camAudIn" accept="audio/*" hidden></div>
 <div id="quiet" hidden><div><div class="moon">🌙</div><h2>Kidsta נחה עכשיו</h2><p id="qText"></p><button class="btn" id="qRetry" style="background:#fff3;color:#fff">לבדוק שוב</button></div></div>
 
+<style>
+/* ===== app layout ===== */
+:root{--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--sab:env(safe-area-inset-bottom);--sat:env(safe-area-inset-top);--navh:50px}
+:root:not([data-skin]),[data-skin=classic],[data-skin=night]{--font:var(--ui)}
+[data-skin=night]{--soft:#25282e;--line:#23262b}
+html,body{overscroll-behavior-y:contain}
+button,nav,header{touch-action:manipulation}
+svg.i{width:25px;height:25px;stroke-width:2}
+header{height:calc(52px + var(--sat));padding:var(--sat) 10px 0 6px;border:0;padding-inline:14px 6px}
+header .logo{padding:0;margin-inline-end:auto}
+.bell .dot{top:9px;left:8px;width:9px;height:9px}
+body:not([data-page=home]) header{display:none}
+main{padding-bottom:calc(var(--navh) + var(--sab))}
+nav{height:calc(var(--navh) + var(--sab));padding:0 0 var(--sab);align-items:center}
+nav button{flex:1;height:var(--navh);width:auto;opacity:1}
+nav button .f{display:none}nav button.on .f{display:block}nav button.on .o{display:none}
+nav .av{width:26px;height:26px;font-size:14px}nav button.on .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.tb{position:sticky;top:0;z-index:5;background:var(--card);height:calc(48px + var(--sat));padding:var(--sat) 6px 0;display:flex;align-items:center;font-weight:700;font-size:17px}
+.tb b{flex:1;padding-inline:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb .ib+b{padding-inline:2px}
+#ptr{height:0;overflow:hidden;display:grid;place-items:center;color:var(--muted)}#ptr.anim{transition:height .25s}#ptr svg{width:24px;height:24px}#ptr.spin svg{animation:spin .8s linear infinite}
+@media(hover:hover){.ib:hover{opacity:.6}}
+/* stories tray */
+.stories{gap:10px;padding:8px 12px 10px;border:0}
+.story{width:84px}.story .rg{padding:2.5px}.story .av{width:74px;height:74px;font-size:34px;border-width:3px}.story .add .av{width:78px;height:78px}
+.story .rg.seen{padding:1.5px;margin:1px}.story:active{transform:scale(.95)}
+.plus{width:24px;height:24px;border-width:3px;font-size:16px;font-weight:700}
+/* posts */
+.post{border:0;margin:0 0 14px}
+.ph{padding:8px 12px;font-weight:600}.who{font-weight:600}.who .rg{padding:1.5px}.who .rg .av{border-width:1.5px;width:30px;height:30px}
+.pic{aspect-ratio:4/5}
+.pop svg{fill:url(#hg);width:100px;height:100px;transform:rotate(-12deg)}
+.acts{padding:4px 6px 2px;gap:0}.acts button{display:flex;align-items:center;gap:6px;width:auto;height:40px;padding:0 7px;font-weight:600;font-size:14px}
+.acts button:active svg{transform:scale(.85)}
+.cdots{gap:4px}
+.likes{padding:0 14px 1px;font-weight:400;border:0;background:none;display:block;text-align:start;color:var(--ink)}.likes b,.cap b{font-weight:600}
+.cap{line-height:1.4}.time{font-size:12px;padding:3px 14px 8px}
+.sk1{padding:10px 12px;display:flex;align-items:center;gap:10px}.sk1 i,.sk2{background:var(--soft);animation:sk 1.2s ease-in-out infinite alternate}.sk1 i{width:32px;height:32px;border-radius:50%}.sk1 i+i{width:120px;height:11px;border-radius:6px}.sk2{aspect-ratio:4/5}@keyframes sk{to{opacity:.45}}
+/* search, grids */
+#search .wrap{padding:calc(8px + var(--sat)) 12px 0}.search{border-radius:10px;padding:9px 14px}
+#shBody .search{flex:none}
+.grid{gap:1.5px}.grid button{aspect-ratio:3/4}
+.mrowx b{font-weight:600}.mrowx .av{width:52px;height:52px}
+/* profile */
+.phead{padding:10px 16px;gap:26px}.phead .av{width:86px;height:86px}
+.pstats{justify-content:space-between;text-align:start;padding-inline-end:16px}.pstats b{font-size:17px;font-weight:700;line-height:1.25}
+.pname{font-weight:600;font-size:14px}.bio{font-size:14px}
+.dash{display:flex;align-items:center;margin:10px 16px 0;padding:11px 14px;background:var(--soft);border:0;border-radius:10px;width:calc(100% - 32px);text-align:start;font-weight:600;font-size:14px}.dash small{display:block;color:var(--muted);font-weight:400}
+.dash em{margin-inline-start:auto;background:var(--like);color:#fff;border-radius:10px;font-style:normal;font-size:12px;padding:1px 8px}
+.pbtns{padding:12px 16px 14px}.btn{font-weight:600;border-radius:var(--btnr)}
+.gtab{padding:0;border:0;border-bottom:1px solid var(--line)}.gtab button{flex:1;border:0;background:none;height:44px;display:grid;place-items:center;color:var(--muted);border-bottom:1.5px solid transparent}.gtab button.on{color:var(--ink);border-color:var(--ink)}
+/* reels */
+#reels.on{height:calc(100dvh - var(--navh) - var(--sab));overflow-y:auto;scroll-snap-type:y mandatory;background:#000;color:#fff;scrollbar-width:none;margin-bottom:calc(-1*(var(--navh) + var(--sab)))}#reels::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.reel::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000a);pointer-events:none;z-index:2}
+.reel .pop{z-index:3}
+.reel .vsnd{top:calc(12px + var(--sat));bottom:auto;z-index:4}
+.rtitle{position:absolute;top:calc(14px + var(--sat));right:16px;z-index:4;font-size:22px;font-weight:700;margin:0;text-shadow:0 1px 5px #0008}
+.rside{position:absolute;left:6px;bottom:18px;z-index:4;display:grid;gap:8px}.rside button{border:0;background:none;color:#fff;display:grid;justify-items:center;gap:3px;font-size:12px;font-weight:600;min-width:48px;min-height:48px;padding:4px;filter:drop-shadow(0 1px 3px #0007)}.rside svg.i{width:29px;height:29px}.rside .liked{color:var(--like)}.rside .liked svg{fill:currentColor}
+.rinfo{position:absolute;right:14px;left:74px;bottom:20px;z-index:4;font-size:14px}.rinfo .who{color:#fff;margin-bottom:6px}.rinfo p{margin:0;overflow-wrap:anywhere}
+.rempty{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:30px}.rempty p{margin:0;opacity:.75}
+body[data-page=reels]{background:#000}body[data-page=reels] nav{background:#000;border-color:#222}body[data-page=reels] nav button{color:#fff}body[data-page=reels] nav .f path{fill:#000!important;stroke:#000!important}
+.act .th{position:relative}.act .th svg{display:none}
+.oi{width:max-content}
+/* sheets above the full-screen screens */
+#sheet{z-index:55}.sh{border-radius:18px 18px 0 0}.sh.tall{height:82dvh}.sh h3{font-weight:700}
+.sh input,.sh textarea{user-select:text;-webkit-user-select:text}
+.eq8{display:flex;justify-content:space-between;padding:8px 0 0}.eq8 button{border:0;background:none;font-size:25px;padding:4px}
+.cm b{font-weight:600}
+.big{font-size:26px;line-height:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;flex:none;scrollbar-width:none}.chips button{flex:none;border:0;border-radius:18px;background:var(--soft);padding:8px 14px;font-weight:600;font-size:14px}.chips button.on{background:var(--ink);color:var(--card)}
+.mt{display:flex;align-items:center;gap:12px;padding:6px 0}.cv{width:50px;height:50px;border-radius:8px;display:grid;place-items:center;font-size:24px;flex:none}.cv.big{width:88px;height:88px;border-radius:12px;font-size:44px}
+.mpick{flex:1;border:0;background:none;text-align:start;padding:6px 0;color:var(--ink)}.mpick b,.mpick small{display:block}.mpick b{font-weight:600}.mpick small,.mhead small{color:var(--muted)}
+.mplay{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--ink)}.mplay svg{width:24px;height:24px;fill:currentColor}
+.mhead{display:grid;justify-items:center;gap:2px}.mhead b{margin-top:8px;font-size:17px}
+.wave{position:relative;height:74px;display:flex;align-items:center;gap:2px;margin:10px 2px 0}.wave i{flex:1;border-radius:2px;background:var(--muted);opacity:.4}.wave i.on{opacity:1;background:linear-gradient(#d62976,#fa7e1e)}
+.wave span{position:absolute;top:0;bottom:0;border:3px solid var(--ink);border-radius:10px}.wave input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:grab}.wave:focus-within span{outline:2px solid var(--accent);outline-offset:2px}
+.mtime{text-align:center;font-weight:600;font-size:13px;margin-top:6px}
+/* music sticker */
+.oi.m{display:flex;align-items:center;gap:2.4cqw;background:#fff;color:#111;border-radius:3cqw;padding:2cqw 3.4cqw 2cqw 2cqw;font-size:4cqw;text-align:start;box-shadow:0 1cqw 5cqw #0004;white-space:nowrap;direction:rtl;padding-inline:2cqw 3.6cqw}
+.oi.m .cv{width:10cqw;height:10cqw;font-size:5.4cqw;border-radius:2cqw}.oi.m b,.oi.m small{display:block;line-height:1.25}.oi.m small{font-size:.8em;color:#666}
+.oi.m.m1{flex-direction:column;gap:2cqw;padding:3.4cqw;text-align:center}.oi.m.m1 .cv{width:44cqw;height:44cqw;font-size:22cqw;border-radius:2.4cqw}.oi.m.m1 b{font-size:1.15em}
+.oi.m.m2{opacity:.75;outline:2px dashed #fff}
+.eqz{display:flex;align-items:flex-end;gap:.7cqw;height:5cqw}.eqz i{width:1cqw;background:#d62976;border-radius:1cqw;height:40%;animation:eq .8s ease-in-out infinite alternate}.eqz i:nth-child(2){animation-delay:-.5s}.eqz i:nth-child(3){animation-delay:-.25s}@keyframes eq{to{height:100%}}
+/* story editor, full screen */
+#sedit{position:fixed;inset:0;z-index:30;background:#000;color:#fff;padding-top:var(--sat);display:flex;flex-direction:column;align-items:center}
+#sedit .sframe{width:min(100%,calc((100dvh - 78px - var(--sat) - var(--sab))*9/16));margin:0;border-radius:14px;flex:none}
+#seX{position:absolute;top:calc(10px + var(--sat));right:10px;z-index:4;width:44px;height:44px;border:0;border-radius:50%;background:#0006;color:#fff;font-size:28px;line-height:1}
+.stools{position:absolute;z-index:4;top:calc(10px + var(--sat));left:8px;margin:0;display:grid;gap:3px;max-height:calc(100dvh - 110px);overflow-y:auto;scrollbar-width:none}
+.stools button{background:none;color:#fff;padding:0;min-width:50px;font-size:11px;font-weight:600;gap:1px;text-shadow:0 1px 4px #000a}.stools b{width:40px;height:40px;border-radius:50%;background:#0006;display:grid;place-items:center;font-size:18px}.stools b svg.i{width:22px;height:22px}
+#sfil{position:absolute;z-index:4;left:0;right:0;bottom:calc(78px + var(--sab));background:linear-gradient(transparent,#000b);padding:16px 8px 4px}#sfil .filters button{color:#fff}
+.sbot{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:0 14px var(--sab)}
+#seShare{display:flex;align-items:center;gap:10px;border:0;border-radius:26px;background:#fff;color:#000;font-weight:700;font-size:15px;padding:8px 20px 8px 12px;min-height:50px;padding-inline:9px 22px}#seShare:disabled{opacity:.6}#seShare .av{width:34px;height:34px}
+.drop{aspect-ratio:auto;height:min(46dvh,380px);border:0;border-radius:12px}
+/* story viewer */
+#sv{--bot:calc(66px + var(--sab));user-select:none;-webkit-user-select:none}
+#sv::before{display:none}
+#sv .stage{inset:var(--sat) 0 var(--bot);place-items:start center;background:none!important}
+#sv .sframe{width:min(100%,calc((100dvh - 66px - var(--sat) - var(--sab))*9/16));border-radius:12px}
+#sv .sframe::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#0009,transparent);z-index:2;pointer-events:none}
+#sv .tap{bottom:var(--bot);touch-action:none}
+#sv .bars,#sv .swho,#sv .tools{max-width:560px;margin-inline:auto}
+#sv .bars{top:calc(8px + var(--sat));left:8px;right:8px;gap:3px;direction:rtl}#sv .bar{height:2px}
+#sv .swho{top:calc(18px + var(--sat))}#sv .swho .av{width:34px;height:34px}#sv .swho div{line-height:1.25;overflow:hidden}#sv .swho small{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:400;white-space:nowrap}#sv .swho small svg{width:12px;height:12px;fill:currentColor;flex:none}
+#sv .tools{top:calc(12px + var(--sat))}
+#svSnd svg{width:22px;height:22px}
+#svBot{position:absolute;left:0;right:0;bottom:var(--kb,0px);z-index:6;max-width:600px;margin:auto;padding:9px 12px calc(9px + var(--sab));display:flex;align-items:center;gap:4px;min-height:66px}
+#svF{flex:1;display:flex;align-items:center;border:1px solid #fff7;border-radius:24px;height:46px;padding-inline:16px 4px}#svF:focus-within{border-color:#fff}
+#svI{flex:1;border:0;background:none;color:#fff;font-size:16px;outline:0;user-select:text;-webkit-user-select:text}#svI::placeholder{color:#fffc}
+#svSend{border:0;background:none;color:#fff;font-weight:700;padding:0 12px;height:44px}
+#svLike,#svAct{border:0;background:none;color:#fff;min-width:48px;height:48px;display:grid;place-items:center}#svLike svg{width:28px;height:28px}#svLike.liked{color:#ff3040}#svLike.liked svg{fill:currentColor;animation:beat .35s}
+#svAct{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:0 6px}
+#svQ{position:absolute;inset:0 0 var(--bot);z-index:5;background:#000c;display:grid;place-content:center;justify-items:center;gap:18px;padding-bottom:var(--kb,0px)}#svQ div{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 20px}#svQ button{border:0;background:none;font-size:42px;line-height:1.1;padding:6px}#svQ button:active{transform:scale(1.25)}#svQ p{margin:0;font-size:13px;opacity:.8}
+.fly{position:fixed;z-index:58;pointer-events:none;bottom:80px;font-size:44px;animation:rise 1.5s ease-out forwards}@keyframes rise{to{transform:translate(var(--dx),-62vh) scale(.7);opacity:0}}
+#toast{z-index:75}
+/* the playful designs keep their own frames */
+[data-skin=kidsta] .stories,[data-skin=crazy] .stories{padding-top:10px}
+[data-skin=cinema] .stories{border-bottom:1px solid var(--line)}
+[data-skin=crazy] .tb{border-bottom:3px solid #14001f}
+</style>
 <style>
 /* ===== crazy skin ===== */
 [data-skin=crazy] body{background:linear-gradient(120deg,#ffe94d,#ff9ad5,#7cf3ff,#b8ff6b,#ffe94d);background-size:400% 400%;animation:bgmove 14s ease infinite}
@@ -423,7 +545,9 @@ async function api(fn,...a){let r;
  let j;try{j=await r.json()}catch(e){throw new Error('השרת לא ענה כמו שצריך. נסי שוב עוד רגע')}
  if(!j.ok)throw new Error(j.error);return j.data}
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const I={heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.5A5 5 0 0 1 12 6.7a5 5 0 0 1 9.4 4.3c-1.9 4.9-9.4 9.5-9.4 9.5z"/></svg>',
+const I={music:'<svg class="i" viewBox="0 0 24 24"><path d="M9 18V6l11-2.5V15"/><circle cx="6.3" cy="18" r="2.7"/><circle cx="17.3" cy="15.3" r="2.7"/></svg>',plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>',back:'<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',menu:'<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',reel:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',playo:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',note:'<svg viewBox="0 0 24 24"><path d="M9 3l12-2v14.5a3.5 3.5 0 1 1-2.5-3.35V6L11.5 7.2v11.3A3.5 3.5 0 1 1 9 15.15z"/></svg>',
+ snd:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',mute:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>',heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.5A5 5 0 0 1 12 6.7a5 5 0 0 1 9.4 4.3c-1.9 4.9-9.4 9.5-9.4 9.5z"/></svg>',
  bubble:'<svg class="i" viewBox="0 0 24 24"><path d="M20.7 12a8.7 8.7 0 0 1-12.6 7.8L3.3 21l1.3-4.6A8.7 8.7 0 1 1 20.7 12z"/></svg>',
  dots:'<svg class="i" viewBox="0 0 24 24" style="width:22px"><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></svg>',
  grid:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',
@@ -431,7 +555,7 @@ const I={heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.
 const BGS=['linear-gradient(135deg,#ffe0ef,#fff0bd 48%,#d9f2ff)','linear-gradient(135deg,#dff4ff,#e9e0ff)','linear-gradient(135deg,#fff1c9,#ffd6e8)','linear-gradient(135deg,#d8ffe9,#dff1ff)','linear-gradient(135deg,#ffd9d0,#f3dcff)','linear-gradient(135deg,#e7e0ff,#ffe3f3)'];
 const FILTERS=[['רגיל','none'],['ורדרד','saturate(1.3) hue-rotate(-12deg) brightness(1.05)'],['חמים','sepia(.35) saturate(1.4) brightness(1.05)'],['קר','saturate(1.1) hue-rotate(15deg) brightness(1.05)'],['חלומי','brightness(1.12) contrast(.88) saturate(1.2)'],['שחור-לבן','grayscale(1) contrast(1.1)'],['פופ','saturate(1.9) contrast(1.15)']];
 const SKINS=[
- {id:'classic',name:'קלאסי',desc:'נקי ולבן, בדיוק כמו אינסטגרם',pv:'background:#fff;color:#000;border-bottom:1px solid #dbdbdb',logo:"font:30px 'Grand Hotel'"},
+ {id:'classic',name:'קלאסי',desc:'נקי ולבן, כמו שאתן מכירות',pv:'background:#fff;color:#000;border-bottom:1px solid #dbdbdb',logo:"font:30px 'Grand Hotel'"},
  {id:'night',name:'לילה',desc:'שחור ואלגנטי, נוח לעיניים',pv:'background:#000;color:#fff',logo:"font:30px 'Grand Hotel'"},
  {id:'kidsta',name:'Kidsta ורוד',desc:'הצבעים המקוריים של עמנואל',pv:'background:linear-gradient(135deg,#fff5fa,#f4f8ff);color:#ff5fae',logo:'font:900 24px Rubik'},
  {id:'crazy',name:'משוגע',desc:'צבעים קופצים, הכול זז ומתפוצץ באימוג׳ים',pv:'background:linear-gradient(120deg,#ffe94d,#ff9ad5,#7cf3ff,#b8ff6b);color:#14001f',logo:'font:700 26px Fredoka;transform:rotate(-6deg)'},
@@ -447,10 +571,52 @@ function showQuiet(m){const p=m.split('|');$('#qText').textContent='עכשיו '
 const TCOL=['#ffffff','#000000','#ff3040','#ffd60a','#30d158','#0a84ff','#bf5af2','#ff9f0a'];
 const STK=['😍','🥰','😂','🤪','😎','🥳','😱','🤩','😴','🙈','💖','💕','✨','⭐','🌈','🔥','🎉','🎂','🍕','🍦','🍩','🍓','🦄','🦋','🐶','🐱','🐼','🌸','🌻','☀️','🌙','❄️','⚽','🎨','🎵','📚','🏖️','✈️','👑','💯'];
 const DAYS=['א','ב','ג','ד','ה','ו','ש'];
-function ago(t,long){const m=Math.round((Date.now()-t)/6e4);if(m<1)return'עכשיו';if(m<60)return m+(long?' דקות':' דק׳');const h=Math.round(m/60);if(h<24)return h+(long?' שעות':' שע׳');const d=Math.round(h/24);if(d<7)return d===1?'אתמול':d+' ימים';return new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'long'})}
+function ago(t,long){const m=Math.round((Date.now()-t)/6e4);if(m<1)return'עכשיו';if(m<60)return long?(m===1?'לפני דקה':'לפני '+m+' דקות'):m+' דק׳';const h=Math.round(m/60);if(h<24)return long?(h===1?'לפני שעה':h===2?'לפני שעתיים':'לפני '+h+' שעות'):h+' שע׳';const d=Math.round(h/24);if(d<7)return d===1?'אתמול':long?(d===2?'לפני יומיים':'לפני '+d+' ימים'):d+' ימים';return new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'long'})}
 const skin=()=>document.documentElement.dataset.skin;
 function setSkin(id){document.documentElement.dataset.skin=id;store.set('kidsta_skin',id);$('meta[name=theme-color]').content=THEMECOL[id]||'#fff';if(ready)observePosts()}
 setSkin(skin());
+
+/* ---------- music library: original recordings made for Kidsta, in music/ ---------- */
+const TRACKS=[["sunny","יום שמשי","שמח","☀️","#ffd54a","#ff8a3d","Kidsta","3115236786887987878788689797867869868798795887757667698687877741"],["bestie","החברה הכי טובה","שמח","👯","#ff9ac1","#ff5f8f","Kidsta","2113333778587866758796879787776748686787868676749877677867587631"],["kitty","חתלתול","שמח","🐱","#ffc9a3","#ff8f7a","Kidsta","2114327688688684986887959868768588787786886866868678859687788641"],["beach","חוף הים","שמח","🏖️","#5fd4e8","#2f8fe0","Kidsta","3112321658785889778886788787888698859886778867987888875767476831"],["glitter","נצנצים","מסיבה","✨","#f58be0","#8a4dff","Kidsta","2335558888978988897898989888788888988888898766676789788888978841"],["dance","רחבת ריקודים","מסיבה","🪩","#4b3cff","#c43cff","Kidsta","3446669788898887988878988978888887897887996666677888889788898841"],["jump","קופצות","מסיבה","🎉","#ff5a5f","#ffb03a","Kidsta","4556759889889879889889899879889889889879886666679879889889889841"],["chill","אחרי הצהריים","רגוע","🧋","#c9a27e","#7a5a48","Kidsta","3111142424747786467764867648586585954858558485574856859457584641"],["rain","גשם בחלון","רגוע","🌧️","#7f9bb8","#3f556f","Kidsta","3211154233674786958859548586478594686866968647758468595486875851"],["sunset","שקיעה","רגוע","🌅","#ff9a5a","#c9486b","Kidsta","3111523274759586757667785858596858475858675766858585849595847541"],["dream","חלום","רגוע","☁️","#b9c8ff","#8f8bdc","Kidsta","5666687778797788766857887778778889778876685788777877888877787631"],["stars","כוכבים","רגוע","🌟","#2b3a8c","#0f1640","Kidsta","3544556658685975868676775968676696868667686868658687767768586741"],["runway","מסלול דוגמניות","מגניב","👠","#2b2b2b","#d62976","Kidsta","2333344674668478746665786668777765566658565957684658476655675641"],["street","ברחוב","מגניב","🛹","#4a4f57","#1f8f7a","Kidsta","2111443357586957677575847686687657585756658775859476775758576731"],["game","משחק מחשב","מגניב","👾","#22c55e","#0f5f3a","Kidsta","4235378789888879887898888788878988887976788888879887898888788841"],["spy","סוכנת חשאית","מגניב","🕵️","#3a3a46","#0f0f14","Kidsta","3234344858666785868687777858868595876768587777869565765778587641"],["desert","רוח מדברית","מגניב","🐪","#e0b066","#b5642f","Kidsta","3113535777788776777777888788777778767878768777669786677776688731"],["epic","גיבורה","מגניב","🦸","#b3202a","#3a0d1a","Kidsta","4244555587788869697988677876878696979886788768796969698867877641"],["birthday","יום הולדת שמח","מוכרות","🎂","#ff8fc7","#ffb84e","Kidsta","6747576574754957566486664867548577585746747577575754957557486641"],["joy","אודה לשמחה","מוכרות","🎶","#ffcf5a","#e0703a","בטהובן","7656568667867656667667646757777777656666558667655756658766795731"],["elise","לאליזה","מוכרות","🎹","#4a4a55","#a99b8a","בטהובן","6887857865884788786587478548888858957875898895796598458878658721"],["march","המארש הטורקי","מוכרות","🥁","#d6453d","#7a1f3a","מוצרט","6678876675677787986766676666976757657868987767667667797576666641"],["canon","קאנון","מוכרות","🎻","#a8c5a0","#4f7a6a","פכלבל","6776576775756878566567876667887667796676676756768666579875756741"]].map(t=>({id:t[0],name:t[1],cat:t[2],em:t[3],bg:`linear-gradient(135deg,${t[4]},${t[5]})`,by:t[6],pk:t[7]}));
+const TR={};TRACKS.forEach(t=>TR[t.id]=t);
+const TLEN=40,CLIP=15,MCATS=['הכול','שמח','מסיבה','רגוע','מגניב','מוכרות'];
+const MA=new Audio();MA.preload='auto';let mFrom=0,mLen=CLIP,mOn=false;
+MA.addEventListener('loadedmetadata',()=>{if(mOn&&mFrom)MA.currentTime=mFrom});
+MA.addEventListener('timeupdate',()=>{if(mOn&&MA.currentTime>=mFrom+mLen)MA.currentTime=mFrom});
+MA.addEventListener('ended',()=>{if(mOn){MA.currentTime=mFrom;MA.play().catch(()=>{})}});
+function playTrack(id,from,len,muted){if(!TR[id])return stopTrack();mFrom=from||0;mLen=len||CLIP;mOn=true;MA.muted=!!muted;const u='music/'+id+'.mp3';
+ if(MA.dataset.u!==u){MA.dataset.u=u;MA.src=u}else if(MA.readyState)MA.currentTime=mFrom;MA.play().catch(()=>{})}
+function stopTrack(){mOn=false;MA.pause()}
+/* phones let a page play sound only after a tap: this uses the tap that opens the story */
+let mUnlocked=false;function unlockAudio(){if(mUnlocked)return;mUnlocked=true;if(mOn)return;MA.dataset.u='';MA.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';MA.play().catch(()=>{})}
+const editing=()=>$('#create').classList.contains('on')&&!$('#sedit').hidden;
+function editorMusic(){const m=C.ov.find(o=>o.t==='music');if(editing()&&m)playTrack(m.m,m.from,CLIP);else stopTrack()}
+const artC=(t,c)=>`<span class="cv ${c||''}" style="background:${t.bg}">${t.em}</span>`;
+let mCat=0;
+function musicSheet(cam){shHook=editorMusic;let q='',playing='';
+ openSheet(`<h3>מוזיקה</h3><input class="search" id="mq" placeholder="חיפוש מוזיקה" autocomplete="off"><div class="chips">${MCATS.map((c,i)=>`<button type="button" data-mc="${i}" class="${i===mCat?'on':''}">${c}</button>`).join('')}</div>${cam?'<button type="button" class="btn" id="mPhone" style="margin-bottom:6px">שיר מהטלפון שלי</button>':''}<div class="cms" id="mlist"></div>`);
+ $('#shBody').classList.add('tall');
+ const paint=()=>{const l=TRACKS.filter(t=>(mCat===0||t.cat===MCATS[mCat])&&(!q||t.name.includes(q)||t.by.includes(q)));
+  $('#mlist').innerHTML=l.map(t=>`<div class="mt" data-t="${t.id}">${artC(t)}<button type="button" class="mpick"><b>${t.name}</b><small>${t.by} · 0:${TLEN}</small></button><button type="button" class="mplay" aria-label="השמעה">${playing===t.id?I.pause:I.playo}</button></div>`).join('')||'<p class="empty">לא נמצאה מוזיקה בשם הזה</p>';
+  $$('#mlist .mt').forEach(r=>{const id=r.dataset.t;r.querySelector('.mplay').onclick=()=>{if(playing===id){playing='';stopTrack()}else{playing=id;playTrack(id,0,TLEN)}const y=$('#mlist').scrollTop;paint();$('#mlist').scrollTop=y};
+   r.querySelector('.mpick').onclick=()=>musicTrim({t:'music',m:id,from:0,v:0,x:.5,y:.84,s:1,r:0},-1,cam)})};
+ $$('#shBody [data-mc]').forEach(b=>b.onclick=()=>{mCat=+b.dataset.mc;$$('#shBody [data-mc]').forEach(x=>x.classList.toggle('on',x===b));paint()});
+ $('#mq').oninput=()=>{q=$('#mq').value.trim();paint()};if($('#mPhone'))$('#mPhone').onclick=()=>{closeSheet();$('#camAudIn').click()};paint()}
+function musicTrim(o,i,cam){const t=TR[o.m];o={...o};shHook=editorMusic;const max=TLEN-CLIP;
+ openSheet(`<div class="mhead">${artC(t,'big')}<b>${t.name}</b><small>${t.by}</small></div>
+ <p class="hint" style="text-align:center">גוררים כדי לבחור איזה קטע יתנגן</p>
+ <div class="wave" dir="ltr">${[...t.pk].map(h=>`<i style="height:${12+h*9}%"></i>`).join('')}<span id="mwin" style="width:${CLIP/TLEN*100}%"></span><input type="range" id="mr" min="0" max="${max}" step="1" value="${o.from}" aria-label="תחילת הקטע"></div>
+ <div class="mtime" dir="ltr" id="mtime"></div>
+ ${cam?'':`<div class="seg" style="margin-top:12px">${['תווית','כרטיס','בלי מדבקה'].map((n,k)=>`<button type="button" data-mv="${k}" class="${o.v===k?'on':''}">${n}</button>`).join('')}</div>`}
+ <div class="row" style="margin-top:4px">${i>=0?'<button type="button" class="btn" id="mDel" style="color:#ed4956">הסרה</button>':'<button type="button" class="btn" id="mBack">חזרה</button>'}<button type="button" class="primary" id="mOk">סיום</button></div>`);
+ const paint=()=>{$('#mwin').style.left=o.from/TLEN*100+'%';const f=s=>'0:'+String(s).padStart(2,'0');$('#mtime').textContent=f(o.from)+' – '+f(o.from+CLIP);$$('.wave i').forEach((b,k)=>{const s=k/64*TLEN;b.classList.toggle('on',s>=o.from&&s<o.from+CLIP)})};
+ paint();playTrack(o.m,o.from,CLIP);
+ $('#mr').oninput=e=>{o.from=+e.target.value;paint()};$('#mr').onchange=()=>playTrack(o.m,o.from,CLIP);
+ $$('#shBody [data-mv]').forEach(b=>b.onclick=()=>{o.v=+b.dataset.mv;$$('#shBody [data-mv]').forEach(x=>x.classList.toggle('on',x===b))});
+ if($('#mDel'))$('#mDel').onclick=()=>{C.ov.splice(i,1);closeSheet();paintOv()};
+ if($('#mBack'))$('#mBack').onclick=()=>musicSheet(cam);
+ $('#mOk').onclick=()=>{if(o.v===1&&o.y>.66)o.y=.62;if(cam){const el=new Audio('music/'+o.m+'.mp3');el.loop=true;CAM.audio={el,url:'',name:t.name,from:o.from};closeSheet();stopTrack();camPaintUI();toast('המוזיקה תתנגן ותוקלט כשמצלמים וידאו');return}
+  if(i>=0)C.ov[i]=o;else{C.ov=C.ov.filter(x=>x.t!=='music');C.ov.push(o)}closeSheet();paintOv()}}
 
 /* media */
 function imgTag(file,filter){return `<img data-f="${esc(file)}" ${IMG[file]?`src="${IMG[file]}"`:''} alt="" style="filter:${FILTERS[filter]?FILTERS[filter][1]:'none'}">`}
@@ -463,7 +629,7 @@ function av(m,ring){const inner=`<span class="av" style="background:${esc(m.colo
 /* ---------- login ---------- */
 async function start(){
  if(!CODE){showLogin();return}
- try{const r=await api('login',CODE);ME=r.me;EMO=r.emojis;COLORS=r.colors;$('#login').hidden=true;$('#app').hidden=false;$('#boot').hidden=true;ready=true;setupCreate();await refresh()}
+ try{const r=await api('login',CODE);ME=r.me;EMO=r.emojis;COLORS=r.colors;$('#login').hidden=true;$('#app').hidden=false;$('#boot').hidden=true;ready=true;$('#feed').innerHTML='<div class="sk1"><i></i><i></i></div><div class="sk2"></div>'.repeat(2);setupCreate();await refresh()}
  catch(e){const m=String(e&&e.message||'');if(/^QUIET\|/.test(m)){showQuiet(m);return}if(/קוד/.test(m)){store.set('kidsta_code',null);CODE=null}showLogin();err(e)}
 }
 $('#qRetry').onclick=()=>{$('#quiet').hidden=true;$('#boot').hidden=false;start()};
@@ -471,10 +637,13 @@ function showLogin(){$('#boot').hidden=true;$('#app').hidden=true;$('#login').hi
 $('#lform').onsubmit=e=>{e.preventDefault();const v=$('#lcode').value.replace(/\s+/g,'').toUpperCase();if(!v)return;CODE=v;store.set('kidsta_code',v);$('#lbtn').disabled=true;start().finally(()=>$('#lbtn').disabled=false)};
 
 /* ---------- data ---------- */
-function setData(d){D=d;D.activity=d.activity||[];ME=d.me;M={};d.members.forEach(m=>M[m.id]=m);renderNav();renderBell();renderFeed();if($('#profile').classList.contains('on')&&$('#profEdit').hidden)renderProfile();if($('#search').classList.contains('on'))renderSearch();loadImgs()}
+function setData(d){D=d;D.activity=d.activity||[];ME=d.me;M={};d.members.forEach(m=>M[m.id]=m);renderNav();renderBell();renderFeed();if($('#profile').classList.contains('on')&&$('#profEdit').hidden)renderProfile();if($('#search').classList.contains('on'))renderSearch();if($('#reels').classList.contains('on'))D.posts.forEach(paintCounts);loadImgs()}
 let busy=false;
-async function refresh(){if(busy)return;busy=true;$('#refresh').classList.add('spin');try{setData(await api('getFeed',CODE))}catch(e){err(e)}finally{busy=false;$('#refresh').classList.remove('spin')}}
-$('#refresh').onclick=refresh;
+async function refresh(){if(busy)return;busy=true;$('#ptr').classList.add('spin');try{setData(await api('getFeed',CODE))}catch(e){err(e)}finally{busy=false;$('#ptr').classList.remove('spin');ptr(0,1)}}
+function ptr(px,anim){const p=$('#ptr');p.classList.toggle('anim',!!anim);p.style.height=px+'px';p.firstElementChild.style.transform=`rotate(${px*3}deg)`}
+{let y0=null,d=0;const m=$('#home');m.addEventListener('touchstart',e=>{y0=scrollY<=0&&!busy?e.touches[0].clientY:null;d=0},{passive:true});
+ m.addEventListener('touchmove',e=>{if(y0===null)return;d=Math.min(90,Math.max(0,(e.touches[0].clientY-y0)*.45));ptr(d)},{passive:true});
+ m.addEventListener('touchend',()=>{if(y0===null)return;y0=null;if(d>55){ptr(50,1);refresh()}else ptr(0,1)},{passive:true})}
 setInterval(()=>{if(document.visibilityState==='visible'&&$('#home').classList.contains('on')&&!$('.ov.on'))refresh()},60000);
 let imgBusy=false;
 async function loadImgs(){if(imgBusy)return;imgBusy=true;try{
@@ -486,24 +655,28 @@ async function loadImgs(){if(imgBusy)return;imgBusy=true;try{
 
 /* ---------- nav ---------- */
 function renderNav(){$('#navMe').innerHTML=av(ME)}
-function go(id){if(id!=='home')$$('#feed .vbox video').forEach(v=>v.pause());$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
- if(id==='profile'){view=view||ME.id;$('#profEdit').hidden=true;renderProfile()}else view=null;if(id==='search')renderSearch();scrollTo(0,0)}
-$$('nav button').forEach(b=>b.onclick=()=>{view=null;go(b.dataset.go)});
+function go(id){if(id!=='home')$$('#feed .vbox video').forEach(v=>v.pause());if(id!=='reels'){$$('#reels video').forEach(v=>v.pause());$('#reels').innerHTML=''}if(id!=='create')stopTrack();
+ document.body.dataset.page=id;$('#ptr').style.height=0;$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));const tab=id==='admin'?'profile':id;$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===tab));
+ $('meta[name=theme-color]').content=id==='reels'?'#000000':THEMECOL[skin()]||'#fff';
+ if(id==='profile'){view=view||ME.id;$('#profEdit').hidden=true;$('#profView').hidden=$('#pGrid').hidden=false;renderProfile()}else view=null;if(id==='search')renderSearch();if(id==='reels')renderReels();if(id==='admin')loadAdmin();if(id==='home')observeVideos();scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>{const t=b.dataset.go;if(t==='home'&&$('#home').classList.contains('on')){if(scrollY>10)scrollTo({top:0,behavior:'smooth'});else{ptr(50,1);refresh()}return}view=null;go(t)});
+$('#crX').onclick=()=>go('home');$('#adX').onclick=()=>go('profile');
 function showPost(id){view=null;go('home');setTimeout(()=>{const el=$(`.post[data-id="${id}"]`);if(el){el.classList.add('in');el.scrollIntoView({block:'center'})}},60)}
 
 /* ---------- feed ---------- */
+const lc=p=>p.likes||'';
+function likesHTML(p){const l=p.likers||[];if(!p.likes)return '';const f=l.find(x=>x!==ME.id&&M[x])||l[0];const n=f===ME.id?'את':who(f).name;return p.likes===1?`אהבה: <b>${esc(n)}</b>`:`אהבו: <b>${esc(n)}</b> ועוד <b>${p.likes-1}</b>`}
 function postHTML(p){const m=who(p.member);const n=p.comments.length;return `<article class="post" data-id="${esc(p.id)}">
-<div class="ph"><button class="who" data-act="prof" data-m="${esc(p.member)}">${av(m,1)}<span>${esc(m.name)}</span><span class="when">• ${ago(p.created)}</span></button><button class="more" data-act="menu" aria-label="אפשרויות">${I.dots}</button></div>
+<div class="ph"><button class="who" data-act="prof" data-m="${esc(p.member)}">${av(m,1)}<span>${esc(m.name)}</span></button><button class="more" data-act="menu" aria-label="אפשרויות">${I.dots}</button></div>
 <div class="pic" style="${picBg(p)}">${postMedia(p)}<div class="pop">${I.heart}</div></div>
-<div class="acts"><button data-act="like" class="${p.liked?'liked':''}" aria-label="לייק">${I.heart}</button><button data-act="cm" aria-label="תגובות">${I.bubble}</button>${multi(p)?`<span class="cdots">${p.files.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span>`:''}</div>
-<div class="likes">${p.likes===1?'לייק אחד':p.likes+' סימוני לייק'}</div>
+<div class="acts"><button data-act="like" class="${p.liked?'liked':''}" aria-label="לייק">${I.heart}<span class="lc" style="color:var(--ink)">${lc(p)}</span></button><button data-act="cm" aria-label="תגובות">${I.bubble}<span class="cc">${n||''}</span></button>${multi(p)?`<span class="cdots">${p.files.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span>`:''}</div>
+<button class="likes" data-act="likers" ${p.likes?'':'hidden'}>${likesHTML(p)}</button>
 ${p.caption?`<div class="cap"><b>${esc(m.name)}</b> ${esc(p.caption)}</div>`:''}
-${n?`<button class="cmlink" data-act="cm">${n===1?'צפייה בתגובה':'צפייה בכל '+n+' התגובות'}</button>`:''}
+${n>1?`<button class="cmlink" data-act="cm">צפייה בכל ${n} התגובות</button>`:''}
 ${n?`<div class="cap"><b>${esc(p.comments[n-1].name)}</b> ${esc(p.comments[n-1].text)}</div>`:''}
-<button class="cmlink" data-act="cm">הוספת תגובה…</button>
 <div class="time">${ago(p.created,1)}</div></article>`}
 const multi=p=>p.files&&p.files.length>1;
-function postMedia(p){if(p.media==='video')return `<div class="vbox" data-vf="${esc(p.file)}" data-flt="${p.filter}">${p.poster?imgTag(p.poster,p.filter):'<span style="font-size:60px">🎬</span>'}<button class="vsnd" type="button" aria-label="קול">${sound?'🔊':'🔇'}</button></div>`;return multi(p)?`<div class="car">${p.files.map(f=>`<div>${imgTag(f,p.filter)}</div>`).join('')}</div><span class="cnum">1/${p.files.length}</span>`:pic(p)}
+function postMedia(p){if(p.media==='video')return `<div class="vbox" data-vf="${esc(p.file)}" data-flt="${p.filter}">${p.poster?imgTag(p.poster,p.filter):'<span style="font-size:60px">🎬</span>'}<button class="vsnd" type="button" aria-label="קול">${sound?I.snd:I.mute}</button></div>`;return multi(p)?`<div class="car">${p.files.map(f=>`<div>${imgTag(f,p.filter)}</div>`).join('')}</div><span class="cnum">1/${p.files.length}</span>`:pic(p)}
 function renderFeed(){renderStories();$('#feed').innerHTML=D.posts.length?D.posts.map(postHTML).join(''):`<div class="empty">עוד אין פוסטים בקבוצה.<p></p><button class="primary" style="width:auto" id="firstP">לפרסם את הראשון</button></div>`;
  const f=$('#firstP');if(f)f.onclick=()=>go('create');observePosts();observeVideos()}
 let vio=null;
@@ -516,14 +689,26 @@ async function playBox(b){const f=b.dataset.vf;let v=b.querySelector('video');
 function observePosts(){if(io)io.disconnect();const fx=skin()==='cinema'||skin()==='crazy';if(!fx||!('IntersectionObserver' in window)){$$('.post').forEach(p=>p.classList.add('in'));return}
  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.post:not(.in)').forEach(p=>io.observe(p))}
 const post=id=>D.posts.find(x=>x.id===id);
-$('#feed').addEventListener('click',e=>{const sb=e.target.closest('.vsnd');if(sb){e.stopPropagation();sound=!sound;store.set('kidsta_sound',sound?'1':'0');$$('.vsnd').forEach(x=>x.textContent=sound?'🔊':'🔇');$$('#feed .vbox video').forEach(v=>{v.muted=!sound});return}
- const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='prof'){view=b.dataset.m;go('profile');return}
- const id=b.closest('.post').dataset.id;if(a==='like')toggleLike(id,b);else if(a==='cm')openComments(id);else if(a==='menu')openMenu(id)});
+const feedClick=e=>{const sb=e.target.closest('.vsnd');if(sb){e.stopPropagation();sound=!sound;store.set('kidsta_sound',sound?'1':'0');$$('.vsnd').forEach(x=>x.innerHTML=sound?I.snd:I.mute);$$('.vbox video').forEach(v=>{v.muted=!sound});return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='prof'){const id=b.dataset.m;if(e.target.closest('.rg')){openStory(id);return}view=id;go('profile');return}
+ const id=b.closest('.post,.reel').dataset.id;if(a==='like')toggleLike(id,b);else if(a==='cm')openComments(id);else if(a==='menu')openMenu(id);else if(a==='likers')openLikers(post(id))};
+$('#feed').addEventListener('click',feedClick);$('#reels').addEventListener('click',feedClick);
 $('#feed').addEventListener('scroll',e=>{const c=e.target;if(!c.classList||!c.classList.contains('car'))return;const i=Math.round(Math.abs(c.scrollLeft)/c.clientWidth);const p=c.closest('.post');p.querySelector('.cnum').textContent=(i+1)+'/'+c.children.length;p.querySelectorAll('.cdots i').forEach((d,j)=>d.classList.toggle('on',j===i))},true);
-let lastTap=0;$('#feed').addEventListener('pointerup',e=>{const p=e.target.closest('.pic');if(!p)return;const now=Date.now();if(now-lastTap<320){const id=p.closest('.post').dataset.id;if(!post(id).liked)toggleLike(id,null,e);const pop=p.querySelector('.pop');pop.classList.remove('go');void pop.offsetWidth;pop.classList.add('go');lastTap=0}else lastTap=now});
-function paintLike(p){const el=$(`.post[data-id="${p.id}"]`);if(!el)return;el.querySelector('[data-act=like]').classList.toggle('liked',p.liked);el.querySelector('.likes').textContent=p.likes===1?'לייק אחד':p.likes+' סימוני לייק'}
-async function toggleLike(id,btn,ev){const p=post(id);if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;paintLike(p);if(p.liked)likeFx(btn,ev);
- try{const r=await api('toggleLike',CODE,id);p.liked=r.liked;p.likes=r.count;paintLike(p)}catch(e){p.liked=!p.liked;p.likes+=p.liked?1:-1;paintLike(p);err(e)}}
+let lastTap=0;const dbl=e=>{if(e.target.closest('button'))return;const p=e.target.closest('.pic,.reel');if(!p)return;const now=Date.now();if(now-lastTap<320){const id=p.closest('.post,.reel').dataset.id;if(!post(id).liked)toggleLike(id,null,e);const pop=p.querySelector('.pop');pop.classList.remove('go');void pop.offsetWidth;pop.classList.add('go');lastTap=0}else lastTap=now};$('#feed').addEventListener('pointerup',dbl);$('#reels').addEventListener('pointerup',dbl);
+function paintLike(p){$$(`.post[data-id="${p.id}"],.reel[data-id="${p.id}"]`).forEach(el=>{el.querySelector('[data-act=like]').classList.toggle('liked',p.liked);el.querySelector('.lc').textContent=lc(p);const l=el.querySelector('.likes');if(l){l.hidden=!p.likes;l.innerHTML=likesHTML(p)}})}
+function paintCounts(p){$$(`.reel[data-id="${p.id}"]`).forEach(el=>{el.querySelector('.cc').textContent=p.comments.length||''});paintLike(p)}
+function setLiked(p,on){if(p.liked===on)return;p.liked=on;p.likes=Math.max(0,p.likes+(on?1:-1));p.likers=(p.likers||[]).filter(x=>x!==ME.id);if(on)p.likers.push(ME.id)}
+function openLikers(p){openSheet(`<h3>לייקים</h3><div class="cms">${(p.likers||[]).map(id=>`<div class="mrowx">${av(who(id))}<b>${esc(who(id).name)}</b></div>`).join('')||'<p class="empty">עוד אין לייקים</p>'}</div>`)}
+/* ---------- reels: the video posts, full screen ---------- */
+let rio=null;
+function renderReels(){const vs=D.posts.filter(p=>p.media==='video');const box=$('#reels');box.scrollTop=0;
+ box.innerHTML='<h2 class="rtitle">סרטונים</h2>'+(vs.map(p=>{const m=who(p.member);return `<article class="reel" data-id="${esc(p.id)}">${postMedia(p)}<div class="pop">${I.heart}</div>
+ <div class="rside"><button data-act="like" class="${p.liked?'liked':''}" aria-label="לייק">${I.heart}<span class="lc" style="color:#fff">${lc(p)}</span></button><button data-act="cm" aria-label="תגובות">${I.bubble}<span class="cc">${p.comments.length||''}</span></button><button data-act="menu" aria-label="אפשרויות">${I.dots}</button></div>
+ <div class="rinfo"><button class="who" data-act="prof" data-m="${esc(p.member)}">${av(m)}<span>${esc(m.name)}</span></button>${p.caption?`<p>${esc(p.caption)}</p>`:''}</div></article>`}).join('')||`<div class="rempty">${I.reel}<b>עוד אין סרטונים</b><p>כשמישהי תעלה פוסט עם סרטון, הוא יופיע כאן במסך מלא.</p><button class="primary" style="width:auto" id="firstR">לצלם סרטון ראשון</button></div>`);
+ const f=$('#firstR');if(f)f.onclick=()=>{go('create');setKind('post');openCam()};
+ if(rio)rio.disconnect();rio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>=.6)playBox(e.target);else if(v)v.pause()}),{root:box,threshold:[0,.6]});$$('#reels .vbox').forEach(b=>rio.observe(b));loadImgs()}
+async function toggleLike(id,btn,ev){const p=post(id);if(!p)return;const was=p.liked;setLiked(p,!was);paintLike(p);if(p.liked)likeFx(btn,ev);
+ try{const r=await api('toggleLike',CODE,id);setLiked(p,r.liked);p.likes=r.count;paintLike(p)}catch(e){setLiked(p,was);paintLike(p);err(e)}}
 function likeFx(btn,ev){const s=skin();if(s!=='crazy'&&s!=='cinema'&&s!=='kidsta')return;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  let x,y;if(ev){x=ev.clientX;y=ev.clientY}else if(btn){const r=btn.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}else return;
  const set=s==='crazy'?['💖','🌈','⭐','🦄','🎉','💥','🍭','✨']:s==='cinema'?['✦','✧','★']:['💗','💕','✨'];const n=s==='crazy'?14:8;
@@ -541,27 +726,53 @@ function renderStories(){const gs=groups();const mine=gs.find(g=>g.key===ME.id);
  $('#stories').innerHTML=h;
  $('#addStory').onclick=()=>{if(mine)openStory(ME.id);else{go('create');setKind('story')}};
  $$('#stories [data-k]').forEach(b=>b.onclick=()=>openStory(b.dataset.k))}
-let sv={gs:[],gi:0,ii:0,raf:0,start:0,dur:5000,paused:0,pauseAt:0,vid:null};
-let sound=store.get('kidsta_sound')==='1';
-function openStory(key){sv.gs=groups();sv.gi=Math.max(0,sv.gs.findIndex(g=>g.key===key));const its=sv.gs[sv.gi].items;sv.ii=Math.max(0,its.findIndex(s=>!seen[s.id]));$('#sv').classList.add('on');showStory()}
+let sv={gs:[],gi:0,ii:0,raf:0,start:0,dur:5000,paused:0,pauseAt:0,vid:null,mu:null};
+let sound=store.get('kidsta_sound')==='1',ssound=store.get('kidsta_ssound')!=='0';
+const svIt=()=>{const g=sv.gs[sv.gi];return g&&g.items[sv.ii]};
+function svPause(){if(!sv.pauseAt)sv.pauseAt=performance.now();if(sv.vid)sv.vid.pause();if(sv.mu)MA.pause()}
+function svResume(){if(sv.pauseAt){sv.paused+=performance.now()-sv.pauseAt;sv.pauseAt=0}if(sv.vid)sv.vid.play().catch(()=>{});if(sv.mu&&mOn)MA.play().catch(()=>{})}
+function openStory(key){const gs=groups();const i=gs.findIndex(g=>g.key===key);if(i<0)return;sv.gs=gs;sv.gi=i;const its=gs[i].items;sv.ii=Math.max(0,its.findIndex(s=>!seen[s.id]));if(!songOf(its[sv.ii]))unlockAudio();else mUnlocked=true;$('#sv').classList.add('on');$$('#feed .vbox video').forEach(v=>v.pause());showStory()}
+const songOf=it=>(it.overlay||[]).find(o=>o.t==='music'&&TR[o.m]);
 async function showStory(){const g=sv.gs[sv.gi];if(!g)return closeStory();const it=g.items[sv.ii];const m=who(g.key);seen[it.id]=1;store.set('kidsta_seen',JSON.stringify(seen));
- cancelAnimationFrame(sv.raf);sv.vid=null;
+ cancelAnimationFrame(sv.raf);if(sv.vid)sv.vid.pause();sv.vid=null;sv.pauseAt=0;$('#svQ').hidden=true;
+ const mu=sv.mu=songOf(it)||null;if(mu)playTrack(mu.m,mu.from,it.media==='video'?TLEN-mu.from:CLIP,!ssound);else stopTrack();
  $('#svBars').innerHTML=g.items.map((_,i)=>`<div class="bar"><i style="width:${i<sv.ii?100:0}%"></i></div>`).join('');
- $('#svWho').innerHTML=`${av(m)}${esc(m.name)} <span style="opacity:.75;font-weight:400">${ago(it.created)}</span>`;
- $('#svMore').hidden=!(g.key===ME.id||ME.admin);$('#svSnd').hidden=it.media!=='video';$('#svSnd').textContent=sound?'🔊':'🔇';
- const st=$('#svStage');st.style.background=it.file?'#000':(BGS[it.bg]||BGS[0]);$('#svCap').textContent=it.caption||'';
- const bar=$('#svBars').children[sv.ii].firstChild;
+ $('#svWho').innerHTML=`${av(m)}<div>${esc(m.name)} <span style="opacity:.8;font-weight:400">${ago(it.created)}</span>${mu?`<small>${I.note}${TR[mu.m].name} · ${TR[mu.m].by}</small>`:''}</div>`;
+ $('#svSnd').hidden=it.media!=='video'&&!mu;paintSnd();paintBot(it,m);
+ const st=$('#svStage');const bar=$('#svBars').children[sv.ii].firstChild;
  st.innerHTML=frameHTML(it);bindPoll(it);const media=st.querySelector('.media');
- if(it.media==='video'){media.innerHTML='';$('#svLoad').hidden=false;
-  try{if(!VID[it.file]){const d=await api('getVideo',CODE,it.file);const b=await (await fetch(d)).blob();VID[it.file]=URL.createObjectURL(b)}}catch(e){$('#svLoad').hidden=true;err(e);sv.dur=3000;return timer(bar)}
-  if(sv.gs[sv.gi]!==g||g.items[sv.ii]!==it)return;
-  $('#svLoad').hidden=true;const v=document.createElement('video');v.src=VID[it.file];v.playsInline=true;v.setAttribute('playsinline','');v.muted=!sound;v.style.filter=FILTERS[it.filter]?FILTERS[it.filter][1]:'none';media.appendChild(v);sv.vid=v;
-  v.onended=nextStory;v.play().catch(()=>{v.muted=true;sound=false;$('#svSnd').textContent='🔇';v.play().catch(()=>{})});
+ if(it.media==='video'){$('#svLoad').hidden=false;
+  try{if(!VID[it.file]){const d=await api('getVideo',CODE,it.file);const b=await (await fetch(d)).blob();VID[it.file]=URL.createObjectURL(b)}}catch(e){if(svIt()!==it)return;$('#svLoad').hidden=true;err(e);sv.dur=3000;return timer(bar)}
+  if(!$('#sv').classList.contains('on')||svIt()!==it)return;
+  $('#svLoad').hidden=true;const v=document.createElement('video');v.src=VID[it.file];v.playsInline=true;v.setAttribute('playsinline','');v.muted=!ssound||!!mu;v.style.filter=FILTERS[it.filter]?FILTERS[it.filter][1]:'none';media.innerHTML='';media.appendChild(v);sv.vid=v;
+  v.onended=nextStory;if(!sv.pauseAt)v.play().catch(()=>{if(sv.vid!==v)return;v.muted=true;v.play().catch(()=>{})});
   const tick=()=>{if(sv.vid!==v)return;if(v.duration)bar.style.width=Math.min(100,v.currentTime/v.duration*100)+'%';sv.raf=requestAnimationFrame(tick)};sv.raf=requestAnimationFrame(tick)}
- else{if(it.file&&!IMG[it.file])loadImgs();sv.dur=it.poll?8000:5000;timer(bar)}}
-function frameHTML(it){return `<div class="sframe"><div class="media" style="background:${it.file?'#000':(BGS[it.bg]||BGS[0])}">${it.media==='video'?'':pic(it)}</div><div class="ovl">${ovList(it,'view')}</div></div>`}
+ else{$('#svLoad').hidden=true;if(it.file&&!IMG[it.file])loadImgs();sv.dur=mu?CLIP*1000:it.poll?8000:5000;timer(bar,()=>it.file&&!(it.file in IMG))}}
+function paintSnd(){$('#svSnd').innerHTML=ssound?I.snd:I.mute}
+/* reply bar (someone else's story) or activity (my story) */
+const RX=['😂','😮','😍','😢','👏','🔥','🎉','💯'];
+function paintBot(it,m){const own=it.member===ME.id;const b=$('#svBot');
+ if(own){const n=(it.replies||[]).length,l=it.likes||0;b.innerHTML=`<button id="svAct">${I.bubble}<span>${n||l?[l?'❤️ '+l:'',n?n+(n===1?' תגובה':' תגובות'):''].filter(Boolean).join(' · '):'עוד אין תגובות'}</span></button>`;$('#svAct').onclick=()=>storyActivity(it);return}
+ b.innerHTML=`<form id="svF"><input id="svI" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="שליחת הודעה ל${esc(m.name)}…" aria-label="תגובה לסטורי"><button id="svSend" hidden>שליחה</button></form><button id="svLike" class="${it.liked?'liked':''}" aria-label="לייק לסטורי">${I.heart}</button>`;
+ $('#svPriv').textContent=`רק ${m.name} ומנהלי הקבוצה יראו את התגובה`;
+ const inp=$('#svI');inp.onfocus=()=>{svPause();$('#svQ').hidden=false};inp.oninput=()=>{const has=!!inp.value.trim();$('#svSend').hidden=!has};
+ $('#svF').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;sendReply(it,'reply',v)};
+ $('#svLike').onclick=async()=>{const on=!it.liked;it.liked=on;$('#svLike').classList.toggle('liked',on);if(on)fly('❤️');try{const r=await api('toggleLike',CODE,it.id);it.liked=r.liked}catch(e){it.liked=!on;err(e)}if(svIt()===it&&$('#svLike'))$('#svLike').classList.toggle('liked',it.liked)}}
+function closeQuick(){const i=$('#svI');if(i){i.value='';i.blur();$('#svSend').hidden=true}$('#svQ').hidden=true;document.documentElement.style.removeProperty('--kb');svResume()}
+$('#svQ').firstElementChild.innerHTML=RX.map(e=>`<button type="button">${e}</button>`).join('');
+$('#svQ').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sendReply(svIt(),'react',b.textContent);else closeQuick()});
+async function sendReply(it,type,text){closeQuick();if(type==='react')fly(text);try{const r=await api('replyStory',CODE,it.id,type,text);(it.replies=it.replies||[]).push(r);if(type==='reply')toast('התגובה נשלחה')}catch(e){err(e)}}
+function fly(ch){if(matchMedia('(prefers-reduced-motion:reduce)').matches){toast(ch+' נשלח');return}for(let i=0;i<9;i++){const e=document.createElement('span');e.className='fly';e.textContent=ch;e.style.left=(12+Math.random()*70)+'%';e.style.setProperty('--dx',(Math.random()*80-40)+'px');e.style.animationDelay=i*.07+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2300)}}
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const f=$('#svI')&&document.activeElement===$('#svI');const k=f?Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop):0;document.documentElement.style.setProperty('--kb',k+'px')});
+function storyActivity(it){svPause();const own=it.member===ME.id;const rs=(it.replies||[]).slice().reverse();const ls=it.likers||[];
+ openSheet(`<h3>${own||ME.admin?'תגובות לסטורי':'מה ששלחת'}</h3><div class="cms">${ls.map(id=>`<div class="cm" style="align-items:center">${av(who(id))}<p><b>${esc(who(id).name)}</b> אהבה את הסטורי</p><span>❤️</span></div>`).join('')}${rs.map(r=>`<div class="cm" style="align-items:center">${av(who(r.member))}<p><b>${esc(r.name)}</b> ${r.type==='react'?`<span class="big">${esc(r.text)}</span>`:esc(r.text)} <small style="color:var(--muted)">${ago(r.created)}</small></p><button class="x" data-rm="${esc(r.id)}" data-rep="${r.member!==ME.id&&r.type!=='react'?1:0}" aria-label="אפשרויות">${I.dots}</button></div>`).join('')}${!ls.length&&!rs.length?'<p class="empty">עוד אין תגובות.<br>כשיגיבו לסטורי שלך, זה יופיע כאן.</p>':''}</div>`);
+ $$('#shBody [data-rm]').forEach(b=>b.onclick=()=>{const id=b.dataset.rm;openSheet(`<div class="menu">${b.dataset.rep==='1'?'<button class="del" id="rRep">דיווח למבוגר</button>':''}<button class="del" id="rDel">מחיקת התגובה</button><button id="rNo">ביטול</button></div>`);
+  $('#rNo').onclick=()=>storyActivity(it);$('#rDel').onclick=async()=>{try{await api('deleteStoryReply',CODE,id);it.replies=it.replies.filter(r=>r.id!==id);if(svIt()===it)paintBot(it,who(it.member));storyActivity(it)}catch(e){err(e)}};
+  if($('#rRep'))$('#rRep').onclick=async()=>{closeSheet();try{await api('reportStoryReply',CODE,id);toast('תודה, הדיווח נשלח 💗')}catch(e){err(e)}}})}
+function frameHTML(it){return `<div class="sframe"><div class="media" style="background:${it.file?'#000':(BGS[it.bg]||BGS[0])}">${it.media==='video'?(it.poster?imgTag(it.poster,it.filter):''):pic(it)}</div><div class="ovl">${ovList(it,'view')}</div></div>`}
 const ovList=(it,mode)=>(it.overlay||[]).map((o,i)=>ovHTML(o,i,mode,it)).join('');
-function ovHTML(o,i,mode,it){const pos=`left:${o.x*100}%;top:${o.y*100}%;--s:${o.s||1};--r:${o.r||0}deg`;
+function ovHTML(o,i,mode,it){if(o.t==='music'){const t=TR[o.m];if(!t||(o.v===2&&mode==='view'))return '';return `<div class="oi m m${o.v||0}" data-i="${i}" style="left:${o.x*100}%;top:${o.y*100}%">${artC(t)}<span><b>${t.name}</b><small>${t.by}</small></span>${o.v===1?'':'<span class="eqz"><i></i><i></i><i></i></span>'}</div>`}
+ const pos=`left:${o.x*100}%;top:${o.y*100}%;--s:${o.s||1};--r:${o.r||0}deg`;
  if(o.t==='text'){const c=TCOL[o.c]||'#fff';const dark=[0,3,4,7].includes(o.c);const st=o.b?`background:${c};color:${dark?'#000':'#fff'}`:`color:${c}`;return `<div class="oi t f${o.f||0} ${o.b?'bx':''}" data-i="${i}" style="${pos};${st}">${esc(o.v)}</div>`}
  if(o.t==='emoji')return `<div class="oi e" data-i="${i}" style="${pos}">${esc(o.v)}</div>`;
  if(o.t==='poll')return `<div class="oi p" data-i="${i}" style="${pos}">${pollHTML(o,it,mode)}</div>`;return ''}
@@ -570,42 +781,53 @@ function pollHTML(o,it,mode){const pr=(it&&it.poll)||{counts:[0,0],mine:null};co
 function bindPoll(it){const box=$('#svStage .oi.p');if(!box)return;
  box.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async e=>{e.stopPropagation();if(it.member===ME.id)return;
   try{it.poll=await api('pollVote',CODE,it.id,+b.dataset.vote);$('#svStage .ovl').innerHTML=ovList(it,'view');bindPoll(it);toast('ההצבעה נקלטה 🗳️')}catch(x){err(x)}});
- const v=box.querySelector('[data-voters]');if(v)v.onclick=e=>{e.stopPropagation();sv.pauseAt=performance.now();if(sv.vid)sv.vid.pause();const o=(it.overlay||[]).find(x=>x.t==='poll');const vs=(it.poll&&it.poll.voters)||[];
+ const v=box.querySelector('[data-voters]');if(v)v.onclick=e=>{e.stopPropagation();svPause();const o=(it.overlay||[]).find(x=>x.t==='poll');const vs=(it.poll&&it.poll.voters)||[];
   openSheet(`<h3>מי הצביעה</h3><div class="cms">${vs.length?vs.map(x=>`<div class="cm"><p><b>${esc(x.name)}</b> · ${esc(o.o[x.option?1:0])}</p></div>`).join(''):'<p class="empty">עוד אף אחת לא הצביעה</p>'}</div>`)}}
-function timer(bar){sv.start=performance.now();sv.paused=0;const tick=n=>{if(sv.pauseAt){sv.raf=requestAnimationFrame(tick);return}const f=(n-sv.start-sv.paused)/sv.dur;bar.style.width=Math.min(100,f*100)+'%';if(f>=1)nextStory();else sv.raf=requestAnimationFrame(tick)};sv.raf=requestAnimationFrame(tick)}
+function timer(bar,wait){sv.start=performance.now();sv.paused=0;let last=sv.start;const tick=n=>{const dt=n-last;last=n;if(!sv.pauseAt&&wait&&wait()){sv.paused+=dt;sv.raf=requestAnimationFrame(tick);return}if(sv.pauseAt){sv.raf=requestAnimationFrame(tick);return}const f=(n-sv.start-sv.paused)/sv.dur;bar.style.width=Math.min(100,f*100)+'%';if(f>=1)nextStory();else sv.raf=requestAnimationFrame(tick)};sv.raf=requestAnimationFrame(tick)}
 function nextStory(){const g=sv.gs[sv.gi];if(!g)return closeStory();if(sv.ii<g.items.length-1)sv.ii++;else{sv.gi++;sv.ii=0}showStory()}
 function prevStory(){if(sv.ii>0)sv.ii--;else if(sv.gi>0){sv.gi--;sv.ii=0}showStory()}
-function closeStory(){cancelAnimationFrame(sv.raf);if(sv.vid)sv.vid.pause();sv.vid=null;$('#svStage').innerHTML='';$('#sv').classList.remove('on');renderStories();renderFeed();loadImgs()}
-let holdT=0,held=false;
+function closeStory(){cancelAnimationFrame(sv.raf);if(sv.vid)sv.vid.pause();sv.vid=null;sv.mu=null;sv.pauseAt=0;stopTrack();$('#svQ').hidden=true;$('#svBot').innerHTML='';$('#svStage').innerHTML='';$('#sv').classList.remove('on');renderStories();renderFeed();loadImgs()}
+let holdT=0,held=false,swiped=false,px=0,py=0;
 ['svNext','svPrev'].forEach(id=>{const b=$('#'+id);
- b.addEventListener('pointerdown',()=>{held=false;holdT=setTimeout(()=>{held=true;sv.pauseAt=performance.now();if(sv.vid)sv.vid.pause()},220)});
- const up=()=>{clearTimeout(holdT);if(held){sv.paused+=performance.now()-sv.pauseAt;sv.pauseAt=0;if(sv.vid)sv.vid.play().catch(()=>{})}};
- b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
- b.addEventListener('click',()=>{if(held){held=false;return}id==='svNext'?nextStory():prevStory()})});
+ b.addEventListener('pointerdown',e=>{held=swiped=false;px=e.clientX;py=e.clientY;clearTimeout(holdT);holdT=setTimeout(()=>{held=true;svPause()},220)});
+ b.addEventListener('pointerup',e=>{clearTimeout(holdT);const dx=e.clientX-px,dy=e.clientY-py;
+  if(dy>90&&dy>Math.abs(dx)*1.5){swiped=true;closeStory();return}
+  if(-dy>70&&-dy>Math.abs(dx)*1.5){swiped=true;const it=svIt();if(held){svResume()}if(it){if(it.member===ME.id)storyActivity(it);else $('#svI').focus()}return}
+  if(Math.abs(dx)>60){swiped=true;held=false;if(dx>0){sv.gi++;sv.ii=0}else if(sv.gi>0){sv.gi--;sv.ii=0}showStory();return}
+  if(held)svResume()});
+ b.addEventListener('pointercancel',()=>{clearTimeout(holdT);if(held){held=false;svResume()}});
+ b.addEventListener('click',()=>{if(held||swiped){held=swiped=false;return}id==='svNext'?nextStory():prevStory()})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){MA.pause();if($('#sv').classList.contains('on'))svPause()}else if($('#sv').classList.contains('on')&&!$('#sheet').classList.contains('on')&&$('#svQ').hidden)svResume();else if(editing())editorMusic()});
 $('#svX').onclick=closeStory;
-$('#svSnd').onclick=()=>{sound=!sound;store.set('kidsta_sound',sound?'1':'0');$('#svSnd').textContent=sound?'🔊':'🔇';if(sv.vid)sv.vid.muted=!sound};
-$('#svMore').onclick=()=>{const it=sv.gs[sv.gi].items[sv.ii];sv.pauseAt=performance.now();if(sv.vid)sv.vid.pause();
- openSheet(`<div class="menu"><h3>הסטורי</h3><button class="del" id="sDel">מחיקת הסטורי</button><button id="sNo">ביטול</button></div>`);
- const resume=()=>{closeSheet();sv.paused+=performance.now()-sv.pauseAt;sv.pauseAt=0;if(sv.vid)sv.vid.play().catch(()=>{})};
- $('#sNo').onclick=resume;$('#sDel').onclick=async()=>{closeSheet();sv.pauseAt=0;closeStory();try{setData(await api('deletePost',CODE,it.id));toast('הסטורי נמחק')}catch(e){err(e)}}};
+$('#svSnd').onclick=()=>{ssound=!ssound;store.set('kidsta_ssound',ssound?'1':'0');paintSnd();MA.muted=!ssound;if(sv.vid)sv.vid.muted=!ssound||!!sv.mu};
+$('#svMore').onclick=()=>{const it=svIt();if(!it)return;svPause();const own=it.member===ME.id;
+ openSheet(`<div class="menu">${!own&&(ME.admin||(it.replies||[]).length)?`<button id="sAct">${ME.admin?'תגובות לסטורי (מנהל)':'מה ששלחת'}</button>`:''}${own||ME.admin?`<button class="del" id="sDel">${own?'מחיקת הסטורי':'הסתרת הסטורי (מנהל)'}</button>`:''}${own?'':'<button class="del" id="sRep">דיווח למבוגר</button>'}<button id="sNo">ביטול</button></div>`);
+ $('#sNo').onclick=closeSheet;if($('#sAct'))$('#sAct').onclick=()=>storyActivity(it);if($('#sRep'))$('#sRep').onclick=()=>reportSheet(it.id,'הסטורי לא נעים לי');
+ if($('#sDel'))$('#sDel').onclick=async()=>{closeSheet();closeStory();try{setData(await api('deletePost',CODE,it.id));toast('הסטורי נמחק')}catch(e){err(e)}}};
 
 /* ---------- notifications ---------- */
 function renderBell(){const last=Number(store.get('kidsta_act_seen')||0);$('#bellDot').hidden=!D.activity.some(a=>a.created>last)}
-function actText(a){const q=t=>t?` "${esc(t)}"`:'';return a.type==='like'?'אהבה את הפוסט שלך':a.type==='comment'?'הגיבה:'+q(a.text):a.type==='clike'?'אהבה את התגובה שלך:'+q(a.text):a.type==='vote'?'הצביעה בסקר שלך':''}
+function actText(a){const q=t=>t?` "${esc(t)}"`:'';return a.type==='like'?'אהבה את הפוסט שלך':a.type==='comment'?'הגיבה:'+q(a.text):a.type==='clike'?'אהבה את התגובה שלך:'+q(a.text):a.type==='vote'?'הצביעה בסקר שלך':a.type==='slike'?'אהבה את הסטורי שלך ❤️':a.type==='sreact'?'הגיבה לסטורי שלך: '+esc(a.text):a.type==='sreply'?'הגיבה לסטורי שלך:'+q(a.text):''}
 $('#bellBtn').onclick=()=>{const last=Number(store.get('kidsta_act_seen')||0);const list=D.activity;
  openSheet(`<h3>התראות</h3><div class="cms">${list.length?list.map(a=>{const m=who(a.from);const p=D.posts.find(x=>x.id===a.post)||D.stories.find(x=>x.id===a.post);
   return `<button class="act ${a.created>last?'new':''}" data-p="${esc(a.post)}">${av(m)}<p><b>${esc(m.name)}</b> ${actText(a)} <span style="color:var(--muted)">${ago(a.created)}</span></p>${p?`<span class="th" style="${picBg(p)}">${pic(p)}</span>`:''}</button>`}).join(''):'<p class="empty">עוד אין התראות.<br>כשיעשו לך לייק או יגיבו לך, זה יופיע כאן 💗</p>'}</div>`);
  if(list.length)store.set('kidsta_act_seen',String(Math.max(...list.map(a=>a.created))));renderBell();
- $$('.act').forEach(b=>b.onclick=()=>{const id=b.dataset.p;closeSheet();if(post(id))showPost(id);else{const s=D.stories.find(x=>x.id===id);if(s)openStory(s.member);else toast('הפוסט כבר לא קיים')}})};
+ $$('.act').forEach(b=>b.onclick=()=>{const id=b.dataset.p;closeSheet();if(post(id))showPost(id);else{const s=D.stories.find(x=>x.id===id);if(s)openStory(s.member);else toast('זה כבר לא זמין. סטורי נעלם אחרי 24 שעות')}})};
 
 /* ---------- sheets ---------- */
-function openSheet(h){$('#shBody').innerHTML=h;$('#sheet').classList.add('on')}
-function closeSheet(){$('#sheet').classList.remove('on')}
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){closeSheet();if(sv.pauseAt){sv.paused+=performance.now()-sv.pauseAt;sv.pauseAt=0;if(sv.vid)sv.vid.play().catch(()=>{})}}});
+let shHook=null;
+function openSheet(h){const s=$('#shBody');s.classList.remove('tall');s.innerHTML=h;$('#sheet').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on');$('#shBody').innerHTML='';if(shHook){const f=shHook;shHook=null;f()}else if($('#sv').classList.contains('on')&&sv.pauseAt&&$('#svQ').hidden)svResume()}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+{let y=null;const s=$('#shBody');s.addEventListener('touchstart',e=>{const c=e.target.closest('.cms,.menu,.skins,.egrid,.wave,input,textarea');y=c?null:e.touches[0].clientY},{passive:true});s.addEventListener('touchmove',e=>{if(y===null)return;s.style.transform=`translateY(${Math.max(0,e.touches[0].clientY-y)}px)`},{passive:true});
+ s.addEventListener('touchend',e=>{if(y===null)return;const d=e.changedTouches[0].clientY-y;y=null;s.style.transform='';if(d>90)closeSheet()},{passive:true})}
+function reportSheet(id,first){const rs=[first,'תמונה לא מתאימה','מישהי פוגעת במישהי','משהו אחר'];
+ openSheet(`<div class="menu"><h3>מה קרה?</h3><p style="text-align:center;color:var(--muted);margin:0 0 8px;font-size:14px">הדיווח יגיע למבוגר שמנהל את הקבוצה.</p>${rs.map((r,i)=>`<button data-r="${i}">${r}</button>`).join('')}<button id="rX">ביטול</button></div>`);
+ $('#rX').onclick=closeSheet;$$('[data-r]').forEach(b=>b.onclick=async()=>{closeSheet();try{await api('reportPost',CODE,id,rs[b.dataset.r]);toast('תודה, הדיווח נשלח 💗')}catch(e){err(e)}})}
 function openComments(id){const p=post(id);if(!p)return;
  openSheet(`<h3>תגובות</h3><div class="cms">${p.caption?`<div class="cm">${av(who(p.member))}<p><b>${esc(who(p.member).name)}</b> ${esc(p.caption)}</p></div>`:''}${p.comments.length?p.comments.map(c=>`<div class="cm">${av(who(c.member).id?who(c.member):c)}<p><b>${esc(c.name)}</b> ${esc(c.text)}<br><small style="color:var(--muted)">${ago(c.created)}</small></p><button class="h ${c.liked?'on':''}" data-l="${esc(c.id)}" aria-label="לייק לתגובה">${I.heart}<span>${c.likes||''}</span></button>${c.member===ME.id||ME.admin?`<button class="x" data-c="${esc(c.id)}" aria-label="מחיקת תגובה">×</button>`:''}</div>`).join(''):'<p class="empty">עוד אין תגובות.<br>את הראשונה!</p>'}</div>
- <form class="cmf" id="cmf">${av(ME)}<input class="inp" id="cmi" maxlength="200" placeholder="הוספת תגובה…" autocomplete="off"><button>פרסום</button></form>`);
- const c=$('.cms');c.scrollTop=c.scrollHeight;
+ <div class="eq8">${['❤️','🙌','🔥','👏','😢','😍','😮','😂'].map(e=>`<button type="button" data-ce>${e}</button>`).join('')}</div><form class="cmf" id="cmf">${av(ME)}<input class="inp" id="cmi" maxlength="200" placeholder="הוספת תגובה…" autocomplete="off"><button>פרסום</button></form>`);
+ const c=$('#shBody .cms');c.scrollTop=c.scrollHeight;$('#shBody').classList.add('tall');$$('#shBody [data-ce]').forEach(b=>b.onclick=()=>{const i=$('#cmi');i.value=(i.value+b.textContent).slice(0,200);i.focus()});
  $$('.cm .h').forEach(b=>b.onclick=async()=>{const c=p.comments.find(x=>x.id===b.dataset.l);if(!c)return;const paint=()=>{b.classList.toggle('on',c.liked);b.querySelector('span').textContent=c.likes||''};
   c.liked=!c.liked;c.likes=(c.likes||0)+(c.liked?1:-1);paint();try{const r=await api('toggleCommentLike',CODE,c.id);c.liked=r.liked;c.likes=r.count;paint()}catch(e){c.liked=!c.liked;c.likes+=c.liked?1:-1;paint();err(e)}});
  $$('.cm .x').forEach(b=>b.onclick=async()=>{try{setData(await api('deleteComment',CODE,b.dataset.c));openComments(id)}catch(e){err(e)}});
@@ -615,14 +837,11 @@ function openMenu(id){const p=post(id);if(!p)return;const mine=p.member===ME.id;
  $('#mX').onclick=closeSheet;
  if($('#mDel'))$('#mDel').onclick=()=>{openSheet(`<div class="menu"><h3>למחוק את הפוסט?</h3><button class="del" id="mYes">מחיקה</button><button id="mNo">ביטול</button></div>`);$('#mNo').onclick=closeSheet;$('#mYes').onclick=async()=>{closeSheet();try{setData(await api('deletePost',CODE,id));toast('הפוסט נמחק')}catch(e){err(e)}}};
  if($('#mEdit'))$('#mEdit').onclick=()=>{openSheet(`<h3>עריכת הכיתוב</h3><form id="ef"><textarea id="ei" rows="3" maxlength="300">${esc(p.caption)}</textarea><p></p><button class="primary">שמירה</button></form>`);$('#ef').onsubmit=async e=>{e.preventDefault();closeSheet();try{setData(await api('editCaption',CODE,id,$('#ei').value))}catch(e){err(e)}}};
- if($('#mRep'))$('#mRep').onclick=()=>{const rs=['הפוסט לא נעים לי','תמונה לא מתאימה','מישהי פוגעת במישהי','משהו אחר'];
-  openSheet(`<div class="menu"><h3>מה קרה?</h3><p style="text-align:center;color:var(--muted);margin:0 0 8px;font-size:14px">הדיווח יגיע למבוגר שמנהל את הקבוצה.</p>${rs.map((r,i)=>`<button data-r="${i}">${r}</button>`).join('')}<button id="rX">ביטול</button></div>`);
-  $('#rX').onclick=closeSheet;$$('[data-r]').forEach(b=>b.onclick=async()=>{closeSheet();try{await api('reportPost',CODE,id,rs[b.dataset.r]);toast('תודה, הדיווח נשלח 💗')}catch(e){err(e)}})}}
+ if($('#mRep'))$('#mRep').onclick=()=>reportSheet(id,'הפוסט לא נעים לי')}
 
 /* ---------- skins ---------- */
 function openSkins(){openSheet(`<h3>איזה עיצוב בא לך?</h3><div class="skins">${SKINS.map(s=>`<button class="sk ${skin()===s.id?'on':''}" data-s="${s.id}"><div class="pv" style="${s.pv}"><span style="${s.logo}">Kidsta</span></div><b>${s.name}</b><small>${s.desc}</small></button>`).join('')}</div>`);
  $$('.sk').forEach(b=>b.onclick=()=>{setSkin(b.dataset.s);$$('.sk').forEach(x=>x.classList.toggle('on',x===b));renderFeed();toast('העיצוב הוחלף ל'+SKINS.find(s=>s.id===b.dataset.s).name)})}
-$('#skinBtn').onclick=openSkins;
 
 /* ---------- search ---------- */
 function renderSearch(){const q=$('#q').value.trim();const ms=D.members.filter(m=>m.id!==ME.id&&(!q||m.name.includes(q)||String(m.user).toLowerCase().includes(q.toLowerCase())));
@@ -709,10 +928,10 @@ function camPaintUI(){const s=$('#camSide');const set=(k,on,badge)=>{const b=s.q
  set('boom',CAM.mode==='boom');set('layout',CAM.mode==='layout',CAM.layout||'');set('hands',CAM.mode==='hands');set('timer',CAM.timer,CAM.timer?CAM.timer+'ש':'');set('len',0,CAM.len+'ש');set('touch',CAM.touch);
  s.querySelector('[data-ct=more] i').textContent=s.classList.contains('open')?'˄':'˅';s.querySelector('[data-ct=more] span').textContent='סגירה';
  $('#camFl').textContent=CAM.flash?'⚡ פלאש':'⚡ כבוי';$('#camFl').classList.toggle('on',CAM.flash);
- $('#camAud').textContent=CAM.audio?'🎵 '+CAM.audio.name+'  ✕':'🎵 הוספת שמע';
+ $('#camAud').textContent=CAM.audio?'🎵 '+CAM.audio.name+'  ✕':'🎵 הוספת מוזיקה';
  const sh=$('#camShot');sh.classList.toggle('boom',CAM.mode==='boom');
  $('#camMode').textContent=CAM.rec?'':CAM.mode==='boom'?'בומרנג · הקשה':CAM.mode==='layout'?`פריסה · תמונה ${CAM.shots.length+1} מתוך ${CAM.layout}`:CAM.mode==='hands'?'וידאו · הקשה להתחלה ולעצירה':'הקשה לתמונה · לחיצה ארוכה לווידאו'}
-async function openCam(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('המצלמה לא זמינה כאן. פתחי את Kidsta ב-Safari או ב-Chrome');return}
+async function openCam(){stopTrack();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('המצלמה לא זמינה כאן. פתחי את Kidsta ב-Safari או ב-Chrome');return}
  $('#cam').hidden=false;$('#camMsg').textContent='פותחת מצלמה…';$('#camMsg').hidden=false;$('#camCount').textContent='';CAM.shots=[];camFxBar();camPaintUI();
  try{await startStream()}catch(e){$('#camMsg').textContent='אין גישה למצלמה. צריך לאשר לדפדפן להשתמש במצלמה. אם נפתח מתוך וואטסאפ, פתחי ב-Safari או ב-Chrome.';return}
  $('#camMsg').textContent='טוענת אפקטים… ✨';camModel().then(()=>{$('#camMsg').hidden=true}).catch(()=>{$('#camMsg').textContent='האפקטים לא נטענו, אבל אפשר לצלם';setTimeout(()=>$('#camMsg').hidden=true,2500)});
@@ -738,12 +957,12 @@ function loop(){cancelAnimationFrame(CAM.raf);const v=$('#camV'),cv=$('#camC'),w
 function touchUp(ctx,W,H){ctx.save();if('filter' in ctx){ctx.filter='blur('+Math.max(2,W/220)+'px)';ctx.globalAlpha=.38;ctx.drawImage(ctx.canvas,0,0);ctx.filter='none'}
  ctx.globalAlpha=.1;ctx.globalCompositeOperation='soft-light';ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.06;ctx.fillStyle='#ffb3c8';ctx.fillRect(0,0,W,H);ctx.restore()}
 function snapSmall(src){const c=document.createElement('canvas');const k=Math.min(1,640/Math.max(src.width,src.height));c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
-function camStop(){cancelAnimationFrame(CAM.raf);if(CAM.rec){try{CAM.rec.cancel=true;CAM.rec.mr.stop()}catch(e){}}if(CAM.audio)CAM.audio.el.pause();torch(false);if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());CAM.stream=null;$('#camV').srcObject=null;$('#cam').hidden=true;$('#camCount').textContent=''}
+function camStop(){setTimeout(editorMusic,0);cancelAnimationFrame(CAM.raf);if(CAM.rec){try{CAM.rec.cancel=true;CAM.rec.mr.stop()}catch(e){}}if(CAM.audio)CAM.audio.el.pause();torch(false);if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());CAM.stream=null;$('#camV').srcObject=null;$('#cam').hidden=true;$('#camCount').textContent=''}
 $('#camX').onclick=camStop;
 $('#camFlip').onclick=async()=>{if(CAM.rec)return;CAM.facing=CAM.facing==='user'?'environment':'user';try{await startStream()}catch(e){toast('לא הצלחתי להחליף מצלמה')}};
 $('#camFl').onclick=()=>{CAM.flash=!CAM.flash;camPaintUI()};
 $('#camGal').onclick=()=>{camStop();$('#file').click()};
-$('#camAud').onclick=()=>{if(CAM.audio){CAM.audio.el.pause();URL.revokeObjectURL(CAM.audio.url);CAM.audio=null;camPaintUI();return}$('#camAudIn').click()};
+$('#camAud').onclick=()=>{if(CAM.audio){CAM.audio.el.pause();URL.revokeObjectURL(CAM.audio.url);CAM.audio=null;camPaintUI();return}musicSheet(true)};
 $('#camAudIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);const el=new Audio(url);el.loop=true;CAM.audio={el,url,name:f.name.replace(/\.[^.]+$/,'').slice(0,26)};camPaintUI();toast('השמע יתנגן ויוקלט כשמצלמים וידאו 🎵')};
 $$('#camSide [data-ct]').forEach(b=>b.onclick=()=>{const t=b.dataset.ct;if(CAM.rec)return;
  if(t==='more'){$('#camSide').classList.toggle('open')}
@@ -775,7 +994,7 @@ async function startRec(){if(CAM.rec||CAM.busy)return;if(!canRecord()){toast('ב
  const vs=$('#camC').captureStream(30);let tracks=vs.getVideoTracks();let ac=null;
  try{const AC=window.AudioContext||window.webkitAudioContext;ac=CAM.ac||(CAM.ac=new AC());await ac.resume();const dest=ac.createMediaStreamDestination();
   const mic=CAM.stream.getAudioTracks();if(mic.length)ac.createMediaStreamSource(new MediaStream(mic)).connect(dest);
-  if(CAM.audio){if(!CAM.audio.node)CAM.audio.node=ac.createMediaElementSource(CAM.audio.el);CAM.audio.node.disconnect();CAM.audio.node.connect(dest);CAM.audio.node.connect(ac.destination);CAM.audio.el.currentTime=0;CAM.audio.el.play().catch(()=>{})}
+  if(CAM.audio){if(!CAM.audio.node)CAM.audio.node=ac.createMediaElementSource(CAM.audio.el);CAM.audio.node.disconnect();CAM.audio.node.connect(dest);CAM.audio.node.connect(ac.destination);CAM.audio.el.currentTime=CAM.audio.from||0;CAM.audio.el.play().catch(()=>{})}
   tracks=tracks.concat(dest.stream.getAudioTracks())}catch(e){const mic=CAM.stream.getAudioTracks();tracks=tracks.concat(mic)}
  const mime=pickMime();let mr;try{mr=new MediaRecorder(new MediaStream(tracks),mime?{mimeType:mime,videoBitsPerSecond:1500000,audioBitsPerSecond:96000}:{videoBitsPerSecond:1500000})}catch(e){mr=new MediaRecorder(new MediaStream(tracks))}
  const rec={mr,chunks:[],t0:performance.now(),poster:jpeg($('#camC'),540,.8),mime};CAM.rec=rec;
@@ -807,9 +1026,10 @@ $('#camShot').addEventListener('pointerup',e=>{e.preventDefault();clearTimeout(s
  if(!CAM.rec)takePhoto()});
 $('#camShot').addEventListener('pointercancel',()=>{clearTimeout(shotT);if(holding){holding=false;stopRec()}});
 /* ---------- create ---------- */
+let drag=null;
 const rb=()=>Math.floor(Math.random()*BGS.length);
 let C={kind:'post',imgs:[],video:null,vurl:null,thumb:null,filter:0,emoji:null,bg:rb(),ov:[]};
-function setKind(k){C.kind=k;$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.kind===k));$('#share').textContent=k==='story'?'הוספה לסטורי':'שיתוף';
+function setKind(k){C.kind=k;$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.kind===k));$('#share').textContent=k==='story'?'הוספה לסטורי':'שיתוף';$('#crT').textContent=k==='story'?'סטורי חדש':'פוסט חדש';
  $('#file').accept='image/*,video/*';$('#file').multiple=k==='post';$('#dropT').textContent=k==='story'?'בחירה מהגלריה: תמונה או סרטון':'בחירה מהגלריה: תמונות (עד 10) או סרטון';
  $('#capBox').hidden=k==='story';if(k==='post')C.textOnly=false;
  if(k==='story'&&C.imgs.length>1)C.imgs=C.imgs.slice(0,1);paintCreate()}
@@ -822,18 +1042,18 @@ function paintCreate(){const story=C.kind==='story';const has=!!(C.imgs.length||
  if(!s.hidden){C.sel=Math.min(C.sel||0,Math.max(0,C.imgs.length-1));s.innerHTML=C.imgs.map((x,i)=>`<div data-sel="${i}" class="${i===C.sel?'sel':''}" style="background-image:url(${x});filter:${FILTERS[C.filter][1]}"><button type="button" data-rm="${i}" aria-label="הסרה">×</button></div>`).join('')+(C.imgs.length<10?'<div id="addMore" style="display:grid;place-items:center;background:var(--soft);font-size:26px;cursor:pointer">+</div>':'');
   $$('#strip [data-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=+b.dataset.rm;C.imgs.splice(k,1);if(C.orig)C.orig.splice(k,1);paintCreate()});$$('#strip [data-sel]').forEach(d=>d.onclick=()=>{C.sel=+d.dataset.sel;paintCreate()});const am=$('#addMore');if(am)am.onclick=()=>$('#file').click()}
  $$('#cEmo button').forEach(x=>x.classList.toggle('on',x.dataset.e===C.emoji));
- $('#fxBtn').hidden=story||!C.imgs.length;$('#camBtn').hidden=story&&has;$('#fxTool').hidden=!C.imgs.length;$('#vidHint').hidden=has;$('#filters').hidden=!(C.imgs.length||C.video);
+ $('#fxBtn').hidden=story||!C.imgs.length;$('#camBtn').hidden=story&&has;$('#quickS').hidden=!story||has;$('#fxTool').hidden=!C.imgs.length;$('#filTool').hidden=!(C.imgs.length||C.video);$('#bgTool').hidden=!!(C.imgs.length||C.video);(story&&has?$('#sfil'):$('#filHome')).append($('#filters'));if(!has||(!C.imgs.length&&!C.video))$('#sfil').hidden=true;$('#vidHint').hidden=has;$('#filters').hidden=!(C.imgs.length||C.video);
  if(story&&has)paintFrame();renderFilters();check()}
 function paintFrame(){const m=$('#smedia');m.style.background=(C.imgs.length||C.video)?'#000':BGS[C.bg];if(!C.imgs.length&&!C.video&&!C.emoji){m.innerHTML='';paintOv();return}
  if(C.video){let v=m.querySelector('video');if(!v||v.dataset.u!==C.vurl){m.innerHTML='';v=document.createElement('video');v.src=C.vurl;v.dataset.u=C.vurl;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');m.appendChild(v);v.play().catch(()=>{})}v.style.filter=FILTERS[C.filter][1]}
  else if(C.imgs.length)m.innerHTML=`<img src="${C.imgs[0]}" alt="" style="filter:${FILTERS[C.filter][1]}">`;else m.innerHTML=esc(C.emoji);
  paintOv()}
-function paintOv(){$('#sovl').innerHTML=C.ov.map((o,i)=>ovHTML(o,i,'edit')).join('');check()}
+function paintOv(){if(!drag)editorMusic();$('#sovl').innerHTML=C.ov.map((o,i)=>ovHTML(o,i,'edit')).join('');check()}
 function renderFilters(){const src=C.imgs[0]||C.thumb;$('#filters').hidden=!src;$('#filters').innerHTML=FILTERS.map(([n,f],i)=>`<button type="button" data-f="${i}" class="${C.filter===i?'on':''}"><div class="th" style="${src?`background-image:url(${src});`:''}filter:${f}"></div>${n}</button>`).join('');
  $$('#filters button').forEach(b=>b.onclick=()=>{C.filter=+b.dataset.f;paintCreate()})}
 function setupCreate(){$('#cEmo').innerHTML=EMO.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('');
  $$('#cEmo button').forEach(b=>b.onclick=()=>{C.imgs=[];C.orig=[];C.video=C.vurl=C.thumb=C.poster=null;C.textOnly=false;C.emoji=b.dataset.e;paintCreate()});setKind(C.kind)}
-function check(){$('#share').disabled=!(C.imgs.length||C.video||C.emoji||(C.kind==='story'&&C.textOnly&&C.ov.length))}
+function check(){$('#seShare').innerHTML=(ME?av(ME):'')+'<span>לסטורי שלך</span>';$('#seShare').disabled=$('#share').disabled=!(C.imgs.length||C.video||C.emoji||(C.kind==='story'&&C.textOnly&&C.ov.length))}
 function readURL(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
 async function readVideo(f){if(f.size>15*1048576)throw new Error('הסרטון גדול מדי. עד 15MB, נסי סרטון קצר יותר');
  const url=URL.createObjectURL(f);const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;
@@ -850,7 +1070,6 @@ $('#file').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(
 function shrink(file,max,square){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{let sw=im.width,sh=im.height,sx=0,sy=0;if(square){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=(sh-s)/2;sw=sh=s}
  const k=Math.min(1,max/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>no(new Error('לא הצלחתי לפתוח את התמונה'));im.src=u})}
 /* story editor */
-let drag=null;
 $('#sovl').addEventListener('pointerdown',e=>{const el=e.target.closest('.oi');if(!el)return;e.preventDefault();drag={i:+el.dataset.i,el,r:$('#sframe').getBoundingClientRect(),x0:e.clientX,y0:e.clientY,moved:false};try{el.setPointerCapture(e.pointerId)}catch(x){}});
 $('#sovl').addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)>6)drag.moved=true;if(!drag.moved)return;const o=C.ov[drag.i];
  o.x=Math.min(.97,Math.max(.03,(e.clientX-drag.r.left)/drag.r.width));o.y=Math.min(.97,Math.max(.03,(e.clientY-drag.r.top)/drag.r.height));drag.el.style.left=o.x*100+'%';drag.el.style.top=o.y*100+'%'});
@@ -861,10 +1080,16 @@ $$('.stools button').forEach(b=>b.onclick=()=>{const t=b.dataset.tool;
  else if(t==='time'){C.ov.push({t:'text',v:new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),x:.5,y:.12,s:1.4,c:0,f:3,b:false,r:0});paintOv()}
  else if(t==='swap')$('#file').click();
  else if(t==='fx')openFx(0);
+ else if(t==='music'){const i=C.ov.findIndex(o=>o.t==='music');i>=0?musicTrim(C.ov[i],i):musicSheet()}
+ else if(t==='filter')$('#sfil').hidden=!$('#sfil').hidden;
+ else if(t==='bg'){C.bg=(C.bg+1)%BGS.length;paintFrame()}
  else if(t==='cam')openCam()});
 $('#fxBtn').onclick=()=>openFx(C.sel||0);
-$('#camBtn').onclick=openCam;
-function editItem(i){const o=C.ov[i];if(!o)return;if(o.t==='text')return textSheet(i);if(o.t==='poll')return pollSheet(i);
+$('#camBtn').onclick=openCam;$('#qsM').onclick=()=>{C.textOnly=true;paintCreate();musicSheet()};$('#qsT').onclick=()=>{C.textOnly=true;paintCreate();textSheet(null)};
+function resetStory(){C.imgs=[];C.orig=[];C.video=C.vurl=C.thumb=C.poster=C.emoji=null;C.textOnly=false;C.ov=[];C.filter=0;paintCreate();stopTrack()}
+$('#seX').onclick=()=>{openSheet(`<div class="menu"><h3>לצאת בלי לשתף?</h3><button class="del" id="dYes">מחיקת הטיוטה</button><button id="dNo">להמשיך לערוך</button></div>`);$('#dNo').onclick=closeSheet;$('#dYes').onclick=()=>{closeSheet();resetStory();go('home')}};
+$('#seShare').onclick=()=>$('#share').click();
+function editItem(i){const o=C.ov[i];if(!o)return;if(o.t==='text')return textSheet(i);if(o.t==='poll')return pollSheet(i);if(o.t==='music')return musicTrim(o,i);
  openSheet(`<div class="menu"><h3>מדבקה</h3><div class="fbtns"><button data-sz="-1">קטן יותר</button><button data-sz="1">גדול יותר</button><button data-rot="-1">↺</button><button data-rot="1">↻</button></div><button class="del" id="oDel">מחיקה</button><button id="oOk">סיום</button></div>`);
  $$('#shBody [data-sz]').forEach(b=>b.onclick=()=>{o.s=Math.max(.4,Math.min(4,o.s*(+b.dataset.sz>0?1.25:.8)));paintOv()});
  $$('#shBody [data-rot]').forEach(b=>b.onclick=()=>{o.r=Math.max(-45,Math.min(45,(o.r||0)+15*b.dataset.rot));paintOv()});
@@ -891,7 +1116,7 @@ function pollSheet(i){const o=i==null?{t:'poll',q:'',o:['כן','לא'],x:.5,y:.6
  <p class="hint">אפשר גם אימוג'י בתשובות, למשל 🍕 ו-🍦</p><div class="row">${i!=null?'<button class="btn" id="pDel" style="color:#ed4956">מחיקת הסקר</button>':''}<button class="primary" id="pOk">סיום</button></div>`);
  if($('#pDel'))$('#pDel').onclick=()=>{C.ov.splice(i,1);closeSheet();paintOv()};
  $('#pOk').onclick=()=>{o.q=$('#pq').value.trim()||'מה דעתכן?';o.o=[$('#po0').value.trim()||'כן',$('#po1').value.trim()||'לא'];if(i==null)C.ov.push(o);closeSheet();paintOv()}}
-$('#share').onclick=async()=>{const b=$('#share');b.disabled=true;const label=b.textContent;const story=C.kind==='story';
+$('#share').onclick=async()=>{const b=$('#share');b.disabled=true;const label=b.textContent;const story=C.kind==='story';if(story){$('#seShare').disabled=true;$('#seShare').querySelector('span').textContent=C.video?'מעלה סרטון…':'משתפת…'}
  b.textContent=C.video?'מעלה סרטון… זה יכול לקחת רגע':C.imgs.length>1?'מעלה '+C.imgs.length+' תמונות…':'מעלה…';
  try{let video=C.video;if(video){const m=video.match(/^data:([^;,]*)[^,]*,/);const t=m&&/^video\/(mp4|quicktime|webm|x-m4v)$/.test(m[1])?m[1]:'video/mp4';video='data:'+t+';base64,'+video.slice(video.indexOf(',')+1)}
   const d=await api('createPost',CODE,story?{kind:'story',image:C.imgs[0]||null,video:video,poster:C.poster,emoji:C.emoji,filter:C.filter,bg:C.bg,overlay:C.ov}:{kind:'post',images:C.imgs,video:video,poster:C.poster,emoji:C.emoji,filter:C.filter,bg:C.bg,caption:$('#cap').value});
@@ -899,22 +1124,27 @@ $('#share').onclick=async()=>{const b=$('#share');b.disabled=true;const label=b.
  catch(e){err(e)}finally{b.textContent=label;check()}};
 
 /* ---------- profile ---------- */
-function renderProfile(){const id=view||ME.id;const self=id===ME.id;const p=who(id);const mine=D.posts.filter(x=>x.member===id);const likes=mine.reduce((s,x)=>s+x.likes,0);const cms=mine.reduce((s,x)=>s+x.comments.length,0);
- $('#profView').innerHTML=`<div class="phead"><button style="border:0;background:none;padding:0" id="pAv">${av(p,1)}</button><div class="pstats"><div><b>${mine.length}</b>פוסטים</div><div><b>${likes}</b>לייקים</div><div><b>${cms}</b>תגובות</div></div></div>
- <div class="pname">${esc(p.name)}</div><div class="puser" dir="ltr" style="text-align:right">@${esc(p.user)}</div>${p.bio?`<div class="bio">${esc(p.bio)}</div>`:''}
- <div class="pbtns">${self?'<button class="btn" id="editP">עריכת פרופיל</button><button class="btn" id="skinP">עיצוב</button>':'<button class="btn" id="back">חזרה</button>'}</div><div class="gtab">${I.grid}</div>`;
- $('#pAv').onclick=()=>{if(D.stories.some(s=>s.member===id))openStory(id)};
+let ptab='grid';
+function renderProfile(){const id=view||ME.id;const self=id===ME.id;const p=who(id);const mine=D.posts.filter(x=>x.member===id);const likes=mine.reduce((s,x)=>s+x.likes,0);const cms=mine.reduce((s,x)=>s+x.comments.length,0);const has=D.stories.some(s=>s.member===id);
+ $('#profView').innerHTML=`<div class="tb">${self?'':`<button class="ib" id="back" aria-label="חזרה">${I.back}</button>`}<b dir="ltr" style="text-align:right">${esc(p.user)}</b>${self?`<button class="ib" id="pNew" aria-label="יצירה">${I.plus}</button><button class="ib" id="pMenu" aria-label="תפריט">${I.menu}</button>`:''}</div>
+ <div class="phead"><button class="add" style="border:0;background:none;padding:0;position:relative" id="pAv" aria-label="סטורי">${av(p,1)}${self&&!has?'<span class="plus">+</span>':''}</button><div class="pstats"><div><b>${mine.length}</b>פוסטים</div><div><b>${likes}</b>לייקים</div><div><b>${cms}</b>תגובות</div></div></div>
+ <div class="pname">${esc(p.name)}</div>${p.bio?`<div class="bio">${esc(p.bio)}</div>`:''}
+ ${self&&ME.admin?'<button class="dash" id="admB"><span>ניהול הקבוצה<small>חברות, קודים, דיווחים ומצב שקט</small></span></button>':''}
+ ${self?'<div class="pbtns"><button class="btn" id="editP">עריכת פרופיל</button><button class="btn" id="skinP">החלפת עיצוב</button></div>':'<p></p>'}<div class="gtab"><button data-pt="grid" class="${ptab==='grid'?'on':''}" aria-label="פוסטים">${I.grid}</button><button data-pt="reel" class="${ptab==='reel'?'on':''}" aria-label="סרטונים">${I.reel}</button></div>`;
+ $('#pAv').onclick=()=>{if(has)openStory(id);else if(self){go('create');setKind('story')}};
  if($('#back'))$('#back').onclick=()=>{view=null;go('home')};
- if(self){$('#editP').onclick=openEdit;$('#skinP').onclick=openSkins}
- $('#pGrid').innerHTML=mine.length?`<div class="grid">${gridHTML(mine)}</div>`:`<div class="empty">${self?'עוד אין לך פוסטים':'עוד אין פוסטים'}</div>`;bindGrid('#pGrid');
- $('#adminP').hidden=!(self&&ME.admin);if(self&&ME.admin)loadAdmin();loadImgs()}
+ if(self){$('#editP').onclick=openEdit;$('#skinP').onclick=openSkins;$('#pNew').onclick=()=>go('create');if($('#admB'))$('#admB').onclick=()=>go('admin');
+  $('#pMenu').onclick=()=>{openSheet(`<div class="menu"><button id="uS">החלפת עיצוב</button><button id="uE">עריכת פרופיל</button>${ME.admin?'<button id="uA">ניהול הקבוצה</button>':''}<button class="del" id="uX">יציאה מהחשבון</button></div>`);$('#uS').onclick=openSkins;$('#uE').onclick=()=>{closeSheet();openEdit()};if($('#uA'))$('#uA').onclick=()=>{closeSheet();go('admin')};$('#uX').onclick=()=>$('#logout').click()}}
+ $$('#profView [data-pt]').forEach(b=>b.onclick=()=>{ptab=b.dataset.pt;renderProfile()});
+ const list=ptab==='reel'?mine.filter(x=>x.media==='video'):mine;
+ $('#pGrid').innerHTML=list.length?`<div class="grid">${gridHTML(list)}</div>`:`<div class="empty">${ptab==='reel'?'עוד אין סרטונים':self?'עוד אין לך פוסטים':'עוד אין פוסטים'}</div>`;bindGrid('#pGrid');loadImgs()}
 let E={};
 function openEdit(){E={emoji:ME.emoji,color:ME.color};$('#pName').value=ME.name;$('#pUser').value=ME.user;$('#pBio').value=ME.bio||'';paintEditAv();
  $('#pEmo').innerHTML=EMO.map(e=>`<button type="button" data-e="${e}" class="${e===E.emoji?'on':''}">${e}</button>`).join('');
  $$('#pEmo button').forEach(b=>b.onclick=()=>{E.emoji=b.dataset.e;$$('#pEmo button').forEach(x=>x.classList.toggle('on',x===b));paintEditAv()});
  $('#pCol').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" class="${c===E.color?'on':''}" aria-label="צבע"></button>`).join('');
  $$('#pCol button').forEach(b=>b.onclick=()=>{E.color=b.dataset.c;$$('#pCol button').forEach(x=>x.classList.toggle('on',x===b));paintEditAv()});
- $('#profView').hidden=true;$('#pGrid').hidden=true;$('#adminP').hidden=true;$('#profEdit').hidden=false;scrollTo(0,0)}
+ $('#profView').hidden=true;$('#pGrid').hidden=true;$('#profEdit').hidden=false;scrollTo(0,0)}
 function paintEditAv(){$('#eAv').innerHTML=av({...ME,emoji:E.emoji,color:E.color})}
 function closeEdit(){$('#profView').hidden=false;$('#pGrid').hidden=false;$('#profEdit').hidden=true;renderProfile()}
 $('#pCancel').onclick=closeEdit;
@@ -928,7 +1158,7 @@ async function uploadPhoto(img){$('#ePhoto').textContent='מעלה…';$('#ePhot
  try{const d=await api('setProfilePhoto',CODE,img);setData(d);paintEditAv();loadImgs();toast(img?'תמונת הפרופיל עודכנה':'התמונה הוסרה')}catch(e){err(e)}finally{$('#ePhoto').textContent='שינוי תמונת פרופיל';$('#ePhoto').disabled=false}}
 
 /* ---------- admin ---------- */
-async function loadAdmin(){$('#adminP').innerHTML='<h2>ניהול הקבוצה</h2><p class="empty">טוען…</p>';try{renderAdmin(await api('adminData',CODE))}catch(e){err(e)}}
+async function loadAdmin(){$('#adminP').innerHTML='<p class="empty">טוען…</p>';try{renderAdmin(await api('adminData',CODE))}catch(e){err(e)}}
 function codeSheet(m){if(!m)return;
  openSheet(`<h3>קוד הכניסה של ${esc(m.name)}</h3><p style="text-align:center;font-size:28px;font-weight:700;letter-spacing:3px;margin:4px 0 12px" dir="ltr">${esc(m.code)}</p>
  <button class="btn" id="cCopy" style="width:100%">העתקת הקוד</button>
@@ -939,12 +1169,13 @@ function codeSheet(m){if(!m)return;
  $('#cForm').onsubmit=async e=>{e.preventDefault();const v=$('#cNew').value;try{const d=await api('adminSetCode',CODE,m.id,v);if(d.myNewCode){CODE=d.myNewCode;store.set('kidsta_code',CODE)}closeSheet();renderAdmin(d);toast('הקוד של '+m.name+' עודכן. שלחו לה את הקוד החדש')}catch(e){err(e)}}}
 const quietList=a=>a.quiet&&a.quiet.length?a.quiet:[{name:'שעות שינה',on:false,from:'21:30',to:'07:00',days:[0,1,2,3,4,5,6]},{name:'שעות בית ספר',on:false,from:'08:00',to:'13:30',days:[0,1,2,3,4]}];
 function renderAdmin(a){
- $('#adminP').innerHTML=`<h2>ניהול הקבוצה</h2>
+ $('#adminP').innerHTML=`<h2>חברות</h2>
  <form id="addM" style="display:flex;gap:8px"><input class="inp" id="addN" maxlength="24" placeholder="שם של חברה חדשה"><button class="btn" style="flex:none">הוספה</button></form>
  <p class="hint">כל חברה מקבלת קוד משלה. לחיצה על קוד מאפשרת להעתיק אותו או להחליף אותו בקוד פשוט יותר.</p>
  ${a.members.map(m=>`<div class="mrow ${m.active?'':'off'}"><b>${esc(m.name)}${m.admin?' (מנהל)':''}</b><button class="mcode" data-copy="${esc(m.code)}">${esc(m.code)}</button>${m.id===ME.id?'':`<button class="btn" data-adm="${esc(m.id)}" data-on="${m.admin?0:1}">${m.admin?'הסרת ניהול':'הפיכה למנהל/ת'}</button>`}${m.admin?'':`<button class="btn" data-tog="${esc(m.id)}" data-on="${m.active?0:1}">${m.active?'חסימה':'החזרה'}</button>`}</div>`).join('')}
  <h2 style="margin-top:20px">דיווחים</h2>
- ${a.reported.length?a.reported.map(r=>`<div class="rep"><b>${esc(r.name)}</b>: ${esc(r.caption||'(בלי כיתוב)')}<br><span style="color:var(--muted)">${esc(r.report)}</span><div class="row" style="margin-top:8px"><button class="btn" data-clear="${esc(r.id)}">הכול בסדר</button><button class="btn" style="color:var(--like)" data-hide="${esc(r.id)}">הסתרה</button></div></div>`).join(''):'<p style="color:var(--muted)">אין דיווחים פתוחים.</p>'}
+ ${a.reported.length?a.reported.map(r=>`<div class="rep"><b>${esc(r.name)}</b>: ${esc(r.caption||'(בלי כיתוב)')}<br><span style="color:var(--muted)">${esc(r.report)}</span><div class="row" style="margin-top:8px"><button class="btn" data-clear="${esc(r.id)}">הכול בסדר</button><button class="btn" style="color:var(--like)" data-hide="${esc(r.id)}">הסתרה</button></div></div>`).join(''):(a.reportedReplies||[]).length?'':'<p style="color:var(--muted)">אין דיווחים פתוחים.</p>'}
+ ${(a.reportedReplies||[]).map(r=>`<div class="rep">תגובה לסטורי של ${esc(r.to)}<br><b>${esc(r.name)}</b>: ${esc(r.text)}<br><span style="color:var(--muted)">דיווחה: ${esc(r.report)}</span><div class="row" style="margin-top:8px"><button class="btn" data-rclear="${esc(r.id)}">הכול בסדר</button><button class="btn" style="color:var(--like)" data-rhide="${esc(r.id)}">מחיקה</button></div></div>`).join('')}
  <h2 style="margin-top:22px">מצב שקט 🌙</h2><p class="hint">בשעות האלה האפליקציה סגורה לכולן, חוץ ממנהלים. השעה עכשיו בישראל: ${esc(a.now||'')}</p>
  ${quietList(a).map((q,i)=>`<div class="qbox" data-q="${i}"><div class="top"><span>${esc(q.name)}</span><button class="tg ${q.on?'on':''}" data-qon aria-label="הפעלה"></button></div><div class="row" style="margin-top:8px;align-items:center"><label>מ־ <input type="time" data-qf value="${esc(q.from)}"></label><label>עד <input type="time" data-qt value="${esc(q.to)}"></label></div><div class="days">${DAYS.map((d,k)=>`<button class="${q.days.includes(k)?'on':''}" data-qd="${k}">${d}</button>`).join('')}</div></div>`).join('')}
  <button class="primary" id="qSave" style="margin-top:6px">שמירת מצב שקט</button>`;
@@ -958,6 +1189,8 @@ function renderAdmin(a){
  $$('[data-adm]').forEach(b=>b.onclick=()=>{const m=a.members.find(x=>x.id===b.dataset.adm);const on=b.dataset.on==='1';
   openSheet(`<div class="menu"><h3>${on?'להפוך את '+esc(m.name)+' למנהל/ת?':'להסיר את הניהול מ'+esc(m.name)+'?'}</h3><p style="text-align:center;color:var(--muted);margin:0 0 8px;font-size:14px">${on?'מנהלים יכולים להוסיף ולחסום משתמשות, לשנות קודים, להסתיר פוסטים ולראות דיווחים.':'היא תמשיך להשתמש באפליקציה כרגיל, בלי מסך הניהול.'}</p><button class="${on?'':'del'}" id="aYes">${on?'כן, להפוך למנהל/ת':'כן, להסיר'}</button><button id="aNo">ביטול</button></div>`);
   $('#aNo').onclick=closeSheet;$('#aYes').onclick=async()=>{closeSheet();try{renderAdmin(await api('adminSetAdmin',CODE,m.id,on));toast(on?m.name+' מנהל/ת עכשיו':'הניהול הוסר')}catch(e){err(e)}}});
+ $$('[data-rclear]').forEach(b=>b.onclick=async()=>{try{renderAdmin(await api('adminClearReplyReport',CODE,b.dataset.rclear))}catch(e){err(e)}});
+ $$('[data-rhide]').forEach(b=>b.onclick=async()=>{try{await api('deleteStoryReply',CODE,b.dataset.rhide);loadAdmin()}catch(e){err(e)}});
  $$('[data-clear]').forEach(b=>b.onclick=async()=>{try{renderAdmin(await api('adminClearReport',CODE,b.dataset.clear))}catch(e){err(e)}});
  $$('[data-hide]').forEach(b=>b.onclick=async()=>{try{setData(await api('deletePost',CODE,b.dataset.hide));loadAdmin()}catch(e){err(e)}})}
 
