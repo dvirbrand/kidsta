@@ -353,6 +353,7 @@ nav .av{width:28px;height:28px;font-size:15px}nav button.on .av{box-shadow:0 0 0
 <div class="ov" id="sheet"><div class="sh" id="shBody"></div></div>
 <input type="file" accept="image/*" capture="user" id="camIn" hidden>
 <input type="file" accept="image/*" id="galIn" hidden>
+<input type="file" accept="audio/*,.mp3,.m4a" id="songIn" hidden>
 <div id="toast"></div>
 <div id="cam" hidden><video id="camV" playsinline muted></video><canvas id="camC"></canvas><div id="camFlash"></div><div id="camCount"></div>
 <div class="ctop"><button id="camX" aria-label="סגירה">×</button><div class="mid"><button class="chip" id="camFl" aria-label="פלאש">⚡ כבוי</button></div><button id="camFlip" aria-label="החלפת מצלמה">🔄</button></div>
@@ -577,46 +578,85 @@ function setSkin(id){document.documentElement.dataset.skin=id;store.set('kidsta_
 setSkin(skin());
 
 /* ---------- music library: original recordings made for Kidsta, in music/ ---------- */
-const TRACKS=[["sunny","יום שמשי","שמח","☀️","#ffd54a","#ff8a3d","Kidsta","3115236786887987878788689797867869868798795887757667698687877741"],["bestie","החברה הכי טובה","שמח","👯","#ff9ac1","#ff5f8f","Kidsta","2113333778587866758796879787776748686787868676749877677867587631"],["kitty","חתלתול","שמח","🐱","#ffc9a3","#ff8f7a","Kidsta","2114327688688684986887959868768588787786886866868678859687788641"],["beach","חוף הים","שמח","🏖️","#5fd4e8","#2f8fe0","Kidsta","3112321658785889778886788787888698859886778867987888875767476831"],["glitter","נצנצים","מסיבה","✨","#f58be0","#8a4dff","Kidsta","2335558888978988897898989888788888988888898766676789788888978841"],["dance","רחבת ריקודים","מסיבה","🪩","#4b3cff","#c43cff","Kidsta","3446669788898887988878988978888887897887996666677888889788898841"],["jump","קופצות","מסיבה","🎉","#ff5a5f","#ffb03a","Kidsta","4556759889889879889889899879889889889879886666679879889889889841"],["chill","אחרי הצהריים","רגוע","🧋","#c9a27e","#7a5a48","Kidsta","3111142424747786467764867648586585954858558485574856859457584641"],["rain","גשם בחלון","רגוע","🌧️","#7f9bb8","#3f556f","Kidsta","3211154233674786958859548586478594686866968647758468595486875851"],["sunset","שקיעה","רגוע","🌅","#ff9a5a","#c9486b","Kidsta","3111523274759586757667785858596858475858675766858585849595847541"],["dream","חלום","רגוע","☁️","#b9c8ff","#8f8bdc","Kidsta","5666687778797788766857887778778889778876685788777877888877787631"],["stars","כוכבים","רגוע","🌟","#2b3a8c","#0f1640","Kidsta","3544556658685975868676775968676696868667686868658687767768586741"],["runway","מסלול דוגמניות","מגניב","👠","#2b2b2b","#d62976","Kidsta","2333344674668478746665786668777765566658565957684658476655675641"],["street","ברחוב","מגניב","🛹","#4a4f57","#1f8f7a","Kidsta","2111443357586957677575847686687657585756658775859476775758576731"],["game","משחק מחשב","מגניב","👾","#22c55e","#0f5f3a","Kidsta","4235378789888879887898888788878988887976788888879887898888788841"],["spy","סוכנת חשאית","מגניב","🕵️","#3a3a46","#0f0f14","Kidsta","3234344858666785868687777858868595876768587777869565765778587641"],["desert","רוח מדברית","מגניב","🐪","#e0b066","#b5642f","Kidsta","3113535777788776777777888788777778767878768777669786677776688731"],["epic","גיבורה","מגניב","🦸","#b3202a","#3a0d1a","Kidsta","4244555587788869697988677876878696979886788768796969698867877641"],["birthday","יום הולדת שמח","מוכרות","🎂","#ff8fc7","#ffb84e","Kidsta","6747576574754957566486664867548577585746747577575754957557486641"],["joy","אודה לשמחה","מוכרות","🎶","#ffcf5a","#e0703a","בטהובן","7656568667867656667667646757777777656666558667655756658766795731"],["elise","לאליזה","מוכרות","🎹","#4a4a55","#a99b8a","בטהובן","6887857865884788786587478548888858957875898895796598458878658721"],["march","המארש הטורקי","מוכרות","🥁","#d6453d","#7a1f3a","מוצרט","6678876675677787986766676666976757657868987767667667797576666641"],["canon","קאנון","מוכרות","🎻","#a8c5a0","#4f7a6a","פכלבל","6776576775756878566567876667887667796676676756768666579875756741"]].map(t=>({id:t[0],name:t[1],cat:t[2],em:t[3],bg:`linear-gradient(135deg,${t[4]},${t[5]})`,by:t[6],pk:t[7]}));
+const TRACKS=[["sunny","יום שמשי","שמח","☀️","#ffd54a","#ff8a3d","Kidsta","3115236786887987878788689797867869868798795887757667698687877741"],["bestie","החברה הכי טובה","שמח","👯","#ff9ac1","#ff5f8f","Kidsta","2113333778587866758796879787776748686787868676749877677867587631"],["kitty","חתלתול","שמח","🐱","#ffc9a3","#ff8f7a","Kidsta","2114327688688684986887959868768588787786886866868678859687788641"],["beach","חוף הים","שמח","🏖️","#5fd4e8","#2f8fe0","Kidsta","3112321658785889778886788787888698859886778867987888875767476831"],["glitter","נצנצים","מסיבה","✨","#f58be0","#8a4dff","Kidsta","2335558888978988897898989888788888988888898766676789788888978841"],["dance","רחבת ריקודים","מסיבה","🪩","#4b3cff","#c43cff","Kidsta","3446669788898887988878988978888887897887996666677888889788898841"],["jump","קופצות","מסיבה","🎉","#ff5a5f","#ffb03a","Kidsta","4556759889889879889889899879889889889879886666679879889889889841"],["chill","אחרי הצהריים","רגוע","🧋","#c9a27e","#7a5a48","Kidsta","3111142424747786467764867648586585954858558485574856859457584641"],["rain","גשם בחלון","רגוע","🌧️","#7f9bb8","#3f556f","Kidsta","3211154233674786958859548586478594686866968647758468595486875851"],["sunset","שקיעה","רגוע","🌅","#ff9a5a","#c9486b","Kidsta","3111523274759586757667785858596858475858675766858585849595847541"],["dream","חלום","רגוע","☁️","#b9c8ff","#8f8bdc","Kidsta","5666687778797788766857887778778889778876685788777877888877787631"],["stars","כוכבים","רגוע","🌟","#2b3a8c","#0f1640","Kidsta","3544556658685975868676775968676696868667686868658687767768586741"],["runway","מסלול דוגמניות","מגניב","👠","#2b2b2b","#d62976","Kidsta","2333344674668478746665786668777765566658565957684658476655675641"],["street","ברחוב","מגניב","🛹","#4a4f57","#1f8f7a","Kidsta","2111443357586957677575847686687657585756658775859476775758576731"],["game","משחק מחשב","מגניב","👾","#22c55e","#0f5f3a","Kidsta","4235378789888879887898888788878988887976788888879887898888788841"],["spy","סוכנת חשאית","מגניב","🕵️","#3a3a46","#0f0f14","Kidsta","3234344858666785868687777858868595876768587777869565765778587641"],["desert","רוח מדברית","מגניב","🐪","#e0b066","#b5642f","Kidsta","3113535777788776777777888788777778767878768777669786677776688731"],["epic","גיבורה","מגניב","🦸","#b3202a","#3a0d1a","Kidsta","4244555587788869697988677876878696979886788768796969698867877641"],["birthday","יום הולדת שמח","מוכרות","🎂","#ff8fc7","#ffb84e","Kidsta","6747576574754957566486664867548577585746747577575754957557486641"],["joy","אודה לשמחה","מוכרות","🎶","#ffcf5a","#e0703a","בטהובן","7656568667867656667667646757777777656666558667655756658766795731"],["elise","לאליזה","מוכרות","🎹","#4a4a55","#a99b8a","בטהובן","6887857865884788786587478548888858957875898895796598458878658721"],["march","המארש הטורקי","מוכרות","🥁","#d6453d","#7a1f3a","מוצרט","6678876675677787986766676666976757657868987767667667797576666641"],["canon","קאנון","מוכרות","🎻","#a8c5a0","#4f7a6a","פכלבל","6776576775756878566567876667887667796676676756768666579875756741"]].map(t=>({id:t[0],name:t[1],cat:t[2],em:t[3],bg:`linear-gradient(135deg,${t[4]},${t[5]})`,by:t[6],pk:t[7],len:40}));
 const TR={};TRACKS.forEach(t=>TR[t.id]=t);
-const TLEN=40,CLIP=15,MCATS=['הכול','שמח','מסיבה','רגוע','מגניב','מוכרות'];
+const CLIP=15,MCATS=['הכול','שירים','שמח','מסיבה','רגוע','מגניב','מוכרות'];
 const MA=new Audio();MA.preload='auto';let mFrom=0,mLen=CLIP,mOn=false;
 MA.addEventListener('loadedmetadata',()=>{if(mOn&&mFrom)MA.currentTime=mFrom});
 MA.addEventListener('timeupdate',()=>{if(mOn&&MA.currentTime>=mFrom+mLen)MA.currentTime=mFrom});
 MA.addEventListener('ended',()=>{if(mOn){MA.currentTime=mFrom;MA.play().catch(()=>{})}});
-function playTrack(id,from,len,muted){if(!TR[id])return stopTrack();mFrom=from||0;mLen=len||CLIP;mOn=true;MA.muted=!!muted;const u='music/'+id+'.mp3';
- if(MA.dataset.u!==u){MA.dataset.u=u;MA.src=u}else if(MA.readyState)MA.currentTime=mFrom;MA.play().catch(()=>{})}
-function stopTrack(){mOn=false;MA.pause()}
+const clip=t=>Math.min(CLIP,t.len),mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+/* songs added by the admins: kept in the group's Drive, fetched once per phone */
+const SBG=[['#ff5f8f','#7a3cff'],['#1fa2ff','#12d8a0'],['#ff9a3c','#ff3d77'],['#5b5bff','#22c1f1'],['#f7b733','#fc4a1a'],['#c43cff','#3cc8ff']];
+const SONG={},sBusy={};let SONGS=[];
+function setSongs(l){SONGS.forEach(t=>delete TR[t.id]);SONGS=(l||[]).map((s,i)=>({id:s.id,name:esc(s.name),by:esc(s.by||'שיר'),cat:'שירים',em:'🎤',bg:`linear-gradient(135deg,${SBG[i%SBG.length]})`,pk:s.peaks,len:s.len,user:1}));SONGS.forEach(t=>TR[t.id]=t)}
+const songReady=id=>!TR[id]||!TR[id].user||id in SONG;
+function loadSong(id){if(id in SONG)return Promise.resolve(SONG[id]);return sBusy[id]=sBusy[id]||(async()=>{let c=null,b=null;const k='song-'+id;try{c=await caches.open('kidsta-songs');const r=await c.match(k);if(r)b=await r.blob()}catch(e){}
+ try{if(!b){const d=await api('getSong',CODE,id);b=await (await fetch(d)).blob();try{if(c)await c.put(k,new Response(b))}catch(e){}}SONG[id]=URL.createObjectURL(b)}catch(e){delete sBusy[id];SONG[id]='';setTimeout(()=>{if(!SONG[id])delete SONG[id]},8000)}return SONG[id]})()}
+let mPend='';
+function playSrc(u,from,len,muted,hold){mFrom=from||0;mLen=len;mOn=true;MA.muted=!!muted;if(MA.dataset.u!==u){MA.dataset.u=u;MA.src=u}else if(MA.readyState)MA.currentTime=mFrom;if(!hold)MA.play().catch(()=>{})}
+function playTrack(id,from,len,muted){const t=TR[id];if(!t)return stopTrack();len=len||clip(t);mPend='';if(!t.user)return playSrc('music/'+id+'.mp3',from,len,muted);if(SONG[id])return playSrc(SONG[id],from,len,muted);
+ MA.pause();mOn=true;mPend=id;loadSong(id).then(u=>{if(mPend!==id)return;mPend='';if(!u){mOn=false;toast('לא הצלחתי לטעון את השיר');return}const on=$('#sv').classList.contains('on');playSrc(u,from,len,on?!ssound:muted,on&&sv.pauseAt)})}
+function stopTrack(){mOn=false;mPend='';MA.pause()}
 /* phones let a page play sound only after a tap: this uses the tap that opens the story */
 let mUnlocked=false;function unlockAudio(){if(mUnlocked)return;mUnlocked=true;if(mOn)return;MA.dataset.u='';MA.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';MA.play().catch(()=>{})}
 const editing=()=>$('#create').classList.contains('on')&&!$('#sedit').hidden;
-function editorMusic(){const m=C.ov.find(o=>o.t==='music');if(editing()&&m)playTrack(m.m,m.from,CLIP);else stopTrack()}
+function editorMusic(){const m=C.ov.find(o=>o.t==='music');if(editing()&&m)playTrack(m.m,m.from);else stopTrack()}
 const artC=(t,c)=>`<span class="cv ${c||''}" style="background:${t.bg}">${t.em}</span>`;
 let mCat=0;
 function musicSheet(cam){shHook=editorMusic;let q='',playing='';
- openSheet(`<h3>מוזיקה</h3><input class="search" id="mq" placeholder="חיפוש מוזיקה" autocomplete="off"><div class="chips">${MCATS.map((c,i)=>`<button type="button" data-mc="${i}" class="${i===mCat?'on':''}">${c}</button>`).join('')}</div>${cam?'<button type="button" class="btn" id="mPhone" style="margin-bottom:6px">שיר מהטלפון שלי</button>':''}<div class="cms" id="mlist"></div>`);
+ openSheet(`<h3>מוזיקה</h3><input class="search" id="mq" placeholder="חיפוש מוזיקה" autocomplete="off"><div class="chips">${MCATS.map((c,i)=>`<button type="button" data-mc="${i}" class="${i===mCat?'on':''}">${c}</button>`).join('')}</div>${cam?'<button type="button" class="btn" id="mPhone" style="margin-bottom:6px">שיר מהטלפון שלי</button>':''}${ME.admin&&!cam?'<button type="button" class="btn" id="mAdd" style="margin-bottom:6px">+ הוספת שיר לספרייה</button>':''}<div class="cms" id="mlist"></div>`);
  $('#shBody').classList.add('tall');
- const paint=()=>{const l=TRACKS.filter(t=>(mCat===0||t.cat===MCATS[mCat])&&(!q||t.name.includes(q)||t.by.includes(q)));
-  $('#mlist').innerHTML=l.map(t=>`<div class="mt" data-t="${t.id}">${artC(t)}<button type="button" class="mpick"><b>${t.name}</b><small>${t.by} · 0:${TLEN}</small></button><button type="button" class="mplay" aria-label="השמעה">${playing===t.id?I.pause:I.playo}</button></div>`).join('')||'<p class="empty">לא נמצאה מוזיקה בשם הזה</p>';
-  $$('#mlist .mt').forEach(r=>{const id=r.dataset.t;r.querySelector('.mplay').onclick=()=>{if(playing===id){playing='';stopTrack()}else{playing=id;playTrack(id,0,TLEN)}const y=$('#mlist').scrollTop;paint();$('#mlist').scrollTop=y};
+ const paint=()=>{const l=[...SONGS,...TRACKS].filter(t=>(mCat===0||t.cat===MCATS[mCat])&&(!q||t.name.includes(q)||t.by.includes(q)));
+  $('#mlist').innerHTML=l.map(t=>`<div class="mt" data-t="${t.id}">${artC(t)}<button type="button" class="mpick"><b>${t.name}</b><small>${t.by} · ${mmss(t.len)}</small></button><button type="button" class="mplay" aria-label="השמעה">${playing===t.id?I.pause:I.playo}</button></div>`).join('')||`<p class="empty">${MCATS[mCat]==='שירים'&&!q?(ME.admin?'עוד אין שירים בספרייה.<br>לחיצה על "הוספת שיר לספרייה" והוא יופיע אצל כולן.':'עוד אין שירים.<br>אפשר לבקש ממנהלי הקבוצה להוסיף שירים שאתן אוהבות.'):'לא נמצאה מוזיקה בשם הזה'}</p>`;
+  $$('#mlist .mt').forEach(r=>{const id=r.dataset.t;r.querySelector('.mplay').onclick=()=>{if(playing===id){playing='';stopTrack()}else{playing=id;playTrack(id,0,TR[id].len)}const y=$('#mlist').scrollTop;paint();$('#mlist').scrollTop=y};
    r.querySelector('.mpick').onclick=()=>musicTrim({t:'music',m:id,from:0,v:0,x:.5,y:.84,s:1,r:0},-1,cam)})};
  $$('#shBody [data-mc]').forEach(b=>b.onclick=()=>{mCat=+b.dataset.mc;$$('#shBody [data-mc]').forEach(x=>x.classList.toggle('on',x===b));paint()});
- $('#mq').oninput=()=>{q=$('#mq').value.trim();paint()};if($('#mPhone'))$('#mPhone').onclick=()=>{closeSheet();$('#camAudIn').click()};paint()}
-function musicTrim(o,i,cam){const t=TR[o.m];o={...o};shHook=editorMusic;const max=TLEN-CLIP;
+ $('#mq').oninput=()=>{q=$('#mq').value.trim();paint()};if($('#mPhone'))$('#mPhone').onclick=()=>{closeSheet();$('#camAudIn').click()};if($('#mAdd'))$('#mAdd').onclick=()=>pickSong(()=>{mCat=1;musicSheet(cam)});paint()}
+function musicTrim(o,i,cam){const t=TR[o.m];o={...o};shHook=editorMusic;const L=t.len,W=clip(t),max=Math.max(0,L-W);
  openSheet(`<div class="mhead">${artC(t,'big')}<b>${t.name}</b><small>${t.by}</small></div>
  <p class="hint" style="text-align:center">גוררים כדי לבחור איזה קטע יתנגן</p>
- <div class="wave" dir="ltr">${[...t.pk].map(h=>`<i style="height:${12+h*9}%"></i>`).join('')}<span id="mwin" style="width:${CLIP/TLEN*100}%"></span><input type="range" id="mr" min="0" max="${max}" step="1" value="${o.from}" aria-label="תחילת הקטע"></div>
+ <div class="wave" dir="ltr">${[...t.pk].map(h=>`<i style="height:${12+h*9}%"></i>`).join('')}<span id="mwin" style="width:${W/L*100}%"></span><input type="range" id="mr" min="0" max="${max}" step="1" value="${o.from}" aria-label="תחילת הקטע"></div>
  <div class="mtime" dir="ltr" id="mtime"></div>
  ${cam?'':`<div class="seg" style="margin-top:12px">${['תווית','כרטיס','בלי מדבקה'].map((n,k)=>`<button type="button" data-mv="${k}" class="${o.v===k?'on':''}">${n}</button>`).join('')}</div>`}
  <div class="row" style="margin-top:4px">${i>=0?'<button type="button" class="btn" id="mDel" style="color:#ed4956">הסרה</button>':'<button type="button" class="btn" id="mBack">חזרה</button>'}<button type="button" class="primary" id="mOk">סיום</button></div>`);
- const paint=()=>{$('#mwin').style.left=o.from/TLEN*100+'%';const f=s=>'0:'+String(s).padStart(2,'0');$('#mtime').textContent=f(o.from)+' – '+f(o.from+CLIP);$$('.wave i').forEach((b,k)=>{const s=k/64*TLEN;b.classList.toggle('on',s>=o.from&&s<o.from+CLIP)})};
- paint();playTrack(o.m,o.from,CLIP);
- $('#mr').oninput=e=>{o.from=+e.target.value;paint()};$('#mr').onchange=()=>playTrack(o.m,o.from,CLIP);
+ const paint=()=>{$('#mwin').style.left=o.from/L*100+'%';$('#mtime').textContent=mmss(o.from)+' – '+mmss(o.from+W);$$('.wave i').forEach((b,k)=>{const s=k/64*L;b.classList.toggle('on',s>=o.from&&s<o.from+W)})};
+ paint();playTrack(o.m,o.from);
+ $('#mr').oninput=e=>{o.from=+e.target.value;paint()};$('#mr').onchange=()=>playTrack(o.m,o.from);
  $$('#shBody [data-mv]').forEach(b=>b.onclick=()=>{o.v=+b.dataset.mv;$$('#shBody [data-mv]').forEach(x=>x.classList.toggle('on',x===b))});
  if($('#mDel'))$('#mDel').onclick=()=>{C.ov.splice(i,1);closeSheet();paintOv()};
  if($('#mBack'))$('#mBack').onclick=()=>musicSheet(cam);
- $('#mOk').onclick=()=>{if(o.v===1&&o.y>.66)o.y=.62;if(cam){const el=new Audio('music/'+o.m+'.mp3');el.loop=true;CAM.audio={el,url:'',name:t.name,from:o.from};closeSheet();stopTrack();camPaintUI();toast('המוזיקה תתנגן ותוקלט כשמצלמים וידאו');return}
+ $('#mOk').onclick=async()=>{if(o.v===1&&o.y>.66)o.y=.62;if(cam){const u=t.user?await loadSong(t.id):'music/'+o.m+'.mp3';if(!u){toast('לא הצלחתי לטעון את השיר');return}const el=new Audio(u);el.loop=true;CAM.audio={el,url:'',name:t.name.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&'),from:o.from};closeSheet();stopTrack();camPaintUI();toast('המוזיקה תתנגן ותוקלט כשמצלמים וידאו');return}
   if(i>=0)C.ov[i]=o;else{C.ov=C.ov.filter(x=>x.t!=='music');C.ov.push(o)}closeSheet();paintOv()}}
+
+/* add a song to the library (admins): choose the part, encode it on the phone, upload only that part */
+let sgDone=null;
+function pickSong(done){sgDone=done;stopTrack();$('#songIn').click()}
+$('#songIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>30*1048576){toast('הקובץ גדול מדי. עד 30MB');return}
+ openSheet('<h3>שיר חדש</h3><p class="empty">קוראת את השיר…</p>');
+ try{const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();const raw=await f.arrayBuffer();const buf=await new Promise((ok,no)=>{const p=ac.decodeAudioData(raw,ok,no);if(p&&p.catch)p.catch(no)});if(ac.close)ac.close();if(buf.duration<5)throw 0;songSheet(f,buf)}
+ catch(x){closeSheet();toast('לא הצלחתי לפתוח את השיר. צריך קובץ MP3 או M4A של 5 שניות לפחות')}};
+function peaksOf(d,a,b,n){const o=[],k=(b-a)/n;for(let i=0;i<n;i++){let s=0,c=0;for(let j=Math.floor(a+i*k),z=a+(i+1)*k;j<z;j+=8){s+=d[j]*d[j];c++}o.push(Math.sqrt(s/Math.max(1,c)))}const m=Math.max(...o)||1;return o.map(v=>Math.max(1,Math.round(9*Math.pow(v/m,1.2))))}
+function songSheet(f,buf){const url=URL.createObjectURL(f),L=buf.duration,W=Math.min(45,Math.floor(L)),max=Math.max(0,Math.floor(L-W));let from=0;shHook=()=>{URL.revokeObjectURL(url);editorMusic()};
+ const nm=f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').trim(),pr=nm.split(/\s+[-–]\s+/);
+ openSheet(`<h3>שיר חדש לספרייה</h3><label class="lbl" for="sgN" style="margin-top:0">שם השיר</label><input class="inp" id="sgN" maxlength="40" value="${esc((pr[1]||nm).slice(0,40))}"><label class="lbl" for="sgB">מי שר/ה</label><input class="inp" id="sgB" maxlength="40" value="${esc(pr[1]?pr[0].slice(0,40):'')}">
+ <p class="hint" style="text-align:center;margin-top:12px">גוררים לחלק הכי יפה, למשל הפזמון. נשמרות עד 45 שניות.</p>
+ <div class="wave" dir="ltr">${peaksOf(buf.getChannelData(0),0,buf.length,64).map(v=>`<i style="height:${12+v*9}%"></i>`).join('')}<span id="mwin" style="width:${W/L*100}%"></span><input type="range" id="mr" min="0" max="${max}" step="1" value="0" aria-label="תחילת הקטע"></div><div class="mtime" dir="ltr" id="mtime"></div>
+ <button type="button" class="btn" id="sgP" style="margin-top:10px">השמעת הקטע</button>
+ <p class="hint">מעלים רק שירים שמותר לכם להשתמש בהם, ושמתאימים לכל הבנות.</p>
+ <div class="row" style="margin-top:8px"><button type="button" class="btn" id="sgX">ביטול</button><button type="button" class="primary" id="sgOk">הוספה לספרייה</button></div>`);
+ let on=false;const paint=()=>{$('#mwin').style.left=from/L*100+'%';$('#mtime').textContent=mmss(from)+' – '+mmss(from+W);$$('.wave i').forEach((b,k)=>{const s=k/64*L;b.classList.toggle('on',s>=from&&s<from+W)});$('#sgP').textContent=on?'עצירה':'השמעת הקטע'};paint();
+ $('#mr').oninput=e=>{from=+e.target.value;paint()};$('#mr').onchange=()=>{if(on)playSrc(url,from,W)};
+ $('#sgP').onclick=()=>{on=!on;on?playSrc(url,from,W):stopTrack();paint()};$('#sgX').onclick=closeSheet;
+ $('#sgOk').onclick=async()=>{const name=$('#sgN').value.trim(),by=$('#sgB').value.trim(),b=$('#sgOk');if(!name){toast('צריך לכתוב את שם השיר');return}b.disabled=true;$('#sgX').disabled=true;b.textContent='מכינה את השיר…';stopTrack();
+  try{await wait(30);const r=await encodeSong(buf,from,W);b.textContent='מעלה…';setSongs(await api('adminAddSong',CODE,{name,by,audio:r.audio,peaks:r.peaks,len:W}));shHook=null;URL.revokeObjectURL(url);closeSheet();toast('השיר נוסף לספרייה 🎤');if(sgDone)sgDone()}
+  catch(e){err(e);if($('#sgOk')){b.disabled=false;$('#sgX').disabled=false;b.textContent='הוספה לספרייה'}}}}
+function lame(){return window.lamejs?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='lame.min.js';s.onload=ok;s.onerror=()=>no(new Error('אין חיבור. נסו שוב'));document.head.append(s)})}
+async function encodeSong(buf,from,W){await lame();const R=44100,n=Math.round(W*R),OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(1,n,R),src=oc.createBufferSource(),g=oc.createGain();src.buffer=buf;src.connect(g);g.connect(oc.destination);
+ g.gain.setValueAtTime(0,0);g.gain.linearRampToValueAtTime(1,.05);g.gain.setValueAtTime(1,W-1.2);g.gain.linearRampToValueAtTime(0,W);src.start(0,from,W);
+ const out=await new Promise((ok,no)=>{oc.oncomplete=e=>ok(e.renderedBuffer);const p=oc.startRendering();if(p&&p.then)p.then(ok,no)});const d=out.getChannelData(0);let pk=0;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(d[i]));const k=pk>.01?Math.min(4,.92/pk):1;
+ const e=new lamejs.Mp3Encoder(1,R,96),parts=[],q=new Int16Array(1152);for(let i=0,c=0;i<n;i+=1152,c++){const m=Math.min(1152,n-i);for(let j=0;j<m;j++)q[j]=Math.max(-32768,Math.min(32767,d[i+j]*k*32767));const x=e.encodeBuffer(m===1152?q:q.subarray(0,m));if(x.length)parts.push(new Uint8Array(x));if(c%150===149)await wait(0)}
+ const x=e.flush();if(x.length)parts.push(new Uint8Array(x));return{audio:await readURL(new Blob(parts,{type:'audio/mpeg'})),peaks:peaksOf(d,0,n,64).join('')}}
 
 /* media */
 function imgTag(file,filter){return `<img data-f="${esc(file)}" ${IMG[file]?`src="${IMG[file]}"`:''} alt="" style="filter:${FILTERS[filter]?FILTERS[filter][1]:'none'}">`}
@@ -637,7 +677,7 @@ function showLogin(){$('#boot').hidden=true;$('#app').hidden=true;$('#login').hi
 $('#lform').onsubmit=e=>{e.preventDefault();const v=$('#lcode').value.replace(/\s+/g,'').toUpperCase();if(!v)return;CODE=v;store.set('kidsta_code',v);$('#lbtn').disabled=true;start().finally(()=>$('#lbtn').disabled=false)};
 
 /* ---------- data ---------- */
-function setData(d){D=d;D.activity=d.activity||[];ME=d.me;M={};d.members.forEach(m=>M[m.id]=m);renderNav();renderBell();renderFeed();if($('#profile').classList.contains('on')&&$('#profEdit').hidden)renderProfile();if($('#search').classList.contains('on'))renderSearch();if($('#reels').classList.contains('on'))D.posts.forEach(paintCounts);loadImgs()}
+function setData(d){D=d;setSongs(d.songs);D.activity=d.activity||[];ME=d.me;M={};d.members.forEach(m=>M[m.id]=m);renderNav();renderBell();renderFeed();if($('#profile').classList.contains('on')&&$('#profEdit').hidden)renderProfile();if($('#search').classList.contains('on'))renderSearch();if($('#reels').classList.contains('on'))D.posts.forEach(paintCounts);loadImgs()}
 let busy=false;
 async function refresh(){if(busy)return;busy=true;$('#ptr').classList.add('spin');try{setData(await api('getFeed',CODE))}catch(e){err(e)}finally{busy=false;$('#ptr').classList.remove('spin');ptr(0,1)}}
 function ptr(px,anim){const p=$('#ptr');p.classList.toggle('anim',!!anim);p.style.height=px+'px';p.firstElementChild.style.transform=`rotate(${px*3}deg)`}
@@ -731,11 +771,11 @@ let sound=store.get('kidsta_sound')==='1',ssound=store.get('kidsta_ssound')!=='0
 const svIt=()=>{const g=sv.gs[sv.gi];return g&&g.items[sv.ii]};
 function svPause(){if(!sv.pauseAt)sv.pauseAt=performance.now();if(sv.vid)sv.vid.pause();if(sv.mu)MA.pause()}
 function svResume(){if(sv.pauseAt){sv.paused+=performance.now()-sv.pauseAt;sv.pauseAt=0}if(sv.vid)sv.vid.play().catch(()=>{});if(sv.mu&&mOn)MA.play().catch(()=>{})}
-function openStory(key){const gs=groups();const i=gs.findIndex(g=>g.key===key);if(i<0)return;sv.gs=gs;sv.gi=i;const its=gs[i].items;sv.ii=Math.max(0,its.findIndex(s=>!seen[s.id]));if(!songOf(its[sv.ii]))unlockAudio();else mUnlocked=true;$('#sv').classList.add('on');$$('#feed .vbox video').forEach(v=>v.pause());showStory()}
+function openStory(key){const gs=groups();const i=gs.findIndex(g=>g.key===key);if(i<0)return;sv.gs=gs;sv.gi=i;const its=gs[i].items;sv.ii=Math.max(0,its.findIndex(s=>!seen[s.id]));const s0=songOf(its[sv.ii]);if(!s0||(TR[s0.m].user&&!SONG[s0.m]))unlockAudio();else mUnlocked=true;$('#sv').classList.add('on');$$('#feed .vbox video').forEach(v=>v.pause());showStory()}
 const songOf=it=>(it.overlay||[]).find(o=>o.t==='music'&&TR[o.m]);
 async function showStory(){const g=sv.gs[sv.gi];if(!g)return closeStory();const it=g.items[sv.ii];const m=who(g.key);seen[it.id]=1;store.set('kidsta_seen',JSON.stringify(seen));
  cancelAnimationFrame(sv.raf);if(sv.vid)sv.vid.pause();sv.vid=null;sv.pauseAt=0;$('#svQ').hidden=true;
- const mu=sv.mu=songOf(it)||null;if(mu)playTrack(mu.m,mu.from,it.media==='video'?TLEN-mu.from:CLIP,!ssound);else stopTrack();
+ const mu=sv.mu=songOf(it)||null;if(mu)playTrack(mu.m,mu.from,it.media==='video'?TR[mu.m].len-mu.from:0,!ssound);else stopTrack();
  $('#svBars').innerHTML=g.items.map((_,i)=>`<div class="bar"><i style="width:${i<sv.ii?100:0}%"></i></div>`).join('');
  $('#svWho').innerHTML=`${av(m)}<div>${esc(m.name)} <span style="opacity:.8;font-weight:400">${ago(it.created)}</span>${mu?`<small>${I.note}${TR[mu.m].name} · ${TR[mu.m].by}</small>`:''}</div>`;
  $('#svSnd').hidden=it.media!=='video'&&!mu;paintSnd();paintBot(it,m);
@@ -747,7 +787,7 @@ async function showStory(){const g=sv.gs[sv.gi];if(!g)return closeStory();const 
   $('#svLoad').hidden=true;const v=document.createElement('video');v.src=VID[it.file];v.playsInline=true;v.setAttribute('playsinline','');v.muted=!ssound||!!mu;v.style.filter=FILTERS[it.filter]?FILTERS[it.filter][1]:'none';media.innerHTML='';media.appendChild(v);sv.vid=v;
   v.onended=nextStory;if(!sv.pauseAt)v.play().catch(()=>{if(sv.vid!==v)return;v.muted=true;v.play().catch(()=>{})});
   const tick=()=>{if(sv.vid!==v)return;if(v.duration)bar.style.width=Math.min(100,v.currentTime/v.duration*100)+'%';sv.raf=requestAnimationFrame(tick)};sv.raf=requestAnimationFrame(tick)}
- else{$('#svLoad').hidden=true;if(it.file&&!IMG[it.file])loadImgs();sv.dur=mu?CLIP*1000:it.poll?8000:5000;timer(bar,()=>it.file&&!(it.file in IMG))}}
+ else{$('#svLoad').hidden=true;if(it.file&&!IMG[it.file])loadImgs();sv.dur=mu?clip(TR[mu.m])*1000:it.poll?8000:5000;timer(bar,()=>(it.file&&!(it.file in IMG))||(mu&&!songReady(mu.m)))}}
 function paintSnd(){$('#svSnd').innerHTML=ssound?I.snd:I.mute}
 /* reply bar (someone else's story) or activity (my story) */
 const RX=['😂','😮','😍','😢','👏','🔥','🎉','💯'];
@@ -1173,6 +1213,9 @@ function renderAdmin(a){
  <form id="addM" style="display:flex;gap:8px"><input class="inp" id="addN" maxlength="24" placeholder="שם של חברה חדשה"><button class="btn" style="flex:none">הוספה</button></form>
  <p class="hint">כל חברה מקבלת קוד משלה. לחיצה על קוד מאפשרת להעתיק אותו או להחליף אותו בקוד פשוט יותר.</p>
  ${a.members.map(m=>`<div class="mrow ${m.active?'':'off'}"><b>${esc(m.name)}${m.admin?' (מנהל)':''}</b><button class="mcode" data-copy="${esc(m.code)}">${esc(m.code)}</button>${m.id===ME.id?'':`<button class="btn" data-adm="${esc(m.id)}" data-on="${m.admin?0:1}">${m.admin?'הסרת ניהול':'הפיכה למנהל/ת'}</button>`}${m.admin?'':`<button class="btn" data-tog="${esc(m.id)}" data-on="${m.active?0:1}">${m.active?'חסימה':'החזרה'}</button>`}</div>`).join('')}
+ <h2 style="margin-top:20px">שירים לסטורי</h2><p class="hint" style="margin-bottom:8px">שירים שתוסיפו יופיעו אצל כולן בספריית המוזיקה.</p>
+ ${SONGS.map(t=>`<div class="mt">${artC(t)}<div class="mpick"><b>${t.name}</b><small>${t.by} · ${mmss(t.len)}</small></div><button class="btn" data-sdel="${esc(t.id)}">מחיקה</button></div>`).join('')}
+ <button class="btn" id="sgAdd" style="width:100%;margin-top:6px">+ הוספת שיר</button>
  <h2 style="margin-top:20px">דיווחים</h2>
  ${a.reported.length?a.reported.map(r=>`<div class="rep"><b>${esc(r.name)}</b>: ${esc(r.caption||'(בלי כיתוב)')}<br><span style="color:var(--muted)">${esc(r.report)}</span><div class="row" style="margin-top:8px"><button class="btn" data-clear="${esc(r.id)}">הכול בסדר</button><button class="btn" style="color:var(--like)" data-hide="${esc(r.id)}">הסתרה</button></div></div>`).join(''):(a.reportedReplies||[]).length?'':'<p style="color:var(--muted)">אין דיווחים פתוחים.</p>'}
  ${(a.reportedReplies||[]).map(r=>`<div class="rep">תגובה לסטורי של ${esc(r.to)}<br><b>${esc(r.name)}</b>: ${esc(r.text)}<br><span style="color:var(--muted)">דיווחה: ${esc(r.report)}</span><div class="row" style="margin-top:8px"><button class="btn" data-rclear="${esc(r.id)}">הכול בסדר</button><button class="btn" style="color:var(--like)" data-rhide="${esc(r.id)}">מחיקה</button></div></div>`).join('')}
@@ -1189,6 +1232,8 @@ function renderAdmin(a){
  $$('[data-adm]').forEach(b=>b.onclick=()=>{const m=a.members.find(x=>x.id===b.dataset.adm);const on=b.dataset.on==='1';
   openSheet(`<div class="menu"><h3>${on?'להפוך את '+esc(m.name)+' למנהל/ת?':'להסיר את הניהול מ'+esc(m.name)+'?'}</h3><p style="text-align:center;color:var(--muted);margin:0 0 8px;font-size:14px">${on?'מנהלים יכולים להוסיף ולחסום משתמשות, לשנות קודים, להסתיר פוסטים ולראות דיווחים.':'היא תמשיך להשתמש באפליקציה כרגיל, בלי מסך הניהול.'}</p><button class="${on?'':'del'}" id="aYes">${on?'כן, להפוך למנהל/ת':'כן, להסיר'}</button><button id="aNo">ביטול</button></div>`);
   $('#aNo').onclick=closeSheet;$('#aYes').onclick=async()=>{closeSheet();try{renderAdmin(await api('adminSetAdmin',CODE,m.id,on));toast(on?m.name+' מנהל/ת עכשיו':'הניהול הוסר')}catch(e){err(e)}}});
+ $('#sgAdd').onclick=()=>pickSong(()=>renderAdmin(a));
+ $$('[data-sdel]').forEach(b=>b.onclick=()=>{const t=TR[b.dataset.sdel];openSheet(`<div class="menu"><h3>למחוק את "${t.name}"?</h3><button class="del" id="sdY">מחיקה</button><button id="sdN">ביטול</button></div>`);$('#sdN').onclick=closeSheet;$('#sdY').onclick=async()=>{closeSheet();try{setSongs(await api('adminDeleteSong',CODE,t.id));renderAdmin(a);toast('השיר נמחק')}catch(e){err(e)}}});
  $$('[data-rclear]').forEach(b=>b.onclick=async()=>{try{renderAdmin(await api('adminClearReplyReport',CODE,b.dataset.rclear))}catch(e){err(e)}});
  $$('[data-rhide]').forEach(b=>b.onclick=async()=>{try{await api('deleteStoryReply',CODE,b.dataset.rhide);loadAdmin()}catch(e){err(e)}});
  $$('[data-clear]').forEach(b=>b.onclick=async()=>{try{renderAdmin(await api('adminClearReport',CODE,b.dataset.clear))}catch(e){err(e)}});
