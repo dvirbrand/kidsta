@@ -117,3 +117,58 @@ We usually play in the evening.|אנחנו בדרך כלל משחקים בערב
 {const sp=t=>t.split('\n').map(l=>l.split('|'));E.packs=E.packs.map(([t,x])=>({t,w:sp(x).map(([w,he,s,sh])=>({w,he,s,sh}))}));
 for(const k of['is','ps','tm']){const g=E[k];g.q=sp(g.q).map(([s,o,he,why])=>({s,o:o.split('/'),he,why}));g.ord=g.ord?sp(g.ord):[];g.wr=g.wr?sp(g.wr):[]}
 E.fill=(s,a)=>{const t=s.replace('*',a).replace(/ \([a-z]+\)/,'');return t[0].toUpperCase()+t.slice(1)};E.blank=s=>s.replace(/ \([a-z]+\)/,'').replace('*','blank')}
+// הטקסט: תקציר בניסוח פשוט שנכתב כאן, עם שאלות. מבנה: משפט|תרגום ; שאלה|תרגום|תשובות (הנכונה ראשונה)|רמז
+E.tx=[
+{t:'India',he:'הודו',sum:'כפר קטן ליד נהר רחב. הילדים חצו אותו על גשר חבלים, אבל הוא נשבר ב־2012. ההורים בנו סירות, והדרך הייתה מסוכנת.',
+words:'rope bridge|גשר חבלים;broke|נשבר;boats|סירות;almost drowned|כמעט טבעו',
+x:`Tungni is a small village next to a wide river.|טונגני הוא כפר קטן ליד נהר רחב.
+The children cross the river to get to school.|הילדים חוצים את הנהר כדי להגיע לבית הספר.
+Before 2012, they walked on a rope bridge.|לפני 2012 הם הלכו על גשר חבלים.
+In 2012, the bridge broke.|ב־2012 הגשר נשבר.
+The parents made boats from plastic drums.|ההורים בנו סירות מחביות פלסטיק.
+It was dangerous. Some children almost drowned.|זה היה מסוכן. כמה ילדים כמעט טבעו.
+Some parents kept their children at home.|חלק מההורים השאירו את הילדים בבית.
+It took more than eight years to fix the bridge.|לקח יותר משמונה שנים לתקן את הגשר.`,
+q:`How did the children get to school before 2012?|איך הילדים הגיעו לבית הספר לפני 2012?|They walked on a bridge./They went in boats./They took a bus.|הסירות הגיעו רק אחרי שהגשר נשבר.
+What happened in 2012?|מה קרה ב־2012?|The bridge broke./The school closed./The river was dry.|משהו קרה לגשר החבלים.
+What did the parents make?|מה ההורים בנו?|boats/bikes/a new school|איך עוברים נהר בלי גשר?
+Some parents kept their children at home because|חלק מההורים השאירו את הילדים בבית כי...|the journey was dangerous./the school was small./the children were sick.|כמה ילדים כמעט טבעו בדרך.
+True or false: They fixed the bridge in one week.|נכון או לא נכון: תיקנו את הגשר בשבוע אחד.|False. It took over eight years./True. It took one week.|לקח הרבה מאוד זמן.`},
+{t:'China',he:'סין',sum:'בית ספר באמצע הר. הילדים עולים בשביל צר מאוד, רק 50 סנטימטר. זה מסוכן, ולכן המורה הולך איתם.',
+words:'narrow path|שביל צר;mountain|הר;careful|זהיר;depend on|להיות תלוי ב־, לסמוך על',
+x:`The school is in the middle of a mountain.|בית הספר נמצא באמצע הר.
+There is a narrow path to the school.|יש שביל צר לבית הספר.
+The path is only 50 centimeters wide.|רוחב השביל רק 50 סנטימטר.
+The children are careful because they can fall.|הילדים נזהרים כי הם יכולים ליפול.
+They depend on their teacher.|הם סומכים על המורה שלהם.
+The teacher always walks with them.|המורה תמיד הולך איתם.`,
+q:`Where is the school in China?|איפה נמצא בית הספר בסין?|on a mountain/next to a lake/in a big city|הילדים מטפסים כדי להגיע אליו.
+Why do the children walk on the mountain?|למה הילדים הולכים בהר?|to get to school/to look for food/to play|לאן הם הולכים כל בוקר?
+How wide is the path?|מה רוחב השביל?|50 centimeters/50 meters/300 meters|השביל צר מאוד.
+The children depend on their teacher because|הילדים תלויים במורה כי...|the path is dangerous./the teacher has a car./the path is wide.|למה צריך מבוגר לידם?`},
+{t:'The Philippines',he:'הפיליפינים',sum:'לפני שנים הילדים שחו באגם עם הספרים על הראש, או הלכו שלוש שעות סביב אגם עם נחשים. היום סירות צהובות לוקחות אותם.',
+words:'lake|אגם;snakes|נחשים;plastic bags|שקיות פלסטיק;yellow boats|סירות צהובות',
+x:`Years ago, children swam across a lake to school.|לפני שנים ילדים שחו לרוחב אגם לבית הספר.
+They swam 300 meters.|הם שחו 300 מטר.
+They put their books in plastic bags on their heads.|הם שמו את הספרים בשקיות פלסטיק על הראש.
+Other children walked for three hours.|ילדים אחרים הלכו שלוש שעות.
+There were snakes in the lake.|היו נחשים באגם.
+Today, yellow boats take them to school.|היום סירות צהובות לוקחות אותם לבית הספר.`,
+q:`What did the children do with their books?|מה הילדים עשו עם הספרים?|They put them in plastic bags./They left them at home./They put them in a boat.|הם לא רצו שהספרים יירטבו.
+How did some children cross the lake years ago?|איך ילדים חצו את האגם לפני שנים?|They swam./They walked on a bridge./They used a zip line.|300 מטר בתוך המים.
+How do the children get to school today?|איך הילדים מגיעים לבית הספר היום?|in yellow boats/on bikes/on a rope bridge|היום הרבה יותר קל. מה הצבע?
+How do the boats help the children?|איך הסירות עוזרות לילדים?|They get directly to school./They find snakes./They get new books.|directly = ישירות.`},
+{t:'Colombia',he:'קולומביה',sum:'ילדים ביער גשם ליד בוגוטה חוצים נהר באומגה, 400 מטר מעל המים ובמהירות של עד 50 קמ"ש. אין להם דרך אחרת.',
+words:'rainforest|יער גשם;zip line|אומגה;above the water|מעל המים;choice|בחירה, ברירה',
+x:`The children live in the rainforest near Bogota.|הילדים גרים ביער הגשם ליד בוגוטה.
+They cross the river on a zip line.|הם חוצים את הנהר באומגה.
+The zip line is 400 meters above the water.|האומגה נמצאת 400 מטר מעל המים.
+They travel very fast, up to 50 kilometers an hour.|הם נוסעים מהר מאוד, עד 50 קילומטר בשעה.
+It is dangerous and unusual.|זה מסוכן ולא רגיל.
+They don't have any choice.|אין להם ברירה.`,
+q:`How do the children cross the river?|איך הילדים חוצים את הנהר?|on a zip line/on a bridge/in a boat|הם עוברים גבוה באוויר.
+True or false: The children have many ways to get to school.|נכון או לא נכון: לילדים יש הרבה דרכים להגיע לבית הספר.|False. There is only one way./True. There are many ways.|אין להם ברירה (choice).
+The ride is dangerous because|הנסיעה מסוכנת כי...|the children travel very fast./there are snakes./it is dark.|50 קילומטר בשעה.
+Where do the children live?|איפה הילדים גרים?|in the rainforest/on a mountain/next to the sea|rain = גשם.`}];
+E.tx.forEach(t=>{const sp=(x,d)=>x.split(d).map(l=>l.split('|'));t.x=sp(t.x,'\n');t.words=sp(t.words,';');t.q=sp(t.q,'\n').map(([q,he,o,why])=>({q,he,o:o.split('/'),why}))});
+E.who=[['The bridge broke.',0],['The path is very narrow.',1],['They swam across a lake.',2],['They ride on a zip line.',3],['The teacher walks with them.',1],['Parents made boats from plastic drums.',0],['Yellow boats take them to school.',2],['They live in the rainforest.',3]];
