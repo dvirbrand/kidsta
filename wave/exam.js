@@ -10,7 +10,7 @@ wide|רחב|The street is very *.|הרחוב רחב מאוד.
 across|לרוחב, מעבר ל־|We walk * the street.|אנחנו חוצים את הרחוב ברגל.
 next to|ליד|I sit * my friend.|אני יושבת ליד החברה שלי.
 directly|ישירות|I go * home.|אני הולכת ישירות הביתה.`],
-['סכנה ורגיל',`danger|סכנה|The sign says *!|השלט אומר סכנה!
+['סכנה ורגיל',`danger|סכנה|Stop! You are in *!|עצרו! אתם בסכנה!
 dangerous|מסוכן|It is * to play on the road.|מסוכן לשחק על הכביש.
 careful|זהיר|Be * with the hot cup.|היזהרו עם הכוס החמה.
 possible|אפשרי|It is * to walk there.|אפשר ללכת לשם ברגל.
@@ -172,3 +172,5 @@ The ride is dangerous because|הנסיעה מסוכנת כי...|the children tra
 Where do the children live?|איפה הילדים גרים?|in the rainforest/on a mountain/next to the sea|rain = גשם.`}];
 E.tx.forEach(t=>{const sp=(x,d)=>x.split(d).map(l=>l.split('|'));t.x=sp(t.x,'\n');t.words=sp(t.words,';');t.q=sp(t.q,'\n').map(([q,he,o,why])=>({q,he,o:o.split('/'),why}))});
 E.who=[['The bridge broke.',0],['The path is very narrow.',1],['They swam across a lake.',2],['They ride on a zip line.',3],['The teacher walks with them.',1],['Parents made boats from plastic drums.',0],['Yellow boats take them to school.',2],['They live in the rainforest.',3]];
+// מילים שיכולות להתאים גם הן למשפט, ולכן לא מוצגות כתשובות שגויות
+E.not=Object.fromEntries(`mountain:bridge,river,village,journey;bridge:journey,mountain;village:mountain,river;across:next to;next to:across;dangerous:possible,usual,unusual;careful:dangerous,usual,unusual;possible:dangerous,usual,unusual;usual:unusual,possible,dangerous;unusual:usual,possible,dangerous;any:unusual,usual,possible,dangerous;anybody:danger,dangerous;continue:prefer;depend on:fix,imagine;fix:imagine,prefer;imagine:prefer,fix;prefer:imagine,fix;realize:imagine,prefer;activity:choice;choice:activity;bowl:oil,meal,pepper;lemon:bowl,pepper,meal;meal:bowl;oil:salt,pepper,lemon;pepper:oil,lemon,salt;salt:oil,pepper,lemon;serve:feed,warm;feed:serve,warm,pepper;warm:lemon;guide:history,world,nation;job:guide;nation:world;world:history,nation;welcome:follow,guide;shake hands:fall in love,welcome,follow;fall in love:shake hands,follow,welcome;follow:welcome,guide;amaze:receive,open;amazing:certain,lovely,typical,main,open;lovely:typical,amazing,certain;main:typical,lovely,amazing,certain,open;typical:lovely,certain,amazing,main,open;receive:open;according to:open`.split(';').map(l=>{const [k,v]=l.split(':');return[k,v.split(',')]}));
