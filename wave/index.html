@@ -94,6 +94,14 @@ h1,h2,p{margin:0}h1{font-weight:900;font-size:38px;line-height:1.05}h2{font-weig
 .pn{background:#fffffff0;border-radius:24px;padding:18px;margin-top:16px;display:grid;gap:14px;box-shadow:0 8px 22px #0b2f3f55}.pn label,.pn fieldset{display:grid;gap:7px;font-weight:500;border:0;padding:0;margin:0}.pn input{border:2px solid #0b2f3f66;border-radius:14px;padding:11px 14px;background:#fff;width:100%}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button,.av button{background:#e4f2f0;border:3px solid transparent;border-radius:16px;font-weight:700}.av{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.av button{padding:5px}.av img{width:100%;height:52px;object-fit:contain;display:block}
 .two .on,.av .on{border-color:var(--ink);background:#fff}
+.xb{background:#ffe08a;padding:14px 0}.xb .in{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.xb b{font-size:21px}
+.xh{padding-block:18px 50px}.xh h2{margin-top:24px}.xl{display:grid;gap:10px;margin-top:12px}.xl button{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:start;background:linear-gradient(#fff,#eef7f5);box-shadow:0 5px 14px #0b2f3f30;border-radius:18px;padding:13px 18px;font-weight:700;font-size:19px}
+.xl span{font-weight:500;font-size:15px;flex:none}.xl .en{font-size:20px;font-weight:700}.xl .ok{background:#bff0d8}.xl .nx{background:#ffe08a}
+.sq{background:#fffffff5;border-radius:22px;padding:18px;box-shadow:0 6px 18px #0b2f3f30;text-align:center}.sq .en{display:block;font-size:27px;line-height:1.5;font-weight:700}.sq u{text-decoration:none;border-bottom:4px solid var(--ac);padding:0 24px;color:transparent}.sq u.f{padding:0 6px;color:inherit;background:#ffe08a;border-radius:6px;border:0}.sq p{font-size:18px}
+.op.one .en{font-size:24px}.wt{display:flex;gap:10px;direction:ltr}.wt input{flex:1;font:700 26px Andika,Verdana,sans-serif;border:3px solid #0b2f3f66;border-radius:16px;padding:10px 14px;background:#fff;direction:ltr}
+.ol{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;min-height:66px;border-bottom:3px dashed #0b2f3f55;padding-bottom:8px}.ob{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center}.ol button,.ob button{background:linear-gradient(#fff,#e2f1ef);border-radius:14px;padding:8px 14px;font-size:23px;font-weight:700;box-shadow:0 4px 10px #0b2f3f40}.ob .u{visibility:hidden}.ol .bad{background:#ffe3dc}
+.rl{background:#fffffff5;border-radius:22px;padding:18px;font-size:19px;box-shadow:0 6px 18px #0b2f3f30}.rl b{font-family:Andika,Verdana,sans-serif;background:#ffe08a;border-radius:6px;padding:0 5px;unicode-bidi:isolate}
+.rs{display:grid;gap:10px}.rs div{background:#fffffff5;border-radius:16px;padding:12px 16px}.rs i{display:block;height:12px;border-radius:9px;background:#0b2f3f1f;overflow:hidden;margin-top:6px}.rs i i{margin:0;background:#16805c}
 .set{padding-block:20px 50px;background:#ffffffde;min-height:100%}.set section{border-top:2px solid #0b2f3f1f;padding-block:18px;display:grid;gap:10px;justify-items:start}
 .set input{background:#fff;border:2px solid #0b2f3f40;border-radius:12px;padding:10px 14px;width:100%;font-size:17px}
 .set label{display:grid;gap:5px;width:100%;font-weight:500}
@@ -101,7 +109,7 @@ h1,h2,p{margin:0}h1{font-weight:900;font-size:38px;line-height:1.05}h2{font-weig
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:#fff;border-radius:12px;padding:6px 14px;font-size:19px}
 .sec{background:#0b2f3f14;border-radius:14px;padding:10px 18px;font-weight:500}
 </style>
-<script src="content.js"></script><script src="audio.js"></script>
+<script src="content.js"></script><script src="audio.js"></script><script src="exam.js"></script>
 <script>
 {
 const app=document.getElementById('app'),L=C.levels,KEY='mywave2';
@@ -179,24 +187,25 @@ function boot(){const p=D.ps.find(p=>p.id===D.cur);if(!D.ps.length)return form()
 function who(){stop();app.innerHTML=`<div class="hero full"><div class="in"><h1>מי משחק?</h1><div class="who">${D.ps.map((p,i)=>`<button data-w="${i}">${im(PET[p.av][0])}<span>${esc(p.name)||'בלי שם'}</span><small>${p.open<0?'עוד לא התחלנו':'גל '+(p.open+1)}</small></button>`).join('')}<button id="add"><span style="font-size:42px;line-height:1">+</span><span>שחקן חדש</span></button></div></div></div>`;window.scrollTo(0,0);sky();
  $$('[data-w]').forEach(b=>b.onclick=()=>{pick1(D.ps[b.dataset.w]);home()});$('#add').onclick=()=>form()}
 function form(p){stop();const x=p||NEW();if(!p)x.av=D.ps.length%8;app.innerHTML=`<div class="hero full"><div class="in"><h1>הגל שלי</h1><p>לומדים לקרוא אנגלית בגלים קטנים. קודם משחק קצר, כדי לדעת מאיפה מתחילים. אי אפשר להיכשל בו.</p>
- <div class="pn"><label for="nm">איך קוראים לך?<input id="nm" maxlength="20" autocomplete="off" value="${esc(x.name)}"></label><fieldset><legend style="padding:0 0 7px">איך לפנות אליך?</legend><div class="two"><button data-x="f">בת</button><button data-x="m">בן</button></div></fieldset><fieldset><legend style="padding:0 0 7px">מי מלווה אותך?</legend><div class="av">${PET.map((q,i)=>`<button data-v="${i}" aria-label="${q[1]}">${im(q[0])}</button>`).join('')}</div></fieldset><button class="go" id="st" style="margin:0">מתחילים</button>${D.ps.length?'<button class="ln" id="bk">חזרה</button>':''}</div></div></div>`;window.scrollTo(0,0);sky();
+ <div class="pn"><label for="nm">איך קוראים לך?<input id="nm" maxlength="20" autocomplete="off" value="${esc(x.name)}"></label><fieldset><legend style="padding:0 0 7px">איך לפנות אליך?</legend><div class="two"><button data-x="f">בת</button><button data-x="m">בן</button></div></fieldset><fieldset><legend style="padding:0 0 7px">מי מלווה אותך?</legend><div class="av">${PET.map((q,i)=>`<button data-v="${i}" aria-label="${q[1]}">${im(q[0])}</button>`).join('')}</div></fieldset><button class="go" id="st" style="margin:0">מתחילים</button>${examOn()?`<button class="go" id="xs" style="background:#ffe08a">${examDay()}: ישר לתרגול</button>`:''}${D.ps.length?'<button class="ln" id="bk">חזרה</button>':''}</div></div></div>`;window.scrollTo(0,0);sky();
  const dr=()=>{$$('[data-x]').forEach(b=>{b.classList.toggle('on',b.dataset.x===x.sex);b.setAttribute('aria-pressed',b.dataset.x===x.sex)});$$('[data-v]').forEach(b=>{b.classList.toggle('on',+b.dataset.v===x.av);b.setAttribute('aria-pressed',+b.dataset.v===x.av)})};dr();
  $$('[data-x]').forEach(b=>b.onclick=()=>{x.sex=b.dataset.x;dr()});$$('[data-v]').forEach(b=>b.onclick=()=>{x.av=+b.dataset.v;dr()});$('#bk')?.addEventListener('click',who);
- $('#st').onclick=()=>{x.name=$('#nm').value.trim();if(!p)D.ps.push(x);pick1(x);place()}}
+ const go=f=>()=>{x.name=$('#nm').value.trim();if(!p)D.ps.push(x);pick1(x);f()};$('#st').onclick=go(()=>{ret=home;place()});$('#xs')?.addEventListener('click',go(exam))}
 const PN=[['צלילים','להקשיב ולבחור'],['לבנות','מילים וקראבי'],['סיפור','לקרוא ולענות']];
-function home(){stop();window.scrollTo(0,0);
+let ret=null;
+function home(){ret=home;stop();window.scrollTo(0,0);
  if(S.open<0)return form(S);
  let nx=null;for(let i=S.start||0;i<=S.open&&!nx;i++)for(let p=0;p<3;p++)if((S.best[i+'-'+p]??0)<.6){nx=[i,p];break}
  const wk=[...Array(7)].map((_,i)=>today(i-6)),d=due().length,left=nx?3-got(nx[0]):0;
  app.innerHTML=`<div class="hero home"><div class="in"><div class="nav"><button class="me" id="sw" aria-label="החלפת שחקן">${im(PET[S.av][0])}</button><button id="gear">הגדרות</button></div><h1>${S.name?'היי '+esc(S.name)+'!':'הגל שלי'}</h1><p>${nx?`${left===1?'עוד חלק אחד':left===2?'עוד שני חלקים':'שלושה חלקים'}, ו${PET[nx[0]][1]} ${PET[nx[0]][2]==='f'?'משתחררת':'משתחרר'}.`:'שחררת את כל יצורי הים!'}</p>${nx?`<button class="go" id="nx">יאללה, לגל ${nx[0]+1}</button>`:''}</div></div>
- <div class="stat"><div class="in"><span class="dots" role="img" aria-label="ימי תרגול בשבוע האחרון">השבוע ${wk.map(x=>`<i class="${S.days.includes(x)?'on':''}"></i>`).join('')}</span><span>${S.prize?`${Math.min(S.n,S.goal)} מתוך ${S.goal} עד: ${esc(S.prize)}`:`${S.n} חלקים הושלמו`}</span>${d?`<button class="rev" id="rev">חזרה על ${d===1?'מילה אחת':Math.min(d,8)+' מילים'}</button>`:''}</div></div>
+ ${examOn()?`<div class="xb"><div class="in"><b>${examDay()}</b><button class="go" id="xm">מתכוננים למבחן</button></div></div>`:''}<div class="stat"><div class="in"><span class="dots" role="img" aria-label="ימי תרגול בשבוע האחרון">השבוע ${wk.map(x=>`<i class="${S.days.includes(x)?'on':''}"></i>`).join('')}</span><span>${S.prize?`${Math.min(S.n,S.goal)} מתוך ${S.goal} עד: ${esc(S.prize)}`:`${S.n} חלקים הושלמו`}</span>${d?`<button class="rev" id="rev">חזרה על ${d===1?'מילה אחת':Math.min(d,8)+' מילים'}</button>`:''}</div></div>
  <div class="deep"><div class="in">${L.map((l,i)=>{const o=i<=S.open;return`<section class="lv"><header>${pet(i)}<div><b>גל ${i+1}</b>${en(l.e?'a_e i_e o_e':l.k.join(' '))}</div>${o?'':`<span class="lock">נפתח אחרי גל ${i}</span>`}</header>${o?`<div class="pts">${PN.map((p,j)=>{const b=S.best[i+'-'+j];return`<button data-p="${i}-${j}" class="${b>=.6?'ok':nx&&nx[0]===i&&nx[1]===j?'nx':''}">${p[0]}<small>${b>=.6?'הושלם':b!=null?'עוד סיבוב':p[1]}</small></button>`}).join('')}</div>`:''}</section>`}).join('')}</div></div>`;sky();
- $('#nx')?.addEventListener('click',()=>part(...nx));$('#rev')?.addEventListener('click',review);$('#gear').onclick=settings;$('#sw').onclick=who;
+ $('#nx')?.addEventListener('click',()=>part(...nx));$('#rev')?.addEventListener('click',review);$('#gear').onclick=settings;$('#sw').onclick=who;$('#xm')?.addEventListener('click',exam);
  $$('[data-p]').forEach(b=>b.onclick=()=>part(...b.dataset.p.split('-').map(Number)))}
 const CRAB=(n='crab',j='')=>im(n,'crab '+j);
 
 // מסגרת פעילות
-function frame(fr,html){stop();app.innerHTML=`<div class="play"><div class="in" style="width:min(620px,100%)"><div class="top"><button id="x">יציאה</button><div class="bar"><i style="width:${fr*100}%"></i></div></div></div><div class="in stage">${html}</div><div class="foot" id="ft" aria-live="polite" hidden></div></div>`;$('#x').onclick=home;window.scrollTo(0,0)}
+function frame(fr,html){stop();app.innerHTML=`<div class="play"><div class="in" style="width:min(620px,100%)"><div class="top"><button id="x">יציאה</button><div class="bar"><i style="width:${fr*100}%"></i></div></div></div><div class="in stage">${html}</div><div class="foot" id="ft" aria-live="polite" hidden></div></div>`;$('#x').onclick=()=>(ret||home)();window.scrollTo(0,0)}
 const foot=(cls,html,btn,fn)=>{const f=$('#ft');f.hidden=false;f.className='foot '+cls;f.innerHTML=`<div class="in"><p>${html}</p>${btn?`<button class="go">${btn}</button>`:''}</div>`;if(btn)f.querySelector('.go').onclick=fn};
 const YES=['כן!','בול!','יפה!','מעולה!','תפסת את זה!'];
 const spk=(t,lab='לשמוע')=>`<div class="spk"><button data-s="${esc(t)}">${ICO}${lab}</button><button data-s="${esc(t)}" data-slow="1">לאט</button></div>`;
@@ -259,7 +268,7 @@ function review(){const d=shuf(due()).slice(0,8);run(d.map(t=>({a:'mean',t})),()
 const day=()=>{const t=today();if(!S.days.includes(t))S.days=[...S.days,t].slice(-60)};
 function finish({h,p,img='',i,from,to,free,fn,lab,win:w}){stop();document.querySelector('.run')?.remove();const b=i!=null;
  app.innerHTML=`<div class="end"><div class="in">${b?`<div class="bub">${pet(i,free?.999:from)}</div><div class="prg" role="img" aria-label="${Math.round(to*3)} מתוך 3">${[0,1,2].map(x=>`<i class="${x<Math.round(to*3)?'on':''}"></i>`).join('')}</div>`:img}<h1>${h}</h1><p>${p}</p>${b?im('crabyay','crab jump'):''}${fn?`<button class="go" id="f1">${lab}</button>`:''}<button class="${fn?'ln':'go'}" id="f2">מספיק להיום</button></div></div>`;
- window.scrollTo(0,0);if(fn)$('#f1').onclick=fn;$('#f2').onclick=home;
+ window.scrollTo(0,0);if(fn)$('#f1').onclick=fn;$('#f2').onclick=()=>(ret||home)();if(ret===exam)$('#f2').textContent='לכל חומר המבחן';
  if(!w)return;const W=innerWidth,H=innerHeight,E=$('.end'),live=()=>E.isConnected;
  burst(W/2,H,calm?0:70,1150,[0,0,0,1]);snd(()=>{wash(0,1.1,.28);[523,659,784,1047].forEach((f,k)=>tone(f,.12+k*.11,.6,.09,'triangle'))});
  if(b){if(free){$('.bub .pet').style.setProperty('--f',from*100+'%')}setTimeout(()=>live()&&$('.bub .pet').style.setProperty('--f',to*100+'%'),60)}
@@ -269,6 +278,50 @@ function finish({h,p,img='',i,from,to,free,fn,lab,win:w}){stop();document.queryS
 function place(){let lv=0,n=0,ok=0;const end=()=>{S.open=S.start=Math.min(lv,L.length-1);save();const P=PET[S.open];finish({h:`מתחילים בגל ${S.open+1}`,p:`${P[1]} ${P[2]==='f'?'תקועה':'תקוע'} שם בבועה. עוד שלושה חלקים קצרים והבועה נפתחת.`,img:CRAB('crabyay','jump'),fn:()=>part(S.open,0),lab:'לחלק הראשון',win:1})};
  const ask=()=>{if(lv>=L.length)return end();const w=L[lv].w[[0,3,5][n]];A[n===1?'see':'hear']({w,quiet:1},lv/L.length,r=>{n++;if(r)ok++;
   if(ok===2){lv++;n=ok=0}else if(n-ok===2)return end();ask()})};ask()}
+
+// ---------- מתכוננים למבחן
+function examOn(){return today()<=E.date}
+function examDay(){return today()===E.date?'המבחן היום':today(1)===E.date?'המבחן מחר':'יש מבחן בקרוב'}
+const X=()=>S.ex??={best:{},miss:{}},ALL=E.packs.flatMap(p=>p.w),byW=Object.fromEntries(ALL.map(w=>[w.w,w]));
+const xs=(s,a)=>{const [u,v]=s.split('*');return `<span class="en">${esc(u)}<u class="${a?'f':''}">${a?esc(a):'&nbsp;'}</u>${esc(v)}</span>`};
+const xmiss=(w,ok)=>{if(!byW[w])return;const m=X().miss;if(ok){if(m[w]&&--m[w]<=0)delete m[w]}else m[w]=Math.min(3,(m[w]||0)+1);save()};
+let xa=0;const xaudio=()=>{if(xa)return;xa=1;const e=document.createElement('script');e.src='exam-audio.js';e.onerror=()=>{xa=0};document.body.append(e)};
+const lock=()=>$$('[data-o]').forEach(x=>x.disabled=true);
+Object.assign(A,{
+xcard({p},fr,done){frame(fr,`<h2>${p.t}</h2><p>${gx('לחצי','לחץ')} על כל מילה ${gx('ותחזרי','ותחזור')} אחריה בקול.</p><div class="cards">${p.w.map(w=>`<button data-s="${w.w}">${en(w.w)}<span>${w.he}</span></button>`).join('')}</div>`);$$('.cards .en').forEach(e=>e.style.fontSize='25px');bind();foot('','','לתרגול',()=>done())},
+xrule({c},fr,done){frame(fr,`<h2>${c[0]}</h2><div class="rl">${c[1]}</div><div class="cards">${c[2].map(x=>`<button data-s="${esc(x)}">${en(esc(x))}<span class="s1" style="display:grid">${ICO}</span></button>`).join('')}</div><p>${gx('לחצי, הקשיבי וחזרי','לחץ, הקשב וחזור')} בקול.</p>`);$$('.cards .en').forEach(e=>{e.style.fontSize='22px';e.style.textAlign='left'});bind();foot('','','הבנתי',()=>done())},
+xmean({w,quiet,re},fr,done){let ok=true;const p=E.packs.find(p=>p.w.includes(w)),o=shuf([w,...shuf(p.w.filter(x=>x!==w)).slice(0,3)]);frame(fr,`<h2>מה הפירוש?</h2><div class="big" style="font-size:42px">${en(w.w)}</div>${quiet?'':spk(w.w)}<div class="op">${o.map(x=>`<button data-o="${x.w}">${x.he}</button>`).join('')}</div>`);bind();if(!quiet)later(()=>say(w.w),250);
+ $$('[data-o]').forEach(b=>b.onclick=()=>{const y=b.dataset.o===w.w;if(quiet){lock();b.classList.add('sel');xmiss(w.w,y);return setTimeout(()=>done(y),300)}
+  if(y){b.classList.add('yes');lock();win(b,ok);later(()=>say(w.w),380);xmiss(w.w,ok);foot('ok',`${YES[Math.random()*5|0]} ${en(w.w)} = ${w.he}`,'הלאה',()=>done(re?undefined:ok))}
+  else{ok=false;b.classList.add('no');b.disabled=true;foot('tip',`זאת ${en(b.dataset.o)}. ${gx('נסי','נסה')} שוב.`)}})},
+xgap({q,w,quiet,re},fr,done){let ok=true;const a=q.o[0];frame(fr,`<h2>מה חסר במשפט?</h2><div class="sq">${xs(q.s)}${quiet&&!w?'':`<p>${q.he}</p>`}</div>${quiet?'':`<div class="spk"><button data-s="${esc(E.blank(q.s))}">${ICO}להקריא</button><button data-s="${esc(E.blank(q.s))}" data-slow="1">לאט</button></div>`}<div class="op ${q.o.length>3&&!q.o.some(x=>x.length>10)?'':'one'}">${shuf(q.o).map(x=>`<button data-o="${esc(x)}">${en(esc(x))}</button>`).join('')}</div>`);bind();
+ $$('[data-o]').forEach(b=>b.onclick=()=>{const y=b.dataset.o===a;if(quiet){lock();b.classList.add('sel');if(w)xmiss(w.w,y);return setTimeout(()=>done(y),300)}
+  if(y){b.classList.add('yes');lock();$('.sq').innerHTML=xs(q.s,a)+`<p>${q.he}</p>`;win(b,ok);later(()=>say(E.fill(q.s,a)),380);if(w)xmiss(w.w,ok);foot('ok',q.why||YES[Math.random()*5|0],'הלאה',()=>done(re?undefined:ok))}
+  else{ok=false;b.classList.add('no');b.disabled=true;foot('tip',w?`${en(b.dataset.o)} = ${byW[b.dataset.o].he}. ${gx('נסי','נסה')} שוב.`:q.why)}})},
+xwr({q,quiet},fr,done){const [s,a,he]=q;let n=0;const bare=s.replace(/ \([a-z]+\)/,''),v=s.match(/\(([a-z]+)\)/)[1];frame(fr,`<h2>${gx('כתבי','כתוב')} את הפועל ${en(v)} בצורה הנכונה</h2><div class="sq">${xs(bare)}${quiet?'':`<p>${he}</p>`}</div><form class="wt" id="wf"><input id="wi" aria-label="התשובה" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go">בדיקה</button></form>`);
+ $('#wf').onsubmit=e=>{e.preventDefault();const t=$('#wi').value.trim().toLowerCase();if(!t||n<0)return;const y=t===a;if(quiet){n=-1;return done(y)}
+  if(y||n>=1){const f=n===0;n=-1;$('#wi').value=a;$('#wi').blur();$('#wi').readOnly=true;$('.sq').innerHTML=xs(bare,a)+`<p>${he}</p>`;if(y)win($('#wf'),f);later(()=>say(E.fill(s,a)),380);foot(y?'ok':'tip',y?YES[Math.random()*5|0]:`התשובה היא ${en(a)}.`,'הלאה',()=>done(f))}
+  else{n++;foot('tip',`כמעט. מי עושה את הפעולה: he, she, it או they? ${gx('נסי','נסה')} שוב.`)}}},
+xord({q},fr,done){let ok=true,put=[],dn=0;const end=q[0].slice(-1),ws=q[0].slice(0,-1).split(' '),tl=shuf(ws);frame(fr,`<h2>${gx('סדרי','סדר')} את המשפט</h2><div class="sq"><p>${q[1]}</p></div><div class="ol"></div><div class="ob">${tl.map((x,i)=>`<button class="en" data-t="${i}">${esc(x)}</button>`).join('')}</div>`);
+ const dr=()=>{$('.ol').innerHTML=put.map((i,j)=>`<button class="en" data-j="${j}">${esc(tl[i])}</button>`).join('');$$('.ob button').forEach((b,i)=>b.classList.toggle('u',put.includes(i)));$$('[data-j]').forEach(b=>b.onclick=()=>{if(!dn){put.splice(+b.dataset.j,1);dr()}})};
+ $$('.ob button').forEach((b,i)=>b.onclick=()=>{if(dn)return;put.push(i);dr();if(put.length<ws.length)return;const bad=put.map((k,j)=>tl[k]!==ws[j]);
+  if(!bad.includes(true)){dn=1;win($('.ol'),ok);later(()=>say(q[0]),380);foot('ok',en(esc(q[0])),'הלאה',()=>done(ok))}else{ok=false;$$('.ol button').forEach((x,j)=>bad[j]&&x.classList.add('bad'));foot('tip',`המילים האדומות לא במקום. ${gx('לחצי עליהן והחזירי','לחץ עליהן והחזר')} אותן.${end==='?'?' בשאלה, is או are באות ראשונות.':''}`)}})}
+});
+const gapW=w=>{const p=E.packs.find(p=>p.w.includes(w));return{s:w.s,he:w.sh,o:[w.w,...shuf(p.w.filter(x=>x!==w)).slice(0,3).map(x=>x.w)]}};
+function xrun(id,its,t){row=0;run(its,r=>{const b=X().best;b[id]=Math.max(b[id]||0,r);S.n++;day();save();const n=xnext();finish({h:r>=.8?'יושב מצוין!':r>=.6?'יפה מאוד!':'סיבוב ראשון מאחורייך',p:r>=.6?`סיימת: ${t}.`:'כדאי עוד סיבוב אחד, הוא כבר ילך יותר קל.',img:CRAB(r>=.6?'crabyay':'crabhm',r>=.6?'jump':''),win:r>=.6,fn:r<.6?()=>xgo(id):n?()=>xgo(n[0]):null,lab:r<.6?'עוד סיבוב':n?'הלאה: '+n[1]:''})})}
+const XL=()=>[...E.packs.map((p,i)=>['w'+i,p.t,p.w.length+' מילים']),['is',E.is.t,''],['ps',E.ps.t,''],['tm',E.tm.t,'']];
+const xnext=()=>XL().find(x=>!(X().best[x[0]]>=.6))||(X().best.quiz?null:['quiz','מבחן לדוגמה']);
+function xgo(id){ret=exam;if(id==='quiz')return quiz();
+ if(id==='miss'){const m=shuf(Object.keys(X().miss)).slice(0,10).map(w=>byW[w]).filter(Boolean);return xrun('miss',m.flatMap(w=>[{a:'xmean',w}]).concat(m.map(w=>({a:'xgap',w,q:gapW(w)}))),'המילים הקשות')}
+ if(id[0]==='w'){const p=E.packs[id[1]],its=[{a:'xcard',p},...shuf(p.w).map(w=>({a:'xmean',w})),...shuf(p.w).map(w=>({a:'xgap',w,q:gapW(w)}))];return xrun(id,its,p.t)}
+ const t=E[id];xrun(id,[...t.cards.flatMap((c,i)=>{const n=t.cards.length,k=Math.ceil(t.q.length/n);return[{a:'xrule',c},...shuf(id==='is'?t.q.slice([0,6,10][i],[6,10,15][i]):id==='ps'?t.q.filter(q=>[/^(lives|eat|walks|play|shows)$/,/^$/,/^(watches|goes|studies|plays|has|have|fixes)$/][i].test(q.o[0])):t.q.filter(q=>[/^(sometimes go|never drinks|always does)$/,/^am never$/,/^(at|on|in|every)$/][i].test(q.o[0]))).map(q=>({a:'xgap',q}))]}),...t.wr.map(q=>({a:'xwr',q})),...t.ord.map(q=>({a:'xord',q}))],t.t)}
+function quiz(){ret=exam;const w=shuf(ALL).slice(0,10),T={w:['מילים',0,0],is:[E.is.t,0,0],ps:[E.ps.t,0,0],tm:[E.tm.t,0,0]},wrong=[];
+ const its=[...w.slice(0,5).map(w=>({a:'xmean',w,k:'w',ans:[w.w,w.he]})),...w.slice(5).map(w=>({a:'xgap',w,q:gapW(w),k:'w',ans:[E.fill(w.s,w.w),w.sh]})),...['is','ps','tm'].flatMap(k=>shuf(E[k].q).slice(0,k==='ps'?3:4).map(q=>({a:'xgap',q,k,ans:[E.fill(q.s,q.o[0]),q.why]}))),...shuf(E.ps.wr).slice(0,2).map(q=>({a:'xwr',q,k:'ps',ans:[E.fill(q[0],q[1]),q[2]]}))];
+ let i=0;const nx=()=>{if(i>=its.length)return end();const it=its[i++];A[it.a]({...it,quiet:1},(i-1)/its.length,y=>{T[it.k][2]++;if(y)T[it.k][1]++;else wrong.push(it.ans);nx()})};
+ const end=()=>{const c=its.length-wrong.length,r=c/its.length;X().best.quiz=Math.max(X().best.quiz||0,r);S.n++;day();save();stop();app.innerHTML=`<div class="in xh"><h1>${c} מתוך ${its.length} נכון</h1><p>${r>=.8?gx('את מוכנה','אתה מוכן')+' למבחן. עכשיו לנוח.':r>=.6?'רוב החומר כבר יושב. עוד חיזוק קטן וזהו.':'עכשיו יודעים בדיוק על מה לעבור. נושא אחד בכל פעם.'}</p><div class="rs" style="margin-top:14px">${Object.values(T).map(t=>`<div><bdi>${t[0]}</bdi>: ${t[1]} מתוך ${t[2]}<i><i style="width:${t[1]/t[2]*100}%"></i></i></div>`).join('')}</div>${wrong.length?`<h2>כדאי לחזור על אלה</h2><div class="cards" style="margin-top:12px">${wrong.map(a=>`<button data-s="${esc(a[0])}" style="display:block;text-align:start"><span class="en" style="font-size:21px;display:block;text-align:left">${esc(a[0])}</span><span>${a[1]}</span></button>`).join('')}</div>`:''}<button class="go" id="bk" style="margin-top:20px">לכל חומר המבחן</button></div>`;window.scrollTo(0,0);bind();$('#bk').onclick=exam;if(r>=.6){burst(innerWidth/2,innerHeight,60,1100,[0,1,2]);snd(()=>[523,659,784,1047].forEach((f,k)=>tone(f,k*.1,.6,.09,'triangle')))}};nx()}
+function exam(){ret=home;stop();xaudio();const b=X().best,n=xnext(),m=Object.keys(X().miss).length,bt=([id,t,s])=>`<button data-e="${id}" class="${b[id]>=.6?'ok':n&&n[0]===id?'nx':''}">${/^[A-Z]/.test(t)?en(t):t}<span>${b[id]>=.6?'יושב':b[id]!=null?'עוד סיבוב':n&&n[0]===id?'מתחילים כאן':s}</span></button>`;
+ app.innerHTML=`<div class="in xh"><div class="top" style="justify-content:space-between"><h1>${examOn()?examDay():'חומר המבחן'}</h1><button id="bk">חזרה</button></div><p>כל נושא לוקח כמה דקות. אפשר לעצור מתי שרוצים, מה שעשית נשמר.</p>
+ <h2>מילים</h2><div class="xl">${XL().slice(0,6).map(bt).join('')}${m?bt(['miss','המילים שהיו קשות',m===1?'מילה אחת':m+' מילים']).replace('יושב','עוד '+m):''}</div><h2>דקדוק</h2><div class="xl">${XL().slice(6).map(bt).join('')}</div><h2>בסוף</h2><div class="xl">${bt(['quiz','מבחן לדוגמה','23 שאלות'])}</div></div>`;window.scrollTo(0,0);$('#bk').onclick=home;$$('[data-e]').forEach(x=>x.onclick=()=>xgo(x.dataset.e))}
 
 function settings(){stop();const h=Object.entries(S.rev).sort((a,b)=>b[1].m-a[1].m).slice(0,20);
  app.innerHTML=`<div class="in set"><div class="top" style="justify-content:space-between"><h1>הגדרות</h1><button id="bk">חזרה</button></div>
@@ -283,6 +336,6 @@ function settings(){stop();const h=Object.entries(S.rev).sort((a,b)=>b[1].m-a[1]
  const sure=(q,t,f)=>$(q).onclick=e=>{const b=e.currentTarget;if(b.dataset.y)return f();b.dataset.y=1;b.textContent=t};
  sure('#rs','בטוח? לחיצה נוספת מאפסת',()=>{const k=S;Object.assign(k,NEW(),{id:k.id,name:k.name,sex:k.sex,av:k.av,ac:k.ac,prize:k.prize,goal:k.goal});save();home()});
  sure('#dl','בטוח? לחיצה נוספת מוחקת את השחקן',()=>{D.ps=D.ps.filter(p=>p!==S);D.cur=null;save();S=NEW();paint();boot()})}
-boot();
+if(location.hash==='#test'&&D.ps.length===1){pick1(D.ps[0]);exam()}else boot();
 }
 </script></body></html>
