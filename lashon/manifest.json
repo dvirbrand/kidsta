@@ -1,13 +1,13 @@
 {
- "name": "הגל של הלשון",
- "short_name": "הגל של הלשון",
+ "name": "גל הלשון",
+ "short_name": "גל הלשון",
  "lang": "he",
  "dir": "rtl",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#fff3dc",
- "theme_color": "#ffd9a0",
+ "background_color": "#c9efea",
+ "theme_color": "#35b9cd",
  "icons": [
   {
    "src": "icon.png",
