@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>הגל של הלשון</title>
+<meta name="claude:search" content="Hebrew-language practice app for a 7th grade Hebrew grammar (lashon) test. Seven topics, each with a short explanation and a practice round: sort words, tap a word in a sentence, catch a crab teacher's mistakes, write a short answer. Also a mock exam with a score by topic and a review of missed questions. Beach and sea look. Also known as a grammar quiz or test-prep game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffd9a0"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ac:#ff6b57;--ink:#0b2f3f;--sand:#fff3dc;--sea:#0f7c8c;--sun:#ffe08a}
+*{box-sizing:border-box;min-width:0}
+html,body,#app{height:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-weight:900;font-size:38px;line-height:1.05}h2{font-weight:900;font-size:23px;line-height:1.25}
+mark{background:var(--sun);color:inherit;border-radius:7px;padding:0 4px}
+.in{width:min(640px,100%);margin:auto;padding-inline:18px}
+.go{background:var(--ac);color:var(--ink);font-weight:700;font-size:19px;border-radius:16px;padding:12px 24px;box-shadow:0 4px 0 #0b2f3f40}
+.go:active{transform:translateY(3px);box-shadow:none}.go[disabled]{opacity:.4}
+.sec{background:#0b2f3f17;border-radius:14px;padding:10px 20px;font-weight:500}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{position:relative;background:linear-gradient(#ffd9a0,#ffb48c);overflow:hidden;height:430px}
+.hero .in{position:relative;z-index:1;padding-top:24px}
+.hero p{margin-top:8px;font-weight:500;max-width:24em}.hero .go{margin-top:14px}
+.hero svg{position:absolute;inset:auto 0 0;width:100%;height:270px}
+.hero text{font-family:"Gveret Levin",Rubik,cursive;fill:#c8233a;text-anchor:middle}
+.cr{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+.stat{background:var(--sun);padding:14px 0;font-weight:500}
+.stat .in{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.stat label{display:flex;gap:10px;align-items:center}
+.stat input{background:#fff;border:2px solid #0b2f3f40;border-radius:12px;padding:7px 10px;font-size:16px;min-height:44px}
+.stat button{background:var(--ink);color:#fff;border-radius:14px;padding:8px 18px;font-weight:700}
+.lv{padding:20px 0 22px;color:var(--fg)}
+.lv header{display:flex;gap:14px;align-items:baseline;justify-content:space-between}
+.lv h3{font-size:22px;font-weight:700}.lv p{font-size:16px}
+.mt{height:9px;border-radius:9px;background:#00000026;margin-block:10px 12px;overflow:hidden}.mt i{display:block;height:100%;background:var(--sun)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two button{background:#ffffff26;border:2px solid currentColor;border-radius:16px;font-weight:700}
+.two .nx{background:var(--ac);border-color:var(--ac);color:var(--ink)}
+.ex{background:var(--ink);color:#fff;padding:34px 0 50px}.ex .in{display:grid;gap:12px;justify-items:start}
+.ex button:last-child{background:none;text-decoration:underline;padding:8px 0;font-size:15px}
+</style>
+<main id="app"></main>
+<style>
+.play{min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;gap:14px;align-items:center;padding-block:12px}
+.top .sec{padding:6px 14px}
+.bar{flex:1;height:13px;border-radius:9px;background:#0b2f3f1f;overflow:hidden}.bar i{display:block;height:100%;background:#1aa3a8;transition:width .3s}
+.stage{flex:1;padding-block:10px 28px;display:flex;flex-direction:column;gap:16px}
+.sn{background:#fff;border-radius:20px;padding:16px 18px;font-size:21px;line-height:1.7}
+.sn.one{text-align:center;font-size:38px;font-weight:700}
+.txt{background:#fff;border-radius:20px;padding:16px 18px}.txt h3{font-size:21px}.txt small{display:block;font-size:15px;margin-block:2px 8px}
+.w{background:none;min-height:38px;padding:0 3px;border-radius:8px;border-bottom:2px dotted #0b2f3f66;font-size:21px}
+.op{display:grid;gap:10px}.op.g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op button{background:#fff;border:3px solid #0b2f3f26;border-radius:18px;padding:12px 14px;font-size:18px;font-weight:500}
+.no{opacity:.45;border-style:dashed!important}.op .yes,.w.yes{background:#bff0d8;border-color:#16805c}.op .sel,.w.sel{background:var(--sun);border-color:var(--ink)}
+.crab{display:block;width:170px;margin:auto}
+.say{background:#fff;border-radius:20px;padding:14px 20px;font-size:20px;text-align:center;font-weight:500}
+textarea{width:100%;min-height:110px;border:3px solid #0b2f3f40;border-radius:18px;background:#fff;padding:12px 16px;resize:vertical}
+.rule{display:grid;gap:10px}.rule div{background:#fff;border-radius:18px;padding:13px 18px}.rule b{font-size:20px;display:block}.rule em{font-style:normal;display:block;margin-top:4px;color:#0a5a68;font-weight:500}
+.trap{background:var(--sun);border-radius:18px;padding:13px 18px}
+.foot{position:sticky;bottom:0;background:#fff;border-top:2px solid #0b2f3f1a;padding-block:13px}
+.foot.ok{background:#bff0d8}.foot.tip{background:#ffe9b0}
+.foot .in{display:flex;gap:14px;align-items:center;justify-content:space-between}.foot p{flex:1;font-size:16px;line-height:1.4}
+.end{background:linear-gradient(#ffd9a0,#ffb48c);padding:36px 0 30px;text-align:center}.end .in{display:grid;gap:14px;justify-items:center}
+.sc{font-size:84px;font-weight:900;line-height:1}
+.res{padding-block:24px 60px;display:grid;gap:12px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 90px 34px;gap:12px;align-items:center}.rw .mt{margin:0;height:13px}.rw .mt i{background:var(--sea)}
+.er{background:#fff;border-radius:18px;padding:14px 18px}.er b{color:#0a5a68}
+</style>
+<script>
+{
+// s: משפט, [מילה] = מודגשת. o: אפשרויות, a: התשובה, e: הסבר. fix: לא לערבב. tap: ללחוץ על מילה. c: קראבי. w: שאלה פתוחה
+const P=[
+{t:'הים מתחיל אצלי בפח',m:'מאת נועה ברק, עיתון הנוער "גלים צעירים", 12.5.2026',x:'בכל שבוע מגיעות לחוף שלנו שקיות, כוסות ובקבוקים. צבי ים בולעים שקיות, כי הן נראות להם כמו מדוזות. לדעתי, מי שנהנה מהים חייב גם לשמור עליו. לכן אני קוראת לכל תלמידי העיר: הביאו לחוף בקבוק רב־פעמי, ואספו שלוש פיסות פסולת לפני שאתם חוזרים הביתה.'},
+{t:'איך נוצר גל?',m:'מאת ד"ר יואב שגיא, "אנציקלופדיה לנוער: הים", 2024',x:'רוב הגלים בים נוצרים מרוח. כשהרוח נושבת על פני המים, היא מעבירה אליהם אנרגיה. ככל שהרוח חזקה יותר ונושבת זמן רב יותר, הגלים גבוהים יותר. כשהגל מגיע למים רדודים, החלק התחתון שלו מאט, והחלק העליון ממשיך ונשבר.'}];
+const AIM=['למסור מידע','לשכנע','להדריך'],REL=['נרדפות','ניגודיות','היכללות'],POS=['שם עצם','שם תואר','פועל','שם פועל','שם פעולה'],ROLE=['פועל','שם עצם','שם תואר'],LET=['עיצור','אם קריאה'];
+const many=(q,o,rows)=>rows.map(r=>({q,o,fix:1,s:r[0],a:o[r[1]],e:r[2]}));
+const posE=['שם של אדם, חפץ, מקום או רעיון.','הוא מתאר שם עצם: איזה? איזו?','יש בו זמן, ואפשר לשאול מי עשה.','ל + פעולה, בלי זמן ובלי גוף.','זה השם של הפעולה עצמה. אפשר לומר "ה" לפניו.'];
+const T=[
+{k:'id',n:'תעודת זהות של טקסט',pg:'',d:'מי כתב, איפה, למי ולמה',
+ r:[['פרטים שמעתיקים','כותרת, שם הכותב, מקום הפרסום, תאריך','מחפשים למעלה או בסוף הטקסט.'],['נושא','על מה הטקסט? עונים בכמה מילים, לא במשפט שלם','פסולת בחוף הים'],['מטרה','למה הכותב כתב? למסור מידע, לשכנע או להדריך','"לדעתי", "חייב" = לשכנע. עובדות בלבד = למסור מידע. הוראות לפי סדר = להדריך'],['נמענים','למי הטקסט פונה?','"אני קוראת לכל תלמידי העיר"'],['סוג הטקסט','מידע, טיעון או הפעלה. הסוג הולך עם המטרה','כתבת דעה = טקסט טיעון']],
+ tr:'נושא הוא לא כותרת. הכותרת "הים מתחיל אצלי בפח", אבל הנושא הוא פסולת בחוף.',h:'חזרי לטקסט וחפשי מילה שמוכיחה את התשובה.',
+ i:[{p:0,q:'מה מטרת הטקסט?',o:['לשכנע לשמור על ניקיון החוף','להסביר איך נולדים צבי ים','לספר סיפור על יום בים','ללמד איך ממחזרים בקבוקים'],a:0,e:'"לדעתי", "חייב" ו"אני קוראת" הן מילים של שכנוע.'},
+ {p:0,q:'מי הנמענים של הטקסט?',o:['תלמידי העיר','צבי הים','נועה ברק','עובדי העירייה'],a:0,e:'כתוב במפורש: "אני קוראת לכל תלמידי העיר".'},
+ {p:0,q:'מה נושא הטקסט?',o:['פסולת בחוף הים','הים מתחיל אצלי בפח','מדוזות','עיתונות נוער'],a:0,e:'הנושא עונה על "על מה?". "הים מתחיל אצלי בפח" היא הכותרת.'},
+ {p:0,q:'מהו מקום הפרסום?',o:['עיתון הנוער "גלים צעירים"','נועה ברק','חוף הים','12.5.2026'],a:0,e:'מקום הפרסום הוא איפה הטקסט הודפס, ולא איפה הוא מתרחש.'},
+ {p:1,q:'מה מטרת הטקסט?',o:['למסור מידע על היווצרות גלים','לשכנע ללמוד גלישה','להזהיר מפני רוחות','להדריך איך שוחים בים'],a:0,e:'יש בו רק עובדות והסברים, בלי דעה ובלי הוראות.'},
+ {p:1,q:'מהו סוג הטקסט?',o:['טקסט מידע','טקסט טיעון','טקסט הפעלה','שיר'],a:0,e:'מטרה של מסירת מידע = טקסט מידע.'},
+ ...many('מה מטרת המשפט?',AIM,[['מערבבים את הקמח והסוכר, ואז מוסיפים ביצה.',2,'שלבים לפי סדר = להדריך.'],['לדעתי, אסור לתת שיעורי בית בחופש.',1,'"לדעתי" ו"אסור" מראים עמדה.'],['הכינרת נמצאת בצפון הארץ.',0,'זו עובדה שאפשר לבדוק.'],['אין ספק שכל ילד חייב ללמוד לשחות.',1,'"אין ספק" ו"חייב" באים לשכנע.']]),
+ {c:'הכותרת והנושא הם אותו דבר.',ok:0,e:'הכותרת היא השם שהכותב נתן. הנושא הוא על מה הטקסט.'},
+ {c:'בטקסט טיעון הכותב מביע עמדה ומנמק אותה.',ok:1,e:'טענה + נימוקים = טיעון.'},
+ {w:1,p:0,q:'מה טענת הכותבת, ומה הנימוק שלה? כתבי במשפט או שניים.',a:'הכותבת טוענת שמי שנהנה מהים חייב לשמור עליו. הנימוק: הפסולת פוגעת בבעלי חיים, למשל צבי ים שבולעים שקיות כי הן נראות כמו מדוזות.'}]},
+{k:'rel',n:'יחסים בין מילים',pg:225,d:'נרדפות, ניגודיות, היכללות',
+ r:[['נרדפות','משמעות זהה או דומה. אפשר להחליף ביניהן במשפט','מהיר = זריז'],['ניגודיות','משמעות הפוכה','רחב ≠ צר'],['היכללות','מילה אחת היא סוג של האחרת','גיטרה היא סוג של כלי נגינה']],
+ tr:'הניגוד תלוי במשפט: ההפך מתיק קל הוא תיק כבד, אבל ההפך ממבחן קל הוא מבחן קשה.',h:'נסי לומר: "א׳ היא סוג של ב׳". אם לא עובד, בדקי אם הן דומות או הפוכות.',
+ i:[...many('מה היחס בין המילים?',REL,[['מהיר, זריז',0,'אפשר להחליף ביניהן במשפט.'],['פרי, אפרסק',2,'אפרסק הוא סוג של פרי.'],['אמיץ, פחדן',1,'המשמעות הפוכה.'],['התחיל, סיים',1,'המשמעות הפוכה.'],['רהיט, כיסא',2,'כיסא הוא סוג של רהיט.'],['שמח, עליז',0,'המשמעות דומה.'],['עלייה, ירידה',1,'המשמעות הפוכה.'],['נתיב, דרך',0,'המשמעות דומה.'],['גיטרה, כלי נגינה',2,'גיטרה היא סוג של כלי נגינה.']]),
+ {q:'איזו מילה כוללת את כל השאר?',s:'נעליים, חולצה, כובע',o:['לבוש','מכנסיים','ארון','חורף'],a:0,e:'כל אחד מהם הוא סוג של פריט לבוש.'},
+ {q:'מה ההפך מהמילה המודגשת?',s:'המזוודה הזאת [קלה] מאוד.',o:['כבדה','קשה','גדולה','מלאה'],a:0,e:'כאן "קלה" מדברת על משקל, ולכן ההפך הוא כבדה.'},
+ {q:'מה ההפך מהמילה המודגשת?',s:'השאלה הראשונה הייתה [קלה].',o:['קשה','כבדה','ארוכה','רעה'],a:0,e:'כאן "קלה" מדברת על רמת קושי.'},
+ {q:'איזו מילה נרדפת למילה המודגשת?',s:'היא [השיבה] לי מיד.',o:['ענתה','שאלה','חזרה','שכחה'],a:0,e:'השיבה לי = ענתה לי. אפשר להחליף והמשמעות נשמרת.'},
+ {q:'איזו מילה לא שייכת לקבוצה?',s:'כינור, תוף, חליל, מנגינה',o:['מנגינה','כינור','תוף','חליל'],a:0,e:'השאר הם סוגים של כלי נגינה.'},
+ {c:'בין "חיה" ל"כלב" יש יחס של נרדפות.',ok:0,e:'כלב הוא סוג של חיה, ולכן זו היכללות.'},
+ {w:1,q:'כתבי זוג מילים משלך לכל יחס: נרדפות, ניגודיות, היכללות.',a:'למשל: נרדפות: יפה, נאה. ניגודיות: חם, קר. היכללות: צבע, כחול.'}]},
+{k:'pos',n:'חלקי הדיבור',pg:236,d:'שם עצם, תואר, פועל, שם פועל, שם פעולה',
+ r:[['שם עצם','שם של אדם, חפץ, מקום או רעיון','חלון, ירושלים, אומץ'],['שם תואר','מתאר שם עצם: איזה? איזו?','ים כחול, דרך ארוכה'],['פועל','פעולה עם זמן, ויודעים מי עושה','כתבתי, ירוצו'],['שם פועל','ל + פעולה. אין זמן ואין גוף','לכתוב, לרוץ'],['שם פעולה','השם של הפעולה. אפשר לשים לפניו "ה"','הכתיבה, הריצה']],
+ tr:'לכתוב / כתיבה / כתבתי: אותו שורש, שלושה חלקי דיבור שונים.',h:'בדקי לפי הסדר: מתחיל ב"ל" + פעולה? יש זמן? אפשר לשים "ה" לפני? מתאר משהו?',
+ i:[...many('לאיזה חלק דיבור המילה שייכת?',POS,[['חלון',0],['אומץ',0],['ירושלים',0],['ארוך',1],['כחול',1],['אמיץ',1],['כתבתי',2],['ירוצו',2],['הסתכלה',2],['לשמור',3],['להתלבש',3],['להזמין',3],['שמירה',4],['התלבשות',4],['הזמנה',4],['ריצה',4]].map(r=>[r[0],r[1],posE[r[1]]])),
+ {tap:1,q:'לחצי על הפועל',s:'אתמול סיימתי את הריצה לפני כולן.',a:['סיימתי'],e:'סיימתי: עבר, אני. "הריצה" היא שם פעולה.'},
+ {tap:1,q:'לחצי על שם הפועל',s:'אחותי החליטה ללמוד ציור השנה.',a:['ללמוד'],e:'ל + פעולה, בלי זמן. "החליטה" היא הפועל.'},
+ {tap:1,q:'לחצי על שם הפעולה',s:'הגלישה בחורף דורשת אומץ.',a:['הגלישה'],e:'הגלישה = הפעולה של לגלוש, עם "ה" לפניה.'},
+ {tap:1,q:'לחצי על שם התואר',s:'הגלשן הכחול נשען על הקיר.',a:['הכחול'],e:'איזה גלשן? הכחול.'},
+ {q:'מה שם הפעולה של הפועל?',s:'התנדבו',o:['התנדבות','להתנדב','מתנדבים','התנדבתי'],a:0,e:'ההתנדבות: השם של הפעולה. "להתנדב" הוא שם הפועל.'},
+ {q:'מה שם הפועל של שם הפעולה?',s:'הקשבה',o:['להקשיב','הקשיבה','מקשיבה','קשוב'],a:0,e:'שם פועל תמיד מתחיל ב"ל".'},
+ {c:'"דיבור" ו"לדבר" הם שניהם שם פועל.',ok:0,e:'"לדבר" הוא שם פועל. "דיבור" הוא שם פעולה.'},
+ {w:1,q:'כתבי משפט שיש בו גם פועל וגם שם פעולה, וסמני לעצמך מי זה מי.',a:'למשל: "השחייה בבוקר עזרה לי להירגע". השחייה = שם פעולה, עזרה = פועל. (ו"להירגע" הוא שם פועל.)'}]},
+{k:'bin',n:'צורות בינוני',pg:242,d:'אותה צורה, שלושה תפקידים',
+ r:[['מהי צורת בינוני?','הצורה של זמן הווה. היא משתנה לפי מין ומספר','שומר, שומרת, שומרים, שומרות'],['בתפקיד פועל','אפשר להעביר לעבר והמשפט עדיין עובד','דני שומר על אחותו. אתמול דני שמר על אחותו'],['בתפקיד שם עצם','שם של בעל מקצוע, אדם או דבר','השומר עמד בשער'],['בתפקיד שם תואר','מתאר את שם העצם שלפניו','ראינו סרט מרתק']],
+ tr:'אי אפשר לדעת את התפקיד מהמילה לבדה. תמיד קוראים את כל המשפט.',h:'נסי להוסיף "אתמול" ולהעביר לעבר. עובד? פועל. מתאר שם שלפניו? תואר. שם של מישהו? עצם.',
+ i:[...many('מה התפקיד של המילה המודגשת?',ROLE,[['דני [שומר] עכשיו על אחותו.',0,'אתמול דני שמר על אחותו. עובד, ולכן פועל.'],['ה[שומר] בשער ביקש תעודה.',1,'מי ביקש? השומר. זה שם של בעל תפקיד.'],['ראינו אתמול סרט [מרתק].',2,'איזה סרט? מרתק.'],['ה[מורה] נכנסה לכיתה.',1,'מי נכנסה? המורה. בעלת מקצוע.'],['אבא [מאמן] את הקבוצה כל שבוע.',0,'בשנה שעברה אבא אימן את הקבוצה. עובד.'],['ה[מאמן] עודד את השחקנים.',1,'מי עודד? המאמן.'],['הילד [סופר] עד עשר ומתחיל לחפש.',0,'אתמול הילד ספר עד עשר. עובד.'],['ה[סופר] חתם על הספרים.',1,'מי חתם? הסופר. בעל מקצוע.'],['עמדנו מול דלת [סגורה].',2,'איזו דלת? סגורה.'],['נזהרנו מהמים ה[רותחים].',2,'אילו מים? הרותחים.']]),
+ {q:'איזו מילה היא לא צורת בינוני?',o:['יכתוב','כותב','מדברת','נכנסים'],a:0,e:'"יכתוב" בזמן עתיד.'},
+ {q:'לפי מה משתנה צורת הבינוני?',o:['מין ומספר','גוף בלבד','זמן','אורך המשפט'],a:0,e:'לומד, לומדת, לומדים, לומדות. אותה צורה ל"אני", "אתה" ו"הוא".'},
+ {tap:1,q:'לחצי על צורת הבינוני',s:'מחר יגיע לכיתה סופר מירושלים.',a:['סופר'],e:'סופר: צורת בינוני, כאן בתפקיד שם עצם. "יגיע" בעתיד.'},
+ {tap:1,q:'לחצי על צורת הבינוני',s:'אתמול פגשתי רופאה מקשיבה וצעירה.',a:['מקשיבה'],e:'מקשיב, מקשיבה, מקשיבים. כאן בתפקיד שם תואר.'},
+ {c:'במשפט "המדריכה הסבירה את הדרך", המילה "המדריכה" היא פועל.',ok:0,e:'הפועל הוא "הסבירה". "המדריכה" היא שם עצם בצורת בינוני.'},
+ {w:1,q:'כתבי שני משפטים עם המילה "שופט": פעם כפועל ופעם כשם עצם.',a:'פועל: "הוא שופט את כולם לפי הבגדים". שם עצם: "השופט שרק, והמשחק נגמר".'}]},
+{k:'con',n:'קשרים לוגיים',pg:69,d:'מילות קישור ומה שהן מגלות',
+ r:[['סיבה','למה זה קרה?','כי, מפני ש, מכיוון ש, בגלל'],['תוצאה','מה קרה בעקבות זה?','לכן, על כן, כתוצאה מכך'],['ניגוד','שני דברים שונים זה מזה','אבל, אך, אולם, לעומת זאת'],['ויתור','קרה משהו למרות מה שציפינו','אף על פי ש, למרות, בכל זאת'],['תנאי','רק אם דבר אחד יקרה, יקרה השני','אם, בתנאי ש, אילו'],['מטרה (תכלית)','לשם מה?','כדי, על מנת, למען'],['הוספה','עוד פרט','וגם, נוסף על כך, כמו כן'],['זמן','מתי?','כאשר, לפני ש, אחרי ש']],
+ tr:'סיבה ותוצאה הן אותו קשר משני הצדדים. אחרי "כי" באה הסיבה, אחרי "לכן" באה התוצאה.',h:'שאלי: מה המילה עונה? למה? לשם מה? מתי? או שהיא מראה משהו הפוך?',
+ i:[['נשארתי בבית [מכיוון ש]הייתי חולה.','סיבה',['תוצאה','מטרה','זמן'],'למה נשארתי? כי הייתי חולה.'],['ירד גשם, ו[לכן] הטיול נדחה.','תוצאה',['סיבה','ויתור','תנאי'],'אחרי "לכן" כתוב מה קרה בעקבות הגשם.'],['[אף על פי ש]היה קר, נכנסנו לים.','ויתור',['סיבה','תנאי','הוספה'],'ציפינו שלא ניכנס, ובכל זאת נכנסנו.'],['התאמנתי כל יום [כדי] להצליח.','מטרה',['סיבה','תוצאה','זמן'],'לשם מה התאמנתי? להצליח.'],['[אם] תסיימי לפני שש, נלך לסרט.','תנאי',['זמן','סיבה','ויתור'],'הסרט תלוי בזה שתסיימי.'],['אחי אוהב כדורגל. [לעומת זאת], אני אוהבת שחייה.','ניגוד',['הוספה','תוצאה','תנאי'],'משווים בין שני דברים שונים.'],['היא מנגנת בפסנתר, ו[נוסף על כך] היא שרה.','הוספה',['ניגוד','תוצאה','מטרה'],'מוסיפים עוד פרט עליה.'],['[כאשר] הגענו לחוף, השמש שקעה.','זמן',['סיבה','תנאי','מטרה'],'מתי שקעה השמש? כשהגענו.']].map(r=>({q:'איזה קשר לוגי מביעה מילת הקישור?',s:r[0],o:[r[1],...r[2]],a:r[1],e:r[3]})).concat([
+ {q:'איזו מילת קישור מתאימה?',s:'למדתי היטב, ___ הצלחתי במבחן.',o:['ולכן','אף על פי ש','אבל','בתנאי ש'],a:0,e:'ההצלחה היא תוצאה של הלימוד.'},
+ {q:'איזו מילת קישור מתאימה?',s:'הוא המשיך לרוץ ___ העייפות.',o:['למרות','בגלל','כדי','לכן'],a:0,e:'לא היינו מצפים שימשיך. זה קשר של ויתור.'},
+ {q:'איזו מילת קישור מתאימה?',s:'אבוא למסיבה ___ גם את תבואי.',o:['בתנאי ש','מפני','אולם','למרות'],a:0,e:'זה תלוי בך, ולכן זה תנאי.'},
+ {q:'מה הסיבה במשפט?',s:'הכביש נחסם בגלל ההצפה, ולכן איחרנו.',o:['ההצפה','הכביש','האיחור','הנסיעה'],a:0,e:'אחרי "בגלל" באה הסיבה. האיחור הוא התוצאה.'},
+ {q:'איזה משפט שומר על המשמעות?',s:'לא יצאנו כי ירד גשם.',o:['ירד גשם, ולכן לא יצאנו.','לא יצאנו, ולכן ירד גשם.','אף על פי שירד גשם, לא יצאנו.','ירד גשם כי לא יצאנו.'],a:0,e:'הגשם הוא הסיבה, וזה שלא יצאנו הוא התוצאה, גם כשהופכים את הסדר.'},
+ {c:'"בגלל" ו"לכן" מביעות אותו דבר, אז אפשר להחליף ביניהן.',ok:0,e:'אחרי "בגלל" באה סיבה, ואחרי "לכן" באה תוצאה.'},
+ {c:'"כדי" מביעה מטרה.',ok:1,e:'לשם מה? כדי ל...'},
+ {w:1,q:'חברי את שני המשפטים בקשר של ויתור: "הים היה סוער." "הגולשת נכנסה למים."',a:'אף על פי שהים היה סוער, הגולשת נכנסה למים. אפשר גם: הים היה סוער, ובכל זאת הגולשת נכנסה למים.'}])},
+{k:'ref',n:'מאזכרים',pg:94,d:'מילים שמחזירות אותנו אחורה',
+ r:[['מהו מאזכר?','מילה שמחליפה משהו שכבר הוזכר, כדי לא לחזור עליו','נועה הגיעה. היא התיישבה'],['כינויי גוף','הוא, היא, הם, אותו, שלה','התיק כבד. הרימי אותו'],['כינויי רמז ומקום','זה, זו, אלה, שם','נסענו לאילת ושם שחינו'],['סיומת','הכינוי מסתתר בסוף המילה','סבתא ונכדיה = הנכדים שלה'],['מילה אחרת לאותו דבר','מילה נרדפת או מילה כוללת','החתול ברח. חיית המחמד חזרה']],
+ tr:'בדיקה: שימי את התשובה במקום המאזכר. אם המשפט הגיוני, צדקת.',h:'שימי לב למין ולמספר, ואז נסי להציב את המילה במקום המאזכר.',
+ i:[{tap:1,q:'למה מתייחסת המילה המודגשת? לחצי עליו',s:'נועה שכחה את התיק בבית, ואמא הביאה [אותו] לבית הספר.',a:['התיק'],e:'אמא הביאה את התיק.'},
+ {tap:1,q:'למי מתייחסת המילה המודגשת? לחצי עליו',s:'הגולשים חיכו לגל גדול. כשהגל הגיע, [הם] קמו על הגלשנים.',a:['הגולשים'],e:'הגולשים קמו. "הם" בלשון רבים.'},
+ {tap:1,q:'לאן מתייחסת המילה המודגשת? לחצי עליו',s:'המורה ביקרה בירושלים, ו[שם] היא פגשה חברה.',a:['בירושלים'],e:'"שם" מחליף מקום: בירושלים.'},
+ {tap:1,q:'למי מתייחס הצירוף המודגש? לחצי עליו',s:'החתול טיפס על העץ. [חיית־המחמד] שלנו אוהבת גבהים.',a:['החתול'],e:'חתול הוא סוג של חיית מחמד. זה אזכור בעזרת היכללות.'},
+ {tap:1,q:'של מי? לחצי על מי שהסיומת מתייחסת אליו',s:'סבתא אפתה עוגה וחילקה אותה [לנכדיה].',a:['סבתא'],e:'נכדיה = הנכדים שלה, של סבתא.'},
+ {tap:1,q:'למה מתייחס הצירוף המודגש? לחצי עליו',s:'הקיץ אהוב על ילדים, כי [בעונה־זו] אין לימודים.',a:['הקיץ'],e:'בעונה זו = בקיץ.'},
+ {q:'למה מתייחסת המילה המודגשת?',s:'כל השכבה ניקתה את החוף. [הדבר] ריגש את ראש העיר.',o:['ניקוי החוף בידי השכבה','החוף','ראש העיר','השכבה'],a:0,e:'לפעמים מאזכר מחליף רעיון שלם ולא מילה אחת.'},
+ {q:'איך כותבים את המשפט השני בלי חזרות?',s:'יעל איבדה את הכדור. יעל חיפשה את הכדור.',o:['היא חיפשה אותו.','הוא חיפש אותה.','היא חיפשה אותה.','הם חיפשו אותו.'],a:0,e:'יעל = היא, הכדור = אותו.'},
+ {q:'איזו מילה היא מאזכר?',s:'דן קנה ספר וקרא אותו בלילה.',o:['אותו','ספר','דן','בלילה'],a:0,e:'"אותו" מחליף את "ספר".'},
+ {q:'למי מתייחסת המילה המודגשת?',s:'תמר כתבה לדניאל, והוא ענה [לה] מיד.',o:['תמר','דניאל','המכתב','לא ידוע'],a:0,e:'"לה" בלשון נקבה, ולכן תמר.'},
+ {c:'תפקיד המאזכר הוא למנוע חזרה ולקשר בין חלקי הטקסט.',ok:1,e:'בלי מאזכרים היינו חוזרים על אותן מילים שוב ושוב.'},
+ {c:'במשפט "הבנות פתחו את החלונות כי הם היו סגורים", "הם" אלה הבנות.',ok:0,e:'החלונות היו סגורים. הציבי את המילה ובדקי.'},
+ {w:1,q:'כתבי שני משפטים על חברה. במשפט השני השתמשי בשני מאזכרים במקום לחזור על מילים.',a:'למשל: "מיכל קנתה גלשן חדש. היא לקחה אותו ישר לים." היא = מיכל, אותו = הגלשן.'}]},
+{k:'let',n:'סימני הלשון העברית',pg:25,d:'עיצור, תנועה, אם קריאה',
+ r:[['עיצור','צליל שהאות משמיעה','ב, ג, ד, ש... במילה "גל" יש שני עיצורים: ג, ל'],['תנועה','הצליל שמחבר בין העיצורים: a, e, i, o, u','במילה "גל" יש תנועה אחת: a'],['אם קריאה','אחת מהאותיות א, ה, ו, י כשהיא לא משמיעה עיצור, ועוזרת לסמן תנועה','שיר: הי׳ מסמנת i. סוס: הו׳ מסמנת u']],
+ tr:'א, ה, ו, י הן לא תמיד אם קריאה. בתחילת "ילד" הי׳ נשמעת, ולכן היא עיצור.',h:'אמרי את המילה בקול. האות משמיעה צליל משלה, או רק מסמנת a, e, i, o, u?',
+ i:[...many('מה תפקיד האות המודגשת?',LET,[['ש[י]ר',1,'הי׳ מסמנת את התנועה i.'],['[י]לד',0,'שומעים y בתחילת המילה.'],['ס[ו]ס',1,'הו׳ מסמנת את התנועה u.'],['[ו]רד',0,'שומעים v.'],['מור[ה]',1,'הה׳ בסוף לא נשמעת.'],['[ה]ר',0,'הה׳ בתחילת המילה היא עיצור.'],['ב[י]ת (בַּיִת)',0,'שומעים y: ba-yit.'],['שולחנ[ו]ת',1,'הו׳ מסמנת את התנועה o.'],['[א]רנב',0,'בתחילת מילה א׳ היא עיצור.'],['ר[א]ש',1,'הא׳ לא נשמעת.']]),
+ {q:'אילו אותיות יכולות לשמש אמות קריאה?',o:['א, ה, ו, י','א, ב, ג, ד','מ, נ, צ, פ, כ','ב, כ, פ'],a:0,e:'זוכרים בעזרת אהו"י.'},
+ {q:'כמה תנועות יש במילה?',s:'תלמידה',o:['3','2','4','6'],a:0,e:'tal-mi-da: שלוש תנועות, a, i, a.'},
+ {q:'כמה תנועות יש במילה?',s:'שולחן',o:['2','1','3','5'],a:0,e:'shul-chan: שתי תנועות, u, a.'},
+ {q:'כמה תנועות יש במילה?',s:'מחברת',o:['3','2','4','5'],a:0,e:'mach-be-ret: שלוש תנועות, a, e, e.'},
+ {q:'באיזו מילה יש אם קריאה?',o:['קיר','ילד','הר','גל'],a:0,e:'ב"קיר" הי׳ מסמנת i. ב"ילד" וב"הר" האות נשמעת.'},
+ {c:'האות ו׳ היא תמיד אם קריאה.',ok:0,e:'ב"ורד" היא נשמעת v, ולכן היא עיצור.'},
+ {c:'תנועה היא צליל, ולא אות.',ok:1,e:'את התנועה שומעים. מסמנים אותה בניקוד או באם קריאה.'},
+ {w:1,q:'קחי את המילה "חיוך" וכתבי: אילו עיצורים יש בה, אילו תנועות, ומהי אם הקריאה?',a:'chi-yuch. עיצורים: ח, י, ך. תנועות: i, u. אם קריאה: ו׳, שמסמנת u. הי׳ כאן נשמעת, ולכן היא עיצור.'}]}
+];
+T.forEach(t=>t.i.forEach((x,i)=>{x.id=t.k+i;x.t=t;if(x.o&&typeof x.a==='number')x.a=x.o[x.a]}));
+const ALL=Object.fromEntries(T.flatMap(t=>t.i).map(x=>[x.id,x]));
+
+const app=document.getElementById('app'),KEY='lashon1',$=(q,r=app)=>r.querySelector(q),$$=(q,r=app)=>[...r.querySelectorAll(q)];
+let S={best:{},miss:{},ex:null,date:''};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=s=>esc(s).replace(/\[(.+?)\]/g,(m,w)=>`<mark>${w.replace(/־/g,w.includes('זו')||w.includes('חיית')?' ':'־')}</mark>`);
+const bare=w=>w.replace(/[.,:!?]/g,'');
+const YES=['כן!','בול!','יפה!','מעולה!','תפסת את זה!'],yes=()=>YES[Math.random()*5|0];
+const SEA=['#7fdcd2','#5accc8','#38b6ba','#1f9ca8','#126c7b','#0d5568','#0a4053'];
+const crabG='<g stroke="#0b2f3f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M52 84L26 96M56 94L36 112M148 84l26 12M144 94l20 18M58 62L34 46M142 62l24-16"/></g><path d="M34 48C10 44 10 16 30 12L30 28L44 18C54 34 46 48 34 48ZM166 48C190 44 190 16 170 12L170 28L156 18C146 34 154 48 166 48Z" fill="#ff6b57" stroke="#0b2f3f" stroke-width="4"/><ellipse cx="100" cy="74" rx="54" ry="34" fill="#ff6b57" stroke="#0b2f3f" stroke-width="4"/><path d="M62 92Q100 116 138 92Q124 107 100 107T62 92" fill="#d94a3a"/><g fill="#fff" stroke="#0b2f3f" stroke-width="4"><circle cx="82" cy="64" r="13"/><circle cx="118" cy="64" r="13"/><path d="M95 64h10"/></g><circle cx="80" cy="66" r="5" fill="#0b2f3f"/><circle cx="116" cy="66" r="5" fill="#0b2f3f"/><path d="M86 88q14 10 28 0" fill="none" stroke="#0b2f3f" stroke-width="4" stroke-linecap="round"/>';
+const CRAB=`<svg class="crab" viewBox="0 0 200 120" aria-hidden="true">${crabG}</svg>`;
+const SCENE=`<svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="46" cy="92" r="40" fill="#fff0b8"/><path d="M-400 122Q-300 108-200 120T0 118T200 120T400 116T800 120V270H-400Z" fill="#7fdcd2"/><path d="M-400 156Q-300 142-200 154T0 152T200 156T400 150T800 154V270H-400Z" fill="#1aa3a8"/><path d="M-400 192Q-200 176 0 190T400 186T800 190V270H-400Z" fill="#fff3dc"/><ellipse cx="262" cy="244" rx="120" ry="9" fill="#e8c98f"/><path d="M186 190l-16 54M338 190l16 54" stroke="#a45a3c" stroke-width="8" stroke-linecap="round"/><rect x="156" y="42" width="212" height="156" rx="9" fill="#fff" stroke="#0b2f3f" stroke-width="5"/><path d="M158 192h208" stroke="#9fb4bb" stroke-width="7"/><text x="262" y="86" font-size="33">שם עצם</text><text x="262" y="126" font-size="33">פועל? תואר?</text><path d="M196 138q66 9 132-2" fill="none" stroke="#c8233a" stroke-width="3" stroke-linecap="round"/><text x="262" y="174" font-size="29">א ה ו י</text><g class="cr"><g transform="translate(18 142) scale(.92)">${crabG}</g></g></svg>`;
+
+const nextT=()=>T.find(t=>(S.best[t.k]??-1)<.8);
+function home(){window.scrollTo(0,0);const nx=nextT(),ms=Object.keys(S.miss).filter(k=>ALL[k]).length;
+ let left='';if(S.date){const [y,m,d]=S.date.split('-').map(Number),n=new Date();const k=Math.round((new Date(y,m-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);left=k>1?`עוד ${k} ימים`:k===1?'מחר! בהצלחה':k===0?'היום! בהצלחה':''}
+ app.innerHTML=`<div class="hero">${SCENE}<div class="in"><h1>הגל של הלשון</h1><p>${nx?'שבעה נושאים למבחן. בכל פעם נושא אחד, כמה דקות.':'כל הנושאים יושבים. הגיע הזמן למבחן לדוגמה.'}</p><button class="go" id="nx">${nx?(S.best[nx.k]==null?'יאללה: ':'עוד סיבוב: ')+nx.n:'למבחן לדוגמה'}</button></div></div>
+ <div class="stat"><div class="in"><label for="dt">מתי המבחן?<input type="date" id="dt" value="${esc(S.date)}"></label><span>${left}</span>${ms?`<button id="ms">${ms===1?'שאלה אחת לתיקון':ms+' שאלות לתיקון'}</button>`:''}</div></div>
+ ${T.map((t,i)=>{const b=S.best[t.k];return`<section class="lv" style="background:${SEA[i]};--fg:${i<4?'#062c38':'#fff'}"><div class="in"><header><h3>${t.n}</h3>${t.pg?`<span>עמ׳ ${t.pg}</span>`:''}</header><p>${t.d}</p><div class="mt" role="img" aria-label="${b==null?'עוד לא תורגל':Math.round(b*100)+' אחוז נכון בניסיון ראשון'}"><i style="width:${(b||0)*100}%"></i></div><div class="two"><button data-l="${i}">ההסבר</button><button data-g="${i}" class="${nx===t?'nx':''}">תרגול</button></div></div></section>`}).join('')}
+ <section class="ex"><div class="in"><h1>מבחן לדוגמה</h1><p>21 שאלות מכל הנושאים, בלי רמזים. בסוף רואים ציון, ומה כדאי לחזק.${S.ex!=null?` הציון האחרון: ${S.ex}.`:''}</p><button class="go" id="ex">מתחילים מבחן</button><button id="rs">למחוק את ההתקדמות</button></div></section>`;
+ $('#nx').onclick=()=>nx?(S.best[nx.k]==null?learn(nx):drill(nx)):exam();$('#ex').onclick=exam;
+ $('#dt').onchange=e=>{S.date=e.target.value;save();home()};
+ if(ms)$('#ms').onclick=fixup;
+ $('#rs').onclick=e=>{const b=e.currentTarget;if(b.dataset.y){S={best:{},miss:{},ex:null,date:S.date};save();home()}else{b.dataset.y=1;b.textContent='בטוחה? לחיצה נוספת מוחקת'}};
+ $$('[data-l]').forEach(b=>b.onclick=()=>learn(T[b.dataset.l]));$$('[data-g]').forEach(b=>b.onclick=()=>drill(T[b.dataset.g]))}
+
+function frame(fr,html){app.innerHTML=`<div class="play"><div class="in"><div class="top"><button class="sec" id="x">יציאה</button><div class="bar"><i style="width:${fr*100}%"></i></div></div></div><div class="in stage">${html}</div><div class="foot" id="ft" aria-live="polite" hidden></div></div>`;$('#x').onclick=home;window.scrollTo(0,0)}
+const foot=(c,h,b,fn)=>{const f=$('#ft');f.hidden=false;f.className='foot '+c;f.innerHTML=`<div class="in"><p>${h}</p>${b?`<button class="go">${b}</button>`:''}</div>`;if(b)$('.go',f).onclick=fn};
+const passage=x=>x.p==null?'':`<div class="txt"><h3>${esc(P[x.p].t)}</h3><small>${esc(P[x.p].m)}</small>${esc(P[x.p].x)}</div>`;
+
+function learn(t){frame(0,`<h2>${t.n}</h2><div class="rule">${t.r.map(r=>`<div><b>${r[0]}</b>${esc(r[1])}<em>${esc(r[2])}</em></div>`).join('')}</div><p class="trap"><b>שימי לב.</b> ${esc(t.tr)}</p>`);foot('','','לתרגול',()=>drill(t))}
+
+// שאלה אחת. quiet = במבחן: ניסיון אחד ובלי משוב. done(נכון בניסיון ראשון, מה נבחר)
+function ask(x,fr,done,quiet){
+ if(x.w){frame(fr,`<h2>${esc(x.q)}</h2>${passage(x)}<textarea id="ta" aria-label="התשובה שלך" placeholder="כותבים כאן, כמו במבחן"></textarea>`);
+  return foot('','','להשוות לתשובה',()=>{$('.stage').insertAdjacentHTML('beforeend',`<div class="trap" id="an"><b>תשובה טובה:</b> ${esc(x.a)}</div>`);$('#an').scrollIntoView({block:'center'});
+   foot('ok','התשובה שלך אומרת אותו דבר?','כן',()=>done(true));$('#ft .in').insertAdjacentHTML('beforeend','<button class="sec">עוד לא</button>');$('#ft .sec').onclick=()=>done(false)})}
+ if(x.c){const A=quiet?['נכון','לא נכון']:['קראבי צודק','קראבי טעה'],right=A[x.ok?0:1];
+  frame(fr,`<h2>${quiet?'נכון או לא נכון?':'את המורה: קראבי צודק?'}</h2>${quiet?'':CRAB}<p class="say">${esc(x.c)}</p><div class="op g">${A.map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div>`);
+  $$('[data-o]').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===right;$$('[data-o]').forEach(y=>y.disabled=true);if(quiet){b.classList.add('sel');return setTimeout(()=>done(ok,b.dataset.o),300)}
+   b.classList.add(ok?'yes':'no');foot(ok?'ok':'tip',`<b>${ok?yes():'לא הפעם.'}</b> ${esc(x.e)}`,'הלאה',()=>done(ok))});return}
+ let ok=true;
+ const one=x.s&&!/ /.test(x.s.replace(' (בַּיִת)','')),body=x.tap?`<div class="sn">${x.s.split(' ').map(w=>/\[/.test(w)?mk(w):`<button class="w" data-o="${esc(bare(w))}">${esc(w)}</button>`).join(' ')}</div>`:x.s?`<p class="sn ${one?'one':''}">${mk(x.s)}</p>`:'';
+ const op=x.tap?'':`<div class="op ${x.o.every(o=>o.length<14)?'g':''}">${(x.fix?x.o:shuf(x.o)).map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ frame(fr,`<h2>${esc(x.q)}</h2>${passage(x)}${body}${op}`);
+ const good=o=>x.tap?x.a.includes(o):o===x.a;
+ $$('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o,all=$$('[data-o]');
+  if(quiet){all.forEach(y=>y.disabled=true);b.classList.add('sel');return setTimeout(()=>done(good(o),o),300)}
+  if(good(o)){b.classList.add('yes');all.forEach(y=>y.disabled=true);foot('ok',`<b>${yes()}</b> ${esc(x.e)}`,'הלאה',()=>done(ok))}
+  else{ok=false;b.classList.add('no');b.disabled=true;foot('tip',`<b>לא זה.</b> ${esc(x.t.h)}`)}})}
+
+function run(items,end,quiet){let i=0;const log=[];const next=()=>{if(i>=items.length)return end(log);const x=items[i++];ask(x,(i-1)/items.length,(ok,o)=>{log.push({x,ok,o});if(ok){if(!quiet)delete S.miss[x.id]}else S.miss[x.id]=1;save();next()},quiet)};next()}
+function pick(t,n){const a=shuf(t.i.filter(x=>!x.w)).sort((p,q)=>(S.miss[q.id]||0)-(S.miss[p.id]||0)),by=(f,k)=>a.filter(f).slice(0,k);
+ const c=by(x=>x.c,1),nf=by(x=>!x.c&&!x.fix,3),r=a.filter(x=>x.fix).slice(0,n-c.length-nf.length);let L=[...c,...nf,...r];for(const x of a)if(L.length<n&&!L.includes(x))L.push(x);return L}
+function drill(t){run([...shuf(pick(t,9)),t.i.find(x=>x.w)],g=>{const r=g.filter(x=>x.ok).length/g.length;S.best[t.k]=Math.max(S.best[t.k]||0,r);save();const nx=nextT();
+ finish(r>=.8?'הנושא הזה יושב':'סיבוב מאחורייך',`${g.filter(x=>x.ok).length} מתוך ${g.length} נכון בניסיון הראשון. ${r===1?'בלי אף טעות.':'מה שהתפספס מחכה ב"שאלות לתיקון".'}`,r>=.8?(nx?()=>learn(nx):exam):()=>drill(t),r>=.8?(nx?'הלאה: '+nx.n:'למבחן לדוגמה'):'עוד סיבוב')})}
+function fixup(){const L=shuf(Object.keys(S.miss).filter(k=>ALL[k])).slice(0,10).map(k=>ALL[k]);run(L,g=>{const n=g.filter(x=>x.ok).length;finish(n===g.length?'תיקנת הכול':`תיקנת ${n} מתוך ${g.length}`,'שאלה שעונים עליה נכון בניסיון הראשון יורדת מהרשימה.')})}
+function finish(h,p,fn,lab){app.innerHTML=`<div class="end" style="min-height:100%"><div class="in">${CRAB}<h1>${h}</h1><p>${p}</p>${fn?`<button class="go" id="f1">${lab}</button>`:''}<button class="sec" id="f2">למסך הראשי</button></div></div>`;window.scrollTo(0,0);if(fn)$('#f1').onclick=fn;$('#f2').onclick=home}
+function exam(){const L=T.flatMap(t=>{const a=shuf(t.i.filter(x=>!x.w)),f=a.filter(x=>x.fix).slice(0,1);return[...f,...a.filter(x=>!f.includes(x)).slice(0,3-f.length)]});
+ run(L,g=>{const sc=Math.round(g.filter(x=>x.ok).length/g.length*100),bad=g.filter(x=>!x.ok);S.ex=sc;save();
+ app.innerHTML=`<div class="end"><div class="in"><h1>${sc>=90?'מוכנה למבחן':sc>=70?'את בדרך הנכונה':'עכשיו יודעים מה לחזק'}</h1><div class="sc">${sc}</div><p>${g.length-bad.length} מתוך ${g.length} תשובות נכונות</p></div></div>
+ <div class="in res">${T.map(t=>{const m=g.filter(y=>y.x.t===t),n=m.filter(y=>y.ok).length;return`<div class="rw"><span>${t.n}</span><div class="mt"><i style="width:${n/m.length*100}%"></i></div><span dir="ltr">${n}/${m.length}</span></div>`}).join('')}
+ ${bad.length?`<h2 style="margin-top:14px">מה התפספס</h2>${bad.map(({x,o})=>`<div class="er">${x.c?'נכון או לא נכון?':esc(x.q)}<p>${mk(x.c||x.s||(x.p!=null?P[x.p].t:''))}</p><p>ענית: ${esc(o)}. <b>נכון: ${esc(x.c?(x.ok?'נכון':'לא נכון'):x.tap?x.a[0]:x.a)}</b></p><p>${esc(x.e)}</p></div>`).join('')}<button class="go" id="f1">לתקן את השאלות האלה</button>`:''}<button class="sec" id="f2">למסך הראשי</button></div>`;
+ window.scrollTo(0,0);if(bad.length)$('#f1').onclick=fixup;$('#f2').onclick=home},true)}
+window.__T=T;
+home();
+}
+</script></body></html>
